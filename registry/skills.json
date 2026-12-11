@@ -335,11 +335,11 @@
       "source": {
         "kind": "external",
         "author": "ibelick",
-        "repository": "ibelick/ui-skills",
+        "repository": "ibelick/skills",
         "path": "skills/fixing-accessibility/SKILL.md",
-        "url": "https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-accessibility/SKILL.md",
+        "url": "https://github.com/ibelick/skills/blob/HEAD/skills/fixing-accessibility/SKILL.md",
         "localPath": null,
-        "localUrl": "https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-accessibility/SKILL.md"
+        "localUrl": "https://github.com/ibelick/skills/blob/HEAD/skills/fixing-accessibility/SKILL.md"
       },
       "does": "Applies checks for accessible names, keyboard interaction, focus, dialogs, semantics, forms and dynamic messages. Identifies the line or fragment causing the problem and proposes a small correction, preferring native HTML and existing accessible primitives. Does not restructure unrelated areas or migrate the UI library to apply a single check.",
       "when": "Use it when adding a control or when a defect is reproducible: an unnamed button, lost focus after closing a dialog, or an error not associated with its field. For an extensive flow review, use better-accessibility.",
@@ -358,11 +358,11 @@
       "source": {
         "kind": "external",
         "author": "ibelick",
-        "repository": "ibelick/ui-skills",
+        "repository": "ibelick/skills",
         "path": "skills/fixing-metadata/SKILL.md",
-        "url": "https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-metadata/SKILL.md",
+        "url": "https://github.com/ibelick/skills/blob/HEAD/skills/fixing-metadata/SKILL.md",
         "localPath": null,
-        "localUrl": "https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-metadata/SKILL.md"
+        "localUrl": "https://github.com/ibelick/skills/blob/HEAD/skills/fixing-metadata/SKILL.md"
       },
       "does": "Verifies that each page has consistent, nonduplicated metadata. Checks indexing, canonical URL, Open Graph, Twitter cards, icons and alternate languages where present. Structured data must reflect real content: the skill does not invent prices, reviews or organization information. Preserves the project metadata system and proposes limited changes.",
       "when": "Use it when publishing a shareable page, changing titles or previews, or suspecting inconsistent canonical URLs and robots tags. Noindex metadata does not provide access protection for a private site.",
@@ -381,11 +381,11 @@
       "source": {
         "kind": "external",
         "author": "ibelick",
-        "repository": "ibelick/ui-skills",
+        "repository": "ibelick/skills",
         "path": "skills/fixing-motion-performance/SKILL.md",
-        "url": "https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-motion-performance/SKILL.md",
+        "url": "https://github.com/ibelick/skills/blob/HEAD/skills/fixing-motion-performance/SKILL.md",
         "localPath": null,
-        "localUrl": "https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-motion-performance/SKILL.md"
+        "localUrl": "https://github.com/ibelick/skills/blob/HEAD/skills/fixing-motion-performance/SKILL.md"
       },
       "does": "Classifies motion costs as compositing, painting or layout recalculation. Looks for interleaved DOM reads and writes, scroll polling, animated inherited variables, large blurs and endless loops. Prefers less expensive properties and measurements collected before animation. Keeps the existing library and verifies layers when performance is part of the problem.",
       "when": "Use it for stuttering transitions, slow gestures or animations that deteriorate during loading and scrolling. It corrects the technical cost of an effect; the aesthetic direction remains in the brief.",

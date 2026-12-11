@@ -326,7 +326,7 @@
       "name": "fixing-accessibility",
       "description": "Fix accessibility issues.",
       "path": "skills/fixing-accessibility/SKILL.md",
-      "source": "https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-accessibility/SKILL.md",
+      "source": "https://github.com/ibelick/skills/blob/HEAD/skills/fixing-accessibility/SKILL.md",
       "hash": "de5339a29426a88d1ae0a34b83c1a0cd7157e59518490d0cb6b15ebfbfc7f789",
       "design": true
     },
@@ -335,7 +335,7 @@
       "name": "fixing-metadata",
       "description": "Ship correct, complete metadata.",
       "path": "skills/fixing-metadata/SKILL.md",
-      "source": "https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-metadata/SKILL.md",
+      "source": "https://github.com/ibelick/skills/blob/HEAD/skills/fixing-metadata/SKILL.md",
       "hash": "a9fcb77ed0e5bb66d508184185065e005a1c97e626c38f6eda38bc711581e3df",
       "design": true
     },
@@ -344,7 +344,7 @@
       "name": "fixing-motion-performance",
       "description": "Fix animation performance issues.",
       "path": "skills/fixing-motion-performance/SKILL.md",
-      "source": "https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-motion-performance/SKILL.md",
+      "source": "https://github.com/ibelick/skills/blob/HEAD/skills/fixing-motion-performance/SKILL.md",
       "hash": "e16e77536d75b6fcfe520a564464c4b22dcc6d2d6bf24d971cccec8eb7600028",
       "design": true
     },

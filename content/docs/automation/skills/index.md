@@ -2,7 +2,7 @@
 title: "Skill catalog"
 description: "JADO procedures and upstream references for design work. Each entry explains what the skill does, when to use it, how to request it and what outcome to expect."
 status: "observed"
-lastReviewed: "2026-10-07"
+lastReviewed: "2026-12-11"
 ---
 
 [How to choose a skill or agent](/docs/automation/routing)
@@ -23,9 +23,9 @@ lastReviewed: "2026-10-07"
 | [copywriting](/docs/automation/skills/copywriting) | Writes marketing page messages and copy around an action. | [coreyhaines31](https://github.com/coreyhaines31/marketingskills/blob/HEAD/skills/copywriting/SKILL.md) |
 | [emil-design-eng](/docs/automation/skills/emil-design-eng) | Guides interaction and motion choices based on frequency and purpose. | [emilkowalski](https://github.com/emilkowalski/skills/blob/HEAD/skills/emil-design-eng/SKILL.md) |
 | [find-animation-opportunities](/docs/automation/skills/find-animation-opportunities) | Finds a few static moments where motion serves a purpose. | [emilkowalski](https://github.com/emilkowalski/skills/blob/HEAD/skills/find-animation-opportunities/SKILL.md) |
-| [fixing-accessibility](/docs/automation/skills/fixing-accessibility) | Fixes bounded accessibility issues in components. | [ibelick](https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-accessibility/SKILL.md) |
-| [fixing-metadata](/docs/automation/skills/fixing-metadata) | Checks titles, descriptions, canonical URLs and shared previews. | [ibelick](https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-metadata/SKILL.md) |
-| [fixing-motion-performance](/docs/automation/skills/fixing-motion-performance) | Reduces rendering work that makes animations stutter. | [ibelick](https://github.com/ibelick/ui-skills/blob/HEAD/skills/fixing-motion-performance/SKILL.md) |
+| [fixing-accessibility](/docs/automation/skills/fixing-accessibility) | Fixes bounded accessibility issues in components. | [ibelick](https://github.com/ibelick/skills/blob/HEAD/skills/fixing-accessibility/SKILL.md) |
+| [fixing-metadata](/docs/automation/skills/fixing-metadata) | Checks titles, descriptions, canonical URLs and shared previews. | [ibelick](https://github.com/ibelick/skills/blob/HEAD/skills/fixing-metadata/SKILL.md) |
+| [fixing-motion-performance](/docs/automation/skills/fixing-motion-performance) | Reduces rendering work that makes animations stutter. | [ibelick](https://github.com/ibelick/skills/blob/HEAD/skills/fixing-motion-performance/SKILL.md) |
 | [fontshare](/docs/automation/skills/fontshare) | Selects Fontshare fonts and pairings based on the project and prepares typographic samples. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/fontshare/SKILL.md) |
 | [html-show](/docs/automation/skills/html-show) | Turns real materials into a navigable HTML presentation. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/html-show/SKILL.md) |
 | [humanizer](/docs/automation/skills/humanizer) | Rewrites artificial prose while preserving the author’s information. | [blader](https://github.com/blader/humanizer/blob/HEAD/SKILL.md) |

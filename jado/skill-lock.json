@@ -119,27 +119,27 @@
       "updatedAt": "2026-09-28T06:37:34.734Z"
     },
     "fixing-accessibility": {
-      "source": "ibelick/ui-skills",
+      "source": "ibelick/skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/ibelick/ui-skills.git",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
       "skillPath": "skills/fixing-accessibility/SKILL.md",
       "skillFolderHash": "e825388bce62e4456ed3b2b899c9bc58f5873c5b",
       "installedAt": "2026-06-25T03:09:02.908Z",
       "updatedAt": "2026-06-25T03:09:02.908Z"
     },
     "fixing-metadata": {
-      "source": "ibelick/ui-skills",
+      "source": "ibelick/skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/ibelick/ui-skills.git",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
       "skillPath": "skills/fixing-metadata/SKILL.md",
       "skillFolderHash": "2906fa056416dff36892d1ff17c37de3090625b6",
       "installedAt": "2026-06-25T03:09:02.908Z",
       "updatedAt": "2026-06-25T03:09:02.908Z"
     },
     "fixing-motion-performance": {
-      "source": "ibelick/ui-skills",
+      "source": "ibelick/skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/ibelick/ui-skills.git",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
       "skillPath": "skills/fixing-motion-performance/SKILL.md",
       "skillFolderHash": "76e5757bd2eb8ff38ff667eca9b665cbd707a386",
       "installedAt": "2026-06-25T03:09:02.908Z",
