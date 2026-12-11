@@ -12,7 +12,7 @@ JADO does not include the content of these skills. `jado/skill-lock.json` record
 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | `avoid-ai-writing` | MIT |
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | `copy-editing`, `copywriting`, `product-marketing` | MIT |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animation-vocabulary`, `emil-design-eng`, `find-animation-opportunities`, `improve-animations`, `review-animations` | MIT |
-| [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | `fixing-accessibility`, `fixing-metadata`, `fixing-motion-performance` | MIT |
+| [ibelick/skills](https://github.com/ibelick/skills) | `fixing-accessibility`, `fixing-metadata`, `fixing-motion-performance` | MIT |
 | [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | `make-interfaces-feel-better` | MIT |
 | [jakubkrehel/oklch-skill](https://github.com/jakubkrehel/oklch-skill) | `oklch-skill` | MIT |
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-typography`, `better-ui`, `better-writing` | MIT |
