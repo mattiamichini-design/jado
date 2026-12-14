@@ -42,7 +42,7 @@ Only the main agent asks you, with the native question tool (`AskUserQuestion` i
 | Default mode | solo | macro | macro |
 | Model tier | fast | profile default | strong |
 
-The effective limit is the lower of the budget and the route cap shown on each route page. The model tier is passed as a per-call override when the delegation tool supports one (in Claude Code, `fast` maps to Sonnet and `strong` to Opus); otherwise the profile default applies.
+The effective limit is the lower of the budget and the route cap shown on each route page. The model tier is passed as a per-call override when the delegation tool supports one (in Claude Code, `fast` keeps the profile model and `strong` uses Opus); otherwise the profile default applies.
 
 ## Set defaults and change dials
 

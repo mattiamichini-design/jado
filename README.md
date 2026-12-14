@@ -89,7 +89,7 @@ The installer also removes the skills it manages from `~/.agents/.skill-lock.jso
 
 The paths follow `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `XDG_CONFIG_HOME` and `XDG_STATE_HOME` when those point inside your home directory. To try the installer without touching your home directory, add `--user-root DIR` or `--dry-run`.
 
-The profiles set a model for each tool, such as `claude-opus-5-5` for Claude Code and `gpt-6.1-sol` for Codex. They are defaults: edit the installed profile if your account uses other models. OpenCode profiles use the session model.
+The profiles name no model version. Claude Code profiles use a family alias such as `opus`, which resolves to the latest model of that family. Codex and OpenCode profiles use the session model, so a new model release needs no profile edit.
 
 ## Uninstall
 

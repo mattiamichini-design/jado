@@ -3,7 +3,6 @@
     {
       "id": "jado-agent-ux",
       "name": "JADO Agent UX",
-      "model": "gpt-6.1-sol",
       "reasoning": "high",
       "sandbox": "workspace-write",
       "procedure": ".agents/skills/jado-ux/SKILL.md",
@@ -13,14 +12,13 @@
         "jado-content-designer"
       ],
       "claude": {
-        "model": "claude-opus-5-5",
+        "model": "opus",
         "effort": "high"
       }
     },
     {
       "id": "jado-agent-visual",
       "name": "JADO Agent Visual",
-      "model": "gpt-6.1-sol",
       "reasoning": "high",
       "sandbox": "workspace-write",
       "procedure": ".agents/skills/jado-visual/SKILL.md",
@@ -30,14 +28,13 @@
         "jado-visual-designer"
       ],
       "claude": {
-        "model": "claude-opus-5-5",
+        "model": "opus",
         "effort": "high"
       }
     },
     {
       "id": "jado-agent-frontend",
       "name": "JADO Agent Frontend",
-      "model": "gpt-6.1-sol",
       "reasoning": "medium",
       "sandbox": "workspace-write",
       "procedure": ".agents/skills/jado-frontend/SKILL.md",
@@ -48,14 +45,13 @@
         "jado-ui-engineer"
       ],
       "claude": {
-        "model": "claude-sonnet-5-5",
+        "model": "opus",
         "effort": "medium"
       }
     },
     {
       "id": "jado-agent-ux-reviewer",
       "name": "JADO Agent UX Reviewer",
-      "model": "gpt-6.1-sol",
       "reasoning": "high",
       "sandbox": "read-only",
       "procedure": ".agents/skills/jado-ux-reviewer/SKILL.md",
@@ -63,14 +59,13 @@
         "jado-ux-reviewer"
       ],
       "claude": {
-        "model": "claude-opus-5-5",
+        "model": "opus",
         "effort": "high"
       }
     },
     {
       "id": "jado-agent-visual-reviewer",
       "name": "JADO Agent Visual Reviewer",
-      "model": "gpt-6.1-sol",
       "reasoning": "high",
       "sandbox": "read-only",
       "procedure": ".agents/skills/jado-visual-reviewer/SKILL.md",
@@ -78,7 +73,7 @@
         "jado-visual-reviewer"
       ],
       "claude": {
-        "model": "claude-opus-5-5",
+        "model": "opus",
         "effort": "high"
       }
     }

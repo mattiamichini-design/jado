@@ -62,9 +62,9 @@ export async function artifacts(root = process.cwd()) {
   const method = await readJSON(path.join(root,'jado/policies/method.json'));
   for (const key of ['stage','involvement','budget']) if (!method.dials?.[key]?.values?.[method.dials[key].default]) errors.push(`Missing default for dial: ${key}`);
   for (const agent of catalog.agents) {
-    if (!agent.id.startsWith('jado-agent-') || typeof agent.model !== 'string' || !agent.model.trim()) errors.push(`Unsupported profile binding: ${agent.id}`);
+    if (!agent.id.startsWith('jado-agent-') || (agent.model !== undefined && (typeof agent.model !== 'string' || !agent.model.trim()))) errors.push(`Unsupported profile binding: ${agent.id}`);
     if (!['low','medium','high','xhigh','max','ultra'].includes(agent.reasoning)) errors.push(`Unsupported Codex reasoning: ${agent.id}`);
-    if (typeof agent.claude?.model !== 'string' || !agent.claude.model.trim() || !['low','medium','high','xhigh','max'].includes(agent.claude?.effort)) errors.push(`Unsupported Claude binding: ${agent.id}`);
+    if (!['opus','sonnet','haiku','inherit'].includes(agent.claude?.model) || !['low','medium','high','xhigh','max'].includes(agent.claude?.effort)) errors.push(`Unsupported Claude binding: ${agent.id}`);
     for (const id of agent.roles ?? []) if (!catalog.skills.some(s => s.id === id) || id.startsWith('jado-agent-')) errors.push(`Missing assigned procedure: ${id}`);
     for (const id of agent.skills) if (!catalog.skills.some((s) => s.id === id)) errors.push(`Missing skill in ${agent.id}: ${id}`);
   }

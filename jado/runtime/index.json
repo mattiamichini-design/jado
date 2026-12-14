@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "131a7984853553dda61c707f406ca85e44f6da0049deec273dac262e20273f91",
+  "methodRevision": "c0ee007916aeb2e7bae40df3f7b20050556b4bf74ece9c14f836452426a46aab",
   "policy": {
     "name": "JADO",
     "version": "2026-10-06-v6",
@@ -76,7 +76,7 @@
         },
         "modelTiers": {
           "fast": {
-            "claude": "sonnet",
+            "claude": "profile",
             "codexReasoning": "medium",
             "use": "Generators in explore, and every agent on a lean budget."
           },
