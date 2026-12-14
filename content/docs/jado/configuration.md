@@ -31,7 +31,7 @@ Claude Code, Codex and OpenCode have native adapters, and global setup supports 
 
 For AI-assisted installation, choose the mode and tools in chat. The main agent follows [jado-install](/docs/automation/skills/jado-install) and the [setup route](/docs/jado/setup-project).
 
-The profiles carry model settings for each tool, for example `claude-opus-5-5` in Claude Code and `gpt-6.1-sol` in Codex. They are defaults: change them in the tool-specific profile if your account uses other models. OpenCode profiles inherit the session model. [Roles](/docs/jado/roles) lists the defaults.
+The profiles name no model version. Claude Code profiles use a family alias such as `opus`, which resolves to the latest model of that family. Codex and OpenCode profiles inherit the session model, so changing the model in your Codex configuration changes it for every profile. [Roles](/docs/jado/roles) lists the defaults.
 
 ## What is prepared
 

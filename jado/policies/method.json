@@ -73,7 +73,7 @@
       },
       "modelTiers": {
         "fast": {
-          "claude": "sonnet",
+          "claude": "profile",
           "codexReasoning": "medium",
           "use": "Generators in explore, and every agent on a lean budget."
         },

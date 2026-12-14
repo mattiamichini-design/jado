@@ -107,8 +107,7 @@ export function profile(agent: Agent & { instructions?: string; writeScope?: str
   return `# Generated from jado/agents.json.
 name = ${JSON.stringify(agent.id)}
 description = ${JSON.stringify(agent.description)}
-model = ${JSON.stringify(agent.model)}
-model_reasoning_effort = ${JSON.stringify(agent.reasoning)}
+${agent.model ? `model = ${JSON.stringify(agent.model)}\n` : ''}model_reasoning_effort = ${JSON.stringify(agent.reasoning)}
 sandbox_mode = ${JSON.stringify(agent.sandbox)}
 developer_instructions = ${JSON.stringify(agentPrompt(agent, root))}
 `;

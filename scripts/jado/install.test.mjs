@@ -53,7 +53,7 @@ try {
   assert((await readlink(path.join(target,'.agents/skills/research'))).startsWith('../../.jado/skills/'));
   assert((await readFile(path.join(target,'AGENTS.md'),'utf8')).includes('.jado/instructions.md'));
   assert(!(await readFile(path.join(target,'.jado/instructions.md'),'utf8')).includes('config.local.json'));
-  assert((await readFile(path.join(target,'.codex/agents/jado-agent-frontend.toml'),'utf8')).includes('gpt-6.1-sol'));
+  assert(!/^model = /m.test(await readFile(path.join(target,'.codex/agents/jado-agent-frontend.toml'),'utf8')),'Codex profiles inherit the session model');
   const catalog = JSON.parse(await readFile(path.join(target,'.jado/registry/jado-catalog.json'),'utf8'));
   for (const s of catalog.skills) await readFile(path.join(target,'.jado',s.path));
   await mkdir(path.join(target,'.agents/skills/custom'));
@@ -66,18 +66,18 @@ try {
   assert(both.changes.some(c=>c.relative==='.codex/agents/jado-agent-frontend.toml' && c.after===null));
   assert(!both.changes.some(c=>c.relative==='AGENTS.md' || c.relative==='CLAUDE.md'));
   const expectedBindings = {
-    'jado-agent-ux':['high','claude-opus-5-5','high'],
-    'jado-agent-visual':['high','claude-opus-5-5','high'],
-    'jado-agent-frontend':['medium','claude-sonnet-5-5','medium'],
-    'jado-agent-ux-reviewer':['high','claude-opus-5-5','high'],
-    'jado-agent-visual-reviewer':['high','claude-opus-5-5','high'],
+    'jado-agent-ux':['high','opus','high'],
+    'jado-agent-visual':['high','opus','high'],
+    'jado-agent-frontend':['medium','opus','medium'],
+    'jado-agent-ux-reviewer':['high','opus','high'],
+    'jado-agent-visual-reviewer':['high','opus','high'],
   };
   for (const agent of catalog.agents) {
     const [reasoning,model,effort] = expectedBindings[agent.id];
     const claude = parse(adapter(agent,'claude-code').split('---\n')[1]);
     assert.deepEqual([claude.model,claude.effort],[model,effort],'Claude settings are independent of Codex reasoning');
     const codex = await readFile(path.join(target,'.codex/agents',`${agent.id}.toml`),'utf8');
-    assert(codex.includes('model = "gpt-6.1-sol"') && codex.includes(`model_reasoning_effort = "${reasoning}"`));
+    assert(!/^model = /m.test(codex) && codex.includes(`model_reasoning_effort = "${reasoning}"`));
     const pending = both.changes.find(c=>c.relative===`.claude/agents/${agent.id}.md`);
     assert(pending?.after.content.toString().includes(`model: ${model}`),'Installed Claude profiles use the selected binding');
     if (agent.sandbox==='read-only') {

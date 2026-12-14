@@ -17,7 +17,7 @@ assert.deepEqual(current.catalog.skills.filter(s => s.design).map(s => s.id).sor
 assert(!current.catalog.skills.some(s => ['ask-design','ui-flow'].includes(s.name)), 'Retired routing must not be discoverable in the current runtime');
 for (const id of ['ask-jado','jado-flow','jado-run']) assert(current.catalog.skills.some(s => s.id === id && s.path === `.agents/skills/${id}/SKILL.md`), 'Current routing resolves to repo-owned procedures');
 assert.equal(current.document.workflows.find(w => w.id === '00-router').nodes.find(n => n.id === 'ask').ref,'ask-jado');
-assert(current.catalog.agents.every((a)=>a.id.startsWith('jado-agent-')&&a.model==='gpt-6.1-sol'));
+assert(current.catalog.agents.every((a)=>a.id.startsWith('jado-agent-')&&a.model===undefined));
 assert.equal(current.catalog.agents.filter((a)=>a.sandbox==='read-only').length,2);
 const change = (id, mutate) => {
  const document = structuredClone(current.document);

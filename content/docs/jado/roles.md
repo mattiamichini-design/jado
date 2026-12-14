@@ -17,17 +17,17 @@ Profiles use the `jado-agent-` prefix; skills describe procedures that can run i
 
 ## Models and reasoning
 
-`jado/agents.json` sets default model settings for each profile: model and effort for Claude Code, model and reasoning for Codex. The installer writes them into the tool-specific profiles. They are defaults, not requirements; edit the profile if your account uses other models. In Claude Code, profiles name explicit model IDs instead of inheriting the coordinator's model.
+`jado/agents.json` sets the model settings for each profile, and the installer writes them into the tool-specific profiles. No profile names a model version, so a new model release needs no JADO update. In Claude Code each profile names the `opus` family alias, which Claude Code resolves to the latest model of that family, and an effort; it does not inherit the coordinator's model. Codex profiles set only the reasoning and inherit the model of the session that spawns them, which comes from your Codex configuration.
 
 | Profile | Claude Code model | Effort | Codex model | Reasoning |
 | --- | --- | --- | --- | --- |
-| UX | `claude-opus-5-5` | high | `gpt-6.1-sol` | high |
-| Visual | `claude-opus-5-5` | high | `gpt-6.1-sol` | high |
-| Frontend | `claude-sonnet-5-5` | medium | `gpt-6.1-sol` | medium |
-| UX Reviewer | `claude-opus-5-5` | high | `gpt-6.1-sol` | high |
-| Visual Reviewer | `claude-opus-5-5` | high | `gpt-6.1-sol` | high |
+| UX | `opus` | high | session model | high |
+| Visual | `opus` | high | session model | high |
+| Frontend | `opus` | medium | session model | medium |
+| UX Reviewer | `opus` | high | session model | high |
+| Visual Reviewer | `opus` | high | session model | high |
 
-These are per-profile defaults, not benchmark results. The budget dial can override them per delegation through its model tier (`fast` uses Sonnet, `strong` uses Opus in Claude Code) when the delegation tool accepts a model override; exploration on a normal budget also uses the fast tier for generators. Applying a skill in solo mode retains the main session's model. OpenCode profiles inherit the session model. Provider effort labels are calibrated independently.
+These are per-profile defaults, not benchmark results. The budget dial can override them per delegation through its model tier (in Claude Code `fast` keeps the profile model and `strong` uses Opus; in Codex the tiers change only the reasoning) when the delegation tool accepts a model override; exploration on a normal budget also uses the fast tier for generators. Applying a skill in solo mode retains the main session's model. OpenCode profiles inherit the session model. Provider effort labels are calibrated independently.
 
 Each tool must support the selected model IDs and effort fields, and your account or provider must make those models available. Verify the actual model in a new session after updating; generated files do not prove successful execution. Both reviewers retain the read-only sandbox. In Claude Code their profiles also deny the known Paper, Figma Console and Figma write tools while keeping captures and inspection; other MCP servers stay protected only by the instruction. An author cannot declare its own verification independent.
 
