@@ -37,11 +37,11 @@
     "jado:stress": "node scripts/jado/install.stress.mjs"
   },
   "dependencies": {
-    "@fumadocs/base-ui": "16.17.1",
+    "@fumadocs/base-ui": "16.19.11",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "cn": "^0.5.2",
-    "fumadocs-core": "16.17.1",
-    "fumadocs-mdx": "15.4.7",
+    "fumadocs-core": "16.19.11",
+    "fumadocs-mdx": "15.6.6",
     "lucide-react": "^1.87.0",
     "mermaid": "^12.4.1",
     "next": "16.5.0",
