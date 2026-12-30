@@ -105,18 +105,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/emil-design-eng/SKILL.md",
-      "skillFolderHash": "db7a20dc1d8ad26a0307dcb45ebc79fc372f5c69",
+      "skillFolderHash": "47682fd05b9e27c56b19a6093bb25cefcb01b4b6",
       "installedAt": "2026-06-25T04:30:04.303Z",
-      "updatedAt": "2026-09-28T06:37:29.788Z"
-    },
-    "find-animation-opportunities": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/emilkowalski/skills.git",
-      "skillPath": "skills/find-animation-opportunities/SKILL.md",
-      "skillFolderHash": "e6443880f38e33cf78e5d678471eed35e8566763",
-      "installedAt": "2026-07-16T20:00:39.226Z",
-      "updatedAt": "2026-09-28T06:37:34.734Z"
+      "updatedAt": "2026-12-30T08:52:26.487Z"
     },
     "fixing-accessibility": {
       "source": "ibelick/skills",
@@ -169,9 +160,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/improve-animations/SKILL.md",
-      "skillFolderHash": "cf1f7aabac34c08f2cf833f039fa99af2f415183",
+      "skillFolderHash": "7194fb9f4b180ea4231a28cceb0c3fc1cad0c786",
       "installedAt": "2026-07-16T20:00:39.227Z",
-      "updatedAt": "2026-09-28T06:37:36.303Z"
+      "updatedAt": "2026-12-30T08:52:26.487Z"
     },
     "make-interfaces-feel-better": {
       "source": "jakubkrehel/make-interfaces-feel-better",
@@ -217,15 +208,6 @@
       "skillFolderHash": "0a6796c5667e95ed2301ba7381c123b4acb2ae1a",
       "installedAt": "2026-07-08T15:16:45.378Z",
       "updatedAt": "2026-08-21T06:33:10.783Z"
-    },
-    "review-animations": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/emilkowalski/skills.git",
-      "skillPath": "skills/review-animations/SKILL.md",
-      "skillFolderHash": "0e0d3cb3e07ca307fe946ccaf57f6c82eb75124a",
-      "installedAt": "2026-06-25T04:45:01.341Z",
-      "updatedAt": "2026-09-28T06:37:31.389Z"
     },
     "shadcn": {
       "source": "shadcn/ui",

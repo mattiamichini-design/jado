@@ -11,7 +11,7 @@ JADO does not include the content of these skills. `jado/skill-lock.json` record
 | [blader/humanizer](https://github.com/blader/humanizer) | `humanizer` | MIT |
 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | `avoid-ai-writing` | MIT |
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | `copy-editing`, `copywriting`, `product-marketing` | MIT |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animation-vocabulary`, `emil-design-eng`, `find-animation-opportunities`, `improve-animations`, `review-animations` | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animation-vocabulary`, `emil-design-eng`, `improve-animations` | MIT |
 | [ibelick/skills](https://github.com/ibelick/skills) | `fixing-accessibility`, `fixing-metadata`, `fixing-motion-performance` | MIT |
 | [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | `make-interfaces-feel-better` | MIT |
 | [jakubkrehel/oklch-skill](https://github.com/jakubkrehel/oklch-skill) | `oklch-skill` | MIT |

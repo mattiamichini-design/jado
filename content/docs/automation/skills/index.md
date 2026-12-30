@@ -2,7 +2,7 @@
 title: "Skill catalog"
 description: "JADO procedures and upstream references for design work. Each entry explains what the skill does, when to use it, how to request it and what outcome to expect."
 status: "observed"
-lastReviewed: "2026-12-11"
+lastReviewed: "2026-12-30"
 ---
 
 [How to choose a skill or agent](/docs/automation/routing)
@@ -21,8 +21,7 @@ lastReviewed: "2026-12-11"
 | [better-writing](/docs/automation/skills/better-writing) | Writes clear labels, instructions, errors and empty states. | [jakubkrehel](https://github.com/jakubkrehel/skills/blob/HEAD/skills/better-writing/SKILL.md) |
 | [copy-editing](/docs/automation/skills/copy-editing) | Improves existing marketing copy without changing its message. | [coreyhaines31](https://github.com/coreyhaines31/marketingskills/blob/HEAD/skills/copy-editing/SKILL.md) |
 | [copywriting](/docs/automation/skills/copywriting) | Writes marketing page messages and copy around an action. | [coreyhaines31](https://github.com/coreyhaines31/marketingskills/blob/HEAD/skills/copywriting/SKILL.md) |
-| [emil-design-eng](/docs/automation/skills/emil-design-eng) | Guides interaction and motion choices based on frequency and purpose. | [emilkowalski](https://github.com/emilkowalski/skills/blob/HEAD/skills/emil-design-eng/SKILL.md) |
-| [find-animation-opportunities](/docs/automation/skills/find-animation-opportunities) | Finds a few static moments where motion serves a purpose. | [emilkowalski](https://github.com/emilkowalski/skills/blob/HEAD/skills/find-animation-opportunities/SKILL.md) |
+| [emil-design-eng](/docs/automation/skills/emil-design-eng) | Designs and implements motion for a new interaction. | [emilkowalski](https://github.com/emilkowalski/skills/blob/HEAD/skills/emil-design-eng/SKILL.md) |
 | [fixing-accessibility](/docs/automation/skills/fixing-accessibility) | Fixes bounded accessibility issues in components. | [ibelick](https://github.com/ibelick/skills/blob/HEAD/skills/fixing-accessibility/SKILL.md) |
 | [fixing-metadata](/docs/automation/skills/fixing-metadata) | Checks titles, descriptions, canonical URLs and shared previews. | [ibelick](https://github.com/ibelick/skills/blob/HEAD/skills/fixing-metadata/SKILL.md) |
 | [fixing-motion-performance](/docs/automation/skills/fixing-motion-performance) | Reduces rendering work that makes animations stutter. | [ibelick](https://github.com/ibelick/skills/blob/HEAD/skills/fixing-motion-performance/SKILL.md) |
@@ -30,7 +29,7 @@ lastReviewed: "2026-12-11"
 | [html-show](/docs/automation/skills/html-show) | Turns real materials into a navigable HTML presentation. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/html-show/SKILL.md) |
 | [humanizer](/docs/automation/skills/humanizer) | Rewrites artificial prose while preserving the author’s information. | [blader](https://github.com/blader/humanizer/blob/HEAD/SKILL.md) |
 | [impeccable](/docs/automation/skills/impeccable) | Designs, evaluates or refines an interface through a targeted procedure. | [pbakaus](https://github.com/pbakaus/impeccable/blob/HEAD/.agents/skills/impeccable/SKILL.md) |
-| [improve-animations](/docs/automation/skills/improve-animations) | Examines existing motion and prepares improvement plans. | [emilkowalski](https://github.com/emilkowalski/skills/blob/HEAD/skills/improve-animations/SKILL.md) |
+| [improve-animations](/docs/automation/skills/improve-animations) | Finds missing motion, reviews existing interactions and diagnoses animation defects. | [emilkowalski](https://github.com/emilkowalski/skills/blob/HEAD/skills/improve-animations/SKILL.md) |
 | [jado-art-direction](/docs/automation/skills/jado-art-direction) | Defines a reasoned art direction before composition. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-art-direction/SKILL.md) |
 | [jado-canvas-layout](/docs/automation/skills/jado-canvas-layout) | Organizes containers and groups when working in Paper. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-canvas-layout/SKILL.md) |
 | [jado-canvas-verify](/docs/automation/skills/jado-canvas-verify) | Checks canvas structure and rendering after the final edit. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-canvas-verify/SKILL.md) |
@@ -60,7 +59,6 @@ lastReviewed: "2026-12-11"
 | [oklch-skill](/docs/automation/skills/oklch-skill) | Converts colors and builds palettes in the OKLCH model. | [jakubkrehel](https://github.com/jakubkrehel/oklch-skill/blob/HEAD/skills/oklch-skill/SKILL.md) |
 | [product-marketing](/docs/automation/skills/product-marketing) | Creates and updates shared product and messaging context. | [coreyhaines31](https://github.com/coreyhaines31/marketingskills/blob/HEAD/skills/product-marketing/SKILL.md) |
 | [research](/docs/automation/skills/research) | Investigates a question through primary sources and saves a citable dossier. | [mattpocock](https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/research/SKILL.md) |
-| [review-animations](/docs/automation/skills/review-animations) | Assesses a motion change and returns a reasoned verdict. | [emilkowalski](https://github.com/emilkowalski/skills/blob/HEAD/skills/review-animations/SKILL.md) |
 | [search](/docs/automation/skills/mobbin-search) | Finds real screens and compares their visible patterns. | [mobbin](https://github.com/mobbin/skills/blob/HEAD/skills/search/SKILL.md) |
 | [shadcn](/docs/automation/skills/shadcn) | Finds, composes and updates shadcn components in the project. | [shadcn](https://github.com/shadcn/ui/blob/HEAD/skills/shadcn/SKILL.md) |
 | [tailwind](/docs/automation/skills/tailwind) | Applies semantic tokens and layout rules in Tailwind. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/tailwind/SKILL.md) |

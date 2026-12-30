@@ -62,7 +62,7 @@ Transfer the JADO root, route and revision, dials with their limits, mode, activ
 
 [Content designer](/docs/automation/skills/jado-content-designer) distinguishes UI text (`better-writing`), new marketing copy (`copywriting`) and marketing copy revision (`copy-editing`). A mixed request assigns sections and procedures without three mandatory passes over every text.
 
-[Motion](/docs/automation/skills/jado-motion) distinguishes opportunities, specification, implementation and verification. The default profile is Frontend; Visual may receive specification only. `review-animations` remains an explicitly invoked skill; a broad audit with `improve-animations` keeps its own protocol and budget. A static capture verifies layout, not duration and interruptions.
+[Motion](/docs/automation/skills/jado-motion) distinguishes opportunities, specification, implementation and verification. Frontend implements interactions with `emil-design-eng`. Visual may only specify motion. Use `improve-animations find` for discovery and `improve-animations review` for an explicitly requested verdict. An audit keeps its assigned budget. Reserve remove, interrupt and performance fixes for implementation. A static capture verifies layout, not duration and interruptions.
 
 ## References and evidence
 

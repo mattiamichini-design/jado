@@ -6,7 +6,7 @@ lastReviewed: "2026-10-10"
 stage: "engineering"
 workflow: true
 tools: ["storybook", "coding-agents"]
-skills: ["fixing-accessibility", "review-animations", "better-writing", "ui-screenshot"]
+skills: ["fixing-accessibility", "improve-animations", "better-writing", "ui-screenshot"]
 agents: ["jado-agent-ux-reviewer", "jado-agent-visual-reviewer"]
 inputs: ["Prototype", "Design questions and hypotheses"]
 outputs: ["Test observations", "Decisions and proposal changes"]
