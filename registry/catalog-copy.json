@@ -136,27 +136,15 @@
       ]
     },
     "emil-design-eng": {
-      "description": "Guides interaction and motion choices based on frequency and purpose.",
-      "does": "Before adding motion, assesses how often the action repeats, the purpose of the effect, its curve and duration. Covers buttons, menus, tooltips, toasts and gestures with attention to feedback, origin and interruptibility. Also covers CSS properties, performance, reduced motion and touch devices. In reviews, compares the current implementation, proposal and rationale in a table.",
-      "when": "Use it as a design engineering perspective when building or refining frequent interactions and seeking clear, consistent responses. It may lead to removing motion when it slows the task. For a structured audit of all motion, use improve-animations.",
+      "description": "Designs and implements motion for a new interaction.",
+      "does": "Decides whether feedback needs motion based on purpose and frequency. Selects a technique, properties, timing, easing and exit behavior, then implements the interaction when assigned.",
+      "when": "Use for new web animations and interaction polish. Use improve-animations audit to assess existing motion across a feature.",
       "usage": "Specify the interaction, usage frequency, expected behavior and existing animation system. Show code or evidence of the result. Request a solution proportionate to the task and relevant checks for interruptions, touch and reduced motion.",
       "example": "The filter menu is opened many times a day: assess whether to animate it and define feedback, duration and behavior when I close it again immediately.",
       "outputs": [
         "Reasoned motion decision",
         "Technical proposal with properties and values",
         "Before/after comparison and relevant checks"
-      ]
-    },
-    "find-animation-opportunities": {
-      "description": "Finds a few static moments where motion serves a purpose.",
-      "does": "Examines interactions that currently have no animation and evaluates each proposal through four questions: frequency, purpose, speed and usefulness to the task. Discards decorative effects on data to be read and frequent keyboard actions. Delivers up to five to seven justified opportunities with precise recipes, plus rejected candidates. Works read-only and leaves implementation to a subsequent assignment.",
-      "when": "Use it to ask where motion could clarify a state change or provide feedback in an existing interface. To fix existing animations, choose improve-animations or review-animations.",
-      "usage": "Provide the screen or flow, components and action frequency. Request a limited set of opportunities with purpose, properties, duration and reduced-motion handling; also retain the reasons other animations would be unnecessary.",
-      "example": "Examine the projects screen and propose only animations that help explain creation, deletion or state changes. Do not modify code.",
-      "outputs": [
-        "Opportunities with location, purpose and recipe",
-        "Rejected candidates and reasons",
-        "Priorities and proposed next step"
       ]
     },
     "fixing-accessibility": {
@@ -235,15 +223,15 @@
       ]
     },
     "improve-animations": {
-      "description": "Examines existing motion and prepares improvement plans.",
-      "does": "Maps libraries, tokens, components and interaction frequency. Assesses purpose, curves, duration, origin, interruptions, performance, accessibility and consistency. Confirms findings against the code and ranks them by impact relative to effort. For selected issues, prepares plans with files, excerpts, values and checks sufficient for a separate implementer. The audit and planning phase does not modify product code.",
-      "when": "Use it to survey motion in a feature or app and establish a sequence of changes. For a single diff, use review-animations; to find where to add motion, use find-animation-opportunities. execute mode is a separate assignment to apply a plan.",
-      "usage": "Provide the area, symptoms and depth: quick, standard or deep. Specify whether you want an audit or a plan for an already selected defect. In guided mode, choose which findings become plans; these are saved in the folder specified by the skill.",
-      "example": "Examine motion in menus, dialogs and toasts. Produce a prioritized audit and plans for the two issues I select, without modifying components.",
+      "description": "Finds missing motion, reviews existing interactions and diagnoses animation defects.",
+      "does": "Find proposes useful feedback. Review gives a verdict on a component or diff. Audit ranks issues and prepares plans. Remove cuts unnecessary motion. Interrupt tests repeated input and fixes jumps. Performance traces dropped frames.",
+      "when": "Choose the mode that matches the assignment. For a new interaction, use emil-design-eng.",
+      "usage": "Run /improve-animations followed by find, review, audit, remove, interrupt or performance and the scope. Find and review are read-only. Audit writes plans only. Reserve remove and interrupt for implementation. Performance edits code only when explicitly asked to fix it.",
+      "example": "Run /improve-animations find on checkout and suggest feedback for payment failures without editing code.",
       "outputs": [
-        "Audit with evidence and priorities",
-        "Self-contained plans for selected findings",
-        "Plan index with order and dependencies"
+        "Scoped proposals or a review verdict",
+        "Prioritized plans or performance findings",
+        "Verified fixes when assigned"
       ]
     },
     "make-interfaces-feel-better": {
@@ -310,18 +298,6 @@
       ],
       "prerequisites": [
         "Requires the ability to delegate research in the background; an adaptation without delegation must be declared and authorized in the JADO contract."
-      ]
-    },
-    "review-animations": {
-      "description": "Assesses a motion change and returns a reasoned verdict.",
-      "does": "Checks motion purpose and frequency, curves, duration, origin, interruptions, animated properties, accessibility and consistency. Reads standards to propose precise values. Returns a before/after table with reasons and locations, followed by a Block or Approve outcome based on observed defects. It is a specialized review: it does not build features or fix areas unrelated to motion.",
-      "when": "Use it explicitly to verify a diff or bounded set of animations before considering it ready. For an app-wide motion roadmap, use improve-animations; applying a correction requires a separate execution assignment.",
-      "usage": "Specify the diff, components, expected behavior and available evidence. Request motion findings with file and line, replacement values and an outcome. When behavior cannot be judged from code, provide the preview or record the check still needed.",
-      "example": "Review this drawer diff: check origin, closing during a gesture, reduced motion and animated property costs. Return findings and an outcome.",
-      "outputs": [
-        "Before/after table with rationale",
-        "Issues ordered by impact",
-        "Block or Approve outcome and verification limitations"
       ]
     },
     "shadcn": {
@@ -787,7 +763,7 @@
       "description": "Designs or implements assigned motion and verifies its behavior.",
       "does": "Distinguishes opportunities, specification, implementation and review. Connects relevant skills to the purpose and stack, keeping reduced motion, interruptions and evidence explicit.",
       "when": "When deciding where motion helps, building a transition or assessing existing animations.",
-      "usage": "Specify the phase, interaction, expected frequency, stack and scope. Visual can handle specification only; Frontend implements. review-animations requires explicit user invocation.",
+      "usage": "Specify the phase, interaction, expected frequency, stack and scope. Visual can handle specification only; Frontend implements. /improve-animations review requires explicit user invocation.",
       "example": "Specify save feedback and implement it using existing primitives, also checking reduced motion and repeated actions.",
       "outputs": [
         "Specification with triggers, states and criteria, or reasons to avoid motion",

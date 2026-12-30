@@ -301,19 +301,10 @@
     {
       "id": "emil-design-eng",
       "name": "emil-design-eng",
-      "description": "This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.",
+      "description": "Build and polish UI motion and the invisible details that make an interface feel great. Decides whether something should animate, then picks the tool, properties, easing, duration, and exit, and writes it. Use when adding or changing an animation, transition, hover or press state, when polishing a popover, dropdown, tooltip, modal, toast, button, or card, or when asked what would make a component or page feel better. For React Native use animate-expo.",
       "path": "skills/emil-design-eng/SKILL.md",
       "source": "https://github.com/emilkowalski/skills/blob/HEAD/skills/emil-design-eng/SKILL.md",
-      "hash": "a993a1e593a9ac53e0c72b319ff4ef273dcfe17569a2da510fab68deb070e273",
-      "design": true
-    },
-    {
-      "id": "find-animation-opportunities",
-      "name": "find-animation-opportunities",
-      "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
-      "path": "skills/find-animation-opportunities/SKILL.md",
-      "source": "https://github.com/emilkowalski/skills/blob/HEAD/skills/find-animation-opportunities/SKILL.md",
-      "hash": "423427212a66d9d1ea2648399c9bd9d7fc7003c196e8c250f9578a8409abd184",
+      "hash": "e12fcb3211c109c648e849df98f9b1405b11c8cdbf481f87a93996e532b7297c",
       "design": true
     },
     {
@@ -364,10 +355,10 @@
     {
       "id": "improve-animations",
       "name": "improve-animations",
-      "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the animations\", \"audit the motion\", \"make this app feel better\", or wants a roadmap of animation fixes rather than a review of a single diff.",
+      "description": "Review, audit, and fix motion that already exists, in a diff, a component, or a whole app. Use when asked to review or improve animations, when one is janky, choppy, or drops frames, when asked why it's slow or whether `will-change` helps, when motion jumps, restarts, or ignores clicks if interrupted, when there's too much animation, or to find what should animate and doesn't. For building one new animation use emil-design-eng.",
       "path": "skills/improve-animations/SKILL.md",
       "source": "https://github.com/emilkowalski/skills/blob/HEAD/skills/improve-animations/SKILL.md",
-      "hash": "a2195202b98259e09cd87dce0bdf7a2bee2c156aa03ed66d2d52e7b9d056be74",
+      "hash": "10326c8e294f144714de85b1d77b8e15e33a1bcf48f332f0ebf0c2d1d489e8b9",
       "design": true
     },
     {
@@ -413,15 +404,6 @@
       "path": "skills/research/SKILL.md",
       "source": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/research/SKILL.md",
       "hash": "75b7f9bbd7ccff6755a006f8b25d319a46ecbf6bd4b4c3323965ed9cb65e78ff",
-      "design": true
-    },
-    {
-      "id": "review-animations",
-      "name": "review-animations",
-      "description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
-      "path": "skills/review-animations/SKILL.md",
-      "source": "https://github.com/emilkowalski/skills/blob/HEAD/skills/review-animations/SKILL.md",
-      "hash": "50ba5cd273ab0def08d140fd1329319b23b42bd0165c8f67644c590d3b57bbc6",
       "design": true
     },
     {
@@ -574,7 +556,7 @@
       "description": "Define useful motion, implement an approved interaction or inspect animation behavior and performance within an assigned phase.",
       "path": ".agents/skills/jado-motion/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "8150646506664b5d460624d38d985819e3567f3a4c1c7ff1447df47ed005c4fd",
+      "hash": "114d903a7caf7913e21fd88bd0c52ee1156ddcd9ec3bd630f214f9d5bb07d486",
       "design": true
     },
     {

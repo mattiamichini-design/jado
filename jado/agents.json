@@ -460,15 +460,11 @@
       "name": "Motion",
       "description": "Define useful motion, implement an approved interaction or inspect animation behavior and performance within an assigned phase.",
       "procedure": ".agents/skills/jado-motion/SKILL.md",
-      "instructions": "Record the assigned phase: design-only, implementation or review. First identify the user benefit and interaction frequency; keep a static response when motion adds no value. Specify trigger, states, duration, easing, interruption, focus continuity and reduced-motion fallback. Implementation uses the existing stack and is checked in the browser in normal, interrupted and reduced-motion states. Review stays read-only. review-animations runs only when the user invokes it.",
+      "instructions": "Record the assigned phase: design-only, implementation or review. First identify the user benefit and interaction frequency; keep a static response when motion adds no value. Specify trigger, states, duration, easing, interruption, focus continuity and reduced-motion fallback. Implementation uses the existing stack and is checked in the browser in normal, interrupted and reduced-motion states. Review stays read-only. Use improve-animations review only on explicit user request. Never run a code-editing mode during design or review.",
       "uses": [
         {
           "skill": "emil-design-eng",
-          "when": "Motion decisions or implementation."
-        },
-        {
-          "skill": "find-animation-opportunities",
-          "when": "A scoped discovery proposal is assigned."
+          "when": "Decide whether a new interaction needs motion. Build it only during implementation."
         },
         {
           "skill": "animation-vocabulary",
@@ -476,7 +472,7 @@
         },
         {
           "skill": "improve-animations",
-          "when": "An audit of existing animations is assigned with its delegation budget."
+          "when": "Use find for read-only discovery, review for an explicitly requested read-only verdict, or audit for assigned plans within the delegation budget. Use remove for unnecessary motion and interrupt for repeated input only during implementation. Use performance for dropped frames and apply fixes only when explicitly assigned to implement them."
         },
         {
           "skill": "fixing-motion-performance",

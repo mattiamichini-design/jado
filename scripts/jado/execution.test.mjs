@@ -116,7 +116,11 @@ assert.deepEqual(['better-writing','copywriting','copy-editing'].filter(id => us
 for (const id of ['fontshare','better-typography','better-colors','oklch-skill']) assert(uses('jado-art-direction').includes(id), `Art direction reaches ${id}`);
 assert(/explicitly assigns/.test(procedures.find(p => p.id === 'jado-researcher').uses.find(u => u.skill === 'research').when),'Documentary research never invokes the upstream delegation protocol by default');
 assert(/Refine or ship/.test(procedures.find(p => p.id === 'jado-visual-designer').uses.find(u => u.skill === 'jado-canvas-verify').when),'Exploration skips full canvas verification');
-assert(!uses('jado-motion').includes('review-animations'),'review-animations stays user-invoked');
+const motion = procedures.find(p => p.id === 'jado-motion');
+assert(uses('jado-motion').includes('emil-design-eng'));
+const modes = motion.uses.find(u => u.skill === 'improve-animations').when.split(/\W+/);
+for (const mode of ['find','review','audit','remove','interrupt','performance']) assert(modes.includes(mode));
+assert.match(motion.instructions, /review only on explicit user request/);
 assert(uses('jado-ux-architect').includes('mobbin-search') && uses('jado-ux-architect').includes('jado-ux-artifacts'));
 assert.equal(catalog.agents.length,5);
 assert(catalog.agents.every(a => !catalog.skills.some(s => s.id === a.id)),'Profile and procedure names never collide');
