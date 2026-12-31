@@ -56,13 +56,13 @@ flowchart TD
   n_route -->|"Route-changing gap"| n_ask
   n_ask -->|"Gap resolved"| n_route
   n_route -->|"Precise fix"| n_rpatch
-  n_route -->|"Open decision the user wants to make"| n_rdecide
-  n_route -->|"Code from a direction or selected canvas"| n_rbuild
-  n_route -->|"Paper alternatives"| n_rexplore
+  n_route -.->|"Open decision the user wants to make · explore/refine only"| n_rdecide
+  n_route -.->|"Code from a direction or selected canvas · refine/ship only"| n_rbuild
+  n_route -.->|"Paper alternatives · explore/refine only"| n_rexplore
   n_route -->|"Several stages in one mandate"| n_rstaged
-  n_route -->|"Competing perspectives on one decision"| n_rcouncil
-  n_route -->|"VariantHub named"| n_rvh
-  n_route -->|"References or moodboard"| n_rresearch
+  n_route -.->|"Competing perspectives on one decision · explore/refine only"| n_rcouncil
+  n_route -.->|"VariantHub named · explore/refine only"| n_rvh
+  n_route -.->|"References or moodboard · explore/refine only"| n_rresearch
   n_rpatch --> n_contract
   n_rdecide --> n_contract
   n_rbuild --> n_contract
@@ -146,19 +146,19 @@ The route ends here.
 
 ### Which route fits the outcome?
 
-Pick the smallest route that produces the requested result. A defined fix goes straight to the patch route.
+Pick the smallest route that produces the requested result. A defined fix goes straight to the patch route. A route that does not support the stage is not offered: when the request needs it, change the stage first.
 
 ID: `route`.
 
 - Route-changing gap → «Resolve a route-changing gap».
 - Precise fix → «Patch».
-- Open decision the user wants to make → «Decide with the user».
-- Code from a direction or selected canvas → «Build».
-- Paper alternatives → «Explore alternatives».
+- Open decision the user wants to make (explore, refine only) → «Decide with the user».
+- Code from a direction or selected canvas (refine, ship only) → «Build».
+- Paper alternatives (explore, refine only) → «Explore alternatives».
 - Several stages in one mandate → «Staged delivery».
-- Competing perspectives on one decision → «Council».
-- VariantHub named → «VariantHub».
-- References or moodboard → «Visual research».
+- Competing perspectives on one decision (explore, refine only) → «Council».
+- VariantHub named (explore, refine only) → «VariantHub».
+- References or moodboard (explore, refine only) → «Visual research».
 
 ### Resolve a route-changing gap
 

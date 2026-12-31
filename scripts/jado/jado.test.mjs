@@ -91,7 +91,11 @@ for (const route of ['R03','R05','R07','R08','R09']) assert(change(route,w=>{w.n
 // A repair changes the paths, so the comparison runs again on the repaired revision.
 for (const [route, repair, to] of [['R05','fix','present'],['R07','canvas_fix','canvas_gate'],['R09','fix','smoke']]) {
   assert(change(route,w=>{w.edges.find(e=>e.from===repair).to=to;}).some(e=>e.includes(`Repair ${repair} must return to check flow`)),`${route}: ${repair} -> ${to} keeps an old comparison`);
+  assert(change(route,w=>{w.edges.find(e=>e.from===repair).stages=['explore'];}).some(e=>e.includes(`Repair ${repair} must return to check flow in refine`)),`${route}: ${repair} returns in every stage that reaches it`);
+  assert(change(route,w=>{w.edges.push({id:'refine-exit',from:repair,to,label:'',stages:['refine']});}).some(e=>e.includes(`Repair ${repair} must return to check flow in refine`)),`${route}: ${repair} has no second exit in one stage`);
 }
+assert(change('R01',w=>{w.edges.find(e=>e.from===w.entry).stages=['ship'];}).some(e=>e.includes('no exit in refine')),'A stage-limited exit cannot leave a dead end');
+assert(change('00-router',w=>{delete w.edges.find(e=>e.to==='rbuild').stages;}).some(e=>e.includes('R04 does not support explore')),'The router cannot offer a route that rejects the stage');
 // The comparison comes before the choice and before the check that covers the screens it adds.
 for (const [route, a, b] of [['R03','flow','human'],['R05','flow','self'],['R09','flow','smoke']]) {
   assert(change(route,w=>{const at={[a]:b,[b]:a};for(const e of w.edges){e.from=at[e.from]??e.from;e.to=at[e.to]??e.to;}}).some(e=>e.includes(`before ${b}`)),`${route}: ${a} cannot move after ${b}`);
@@ -168,7 +172,7 @@ assert.deepEqual(council.independentNodes, ['r','u','v'], 'Council authors stay 
 const list = await routes();
 assert.deepEqual(list.routes.map(r => r.id), current.document.workflows.map(w => w.id));
 assert(['explore','refine','ship'].every(s => list.inferStageFrom[s]), 'The list is enough to infer the stage before resolving');
-for (const w of current.document.workflows) for (const stage of w.stages ?? ['refine']) {
+for (const w of current.document.workflows) for (const stage of w.stages ?? ['explore','refine','ship']) {
   const run = await resolve({ route:w.id, stage });
   const packet = JSON.parse(await readFile(`jado/runtime/${w.id}.json`,'utf8'));
   const ids = reachable(w, undefined, stage), live = w.edges.filter(e => (!e.stages || e.stages.includes(stage)) && ids.has(e.from));
@@ -182,13 +186,22 @@ for (const w of current.document.workflows) for (const stage of w.stages ?? ['re
       if (s.read.startsWith('.agents/')) await readFile(s.read,'utf8');
     }
     if (kind === 'tool') assert.equal(s.tool, ref);
-    if (kind === 'subflow') assert.equal(s.resolve, `--route ${ref} --stage ${stage} --involvement checkpoints --budget normal`, 'A subroute replaces the limits and keeps the dials');
+    if (kind === 'subflow') {
+      assert.equal(s.resolve, `--route ${ref} --stage ${stage} --involvement checkpoints --budget normal`, 'A subroute replaces the limits and keeps the dials');
+      const args = s.resolve.split(' ');
+      assert.equal((await resolve(Object.fromEntries(args.flatMap((a,i) => i % 2 ? [] : [[a.slice(2),args[i+1]]])))).route.id, ref, `${stage}: the command for ${ref} runs`);
+    }
   }
   for (const r of packet.guards?.required ?? []) if (!r.requiredAt || r.requiredAt.includes(stage)) assert(run.steps.find(s => s.id === r.id)?.requiredBefore.length, `${w.id} ${stage}: ${r.id} stays protected`);
   assert(Buffer.byteLength(print(run)) < Buffer.byteLength(JSON.stringify(packet,null,2)) + Buffer.byteLength(await readFile('jado/runtime/index.json')), `${w.id}: shorter than the index and the packet`);
   assert.deepEqual(JSON.parse(print(run)), JSON.parse(JSON.stringify(run)), 'The printed form is valid JSON');
 }
 const steps = async (route, stage) => (await resolve({ route, stage })).steps;
+const destinations = current.document.workflows.find(w => w.id === '00-router').nodes.filter(n => n.kind === 'subflow').map(n => current.document.workflows.find(w => w.id === n.ref));
+for (const stage of ['explore','refine','ship']) {
+  const offered = (await steps('00-router',stage)).filter(s => s.kind === 'subflow').map(s => s.resolve.split(' ')[1]);
+  assert.deepEqual(offered.sort(), destinations.filter(w => !w.stages || w.stages.includes(stage)).map(w => w.id).sort(), `${stage}: the router offers every route that supports it`);
+}
 assert(!(await steps('R05','explore')).some(s => s.id === 'review'), 'Explore never offers the review');
 assert.equal((await steps('R05','explore')).find(s => s.id === 'flow').read, '.agents/skills/jado-path-diff/SKILL.md');
 const canvasReview = (await steps('R07','ship')).find(s => s.id === 'canvas_review');

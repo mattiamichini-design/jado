@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "6063727d44f4e8470c6207cf70b58eae18af53e3500738c8930988872ea4b78f",
+  "methodRevision": "d1617f4b7f317310275a0602af64e9f3eed5e0075fb46aa31e8a5c6a599225f4",
   "workflow": {
     "id": "00-router",
     "title": "Entry and route selection",
@@ -73,7 +73,7 @@
         "id": "route",
         "kind": "decision",
         "label": "Which route fits the outcome?",
-        "detail": "Pick the smallest route that produces the requested result. A defined fix goes straight to the patch route."
+        "detail": "Pick the smallest route that produces the requested result. A defined fix goes straight to the patch route. A route that does not support the stage is not offered: when the request needs it, change the stage first."
       },
       {
         "id": "ask",
@@ -228,19 +228,31 @@
         "id": "route-rdecide",
         "from": "route",
         "to": "rdecide",
-        "label": "Open decision the user wants to make"
+        "label": "Open decision the user wants to make",
+        "stages": [
+          "explore",
+          "refine"
+        ]
       },
       {
         "id": "route-rbuild",
         "from": "route",
         "to": "rbuild",
-        "label": "Code from a direction or selected canvas"
+        "label": "Code from a direction or selected canvas",
+        "stages": [
+          "refine",
+          "ship"
+        ]
       },
       {
         "id": "route-rexplore",
         "from": "route",
         "to": "rexplore",
-        "label": "Paper alternatives"
+        "label": "Paper alternatives",
+        "stages": [
+          "explore",
+          "refine"
+        ]
       },
       {
         "id": "route-rstaged",
@@ -252,19 +264,31 @@
         "id": "route-rcouncil",
         "from": "route",
         "to": "rcouncil",
-        "label": "Competing perspectives on one decision"
+        "label": "Competing perspectives on one decision",
+        "stages": [
+          "explore",
+          "refine"
+        ]
       },
       {
         "id": "route-rvh",
         "from": "route",
         "to": "rvh",
-        "label": "VariantHub named"
+        "label": "VariantHub named",
+        "stages": [
+          "explore",
+          "refine"
+        ]
       },
       {
         "id": "route-rresearch",
         "from": "route",
         "to": "rresearch",
-        "label": "References or moodboard"
+        "label": "References or moodboard",
+        "stages": [
+          "explore",
+          "refine"
+        ]
       },
       {
         "id": "rpatch-contract",

@@ -103,7 +103,7 @@ const twice = structuredClone(document);
 const router = twice.workflows.find(w=>w.id==='00-router');
 router.nodes.push({...router.nodes.find(n=>n.id==='rcouncil'),id:'second'});
 router.edges.push({id:'route-second',from:'route',to:'second',label:'Second council'},{id:'second-contract',from:'second',to:'contract',label:''});
-const repeated=executionPlan(twice,catalog,guards,'00-router','macro',{branches:{'00-router/intent':['intent-route'],'00-router/route':['route-rcouncil','route-second']}});
+const repeated=executionPlan(twice,catalog,guards,'00-router','macro',{stage:'refine',branches:{'00-router/intent':['intent-route'],'00-router/route':['route-rcouncil','route-second']}});
 const councils = repeated.assignments.filter(a => a.profile);
 assert.equal(councils.length,6);
 assert.equal(new Set(councils.map(a=>a.context)).size,6);

@@ -42,7 +42,7 @@ Complete when an executor could start from the contract alone, without rediscove
 
 ## 4. Execute with caps
 
-Walk the resolver's steps from the first one. Before each step, open the file in its `read`; leave by the exit in `next` whose condition holds, or by every exit when they carry no condition. A step with `requiredBefore` comes before every step it names, on every path. Parallelize independent outputs up to `limits.concurrent` and keep one writer per shared artifact, including each Paper document. Assign UI engineering only for an identified technical problem or an explicit request.
+Walk the resolver's steps from the first one. When a step has `read`, open that file before the step. Leave by the exit in `next` whose condition holds, or by every exit when they carry no condition. A step with `requiredBefore` comes before every step it names, on every path. Parallelize independent outputs up to `limits.concurrent` and keep one writer per shared artifact, including each Paper document. Assign UI engineering only for an identified technical problem or an explicit request.
 
 Bound every loop with the resolver's `rules`: **fix passes** up to `maxFixPasses`, the stage's `selfCheck`, one capture per visual group, one review per changed revision. At a cap, deliver with the remaining issues listed. Iteration rounds the user requests spend the same budget; at its limit, deliver and ask for more.
 

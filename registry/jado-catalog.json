@@ -546,7 +546,7 @@
       "description": "Coordinate a JADO run started by jado-run — resolve dials and route, assign executors, cap loops, ask at checkpoints and deliver with evidence.",
       "path": ".agents/skills/jado-flow/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "e288faee8f9a33ad9dfd6b5a0cacce57f0a3add3957018d0d0a6cd1432e15d04",
+      "hash": "b22c80f66dec189c9502c80cb5e62af5e08972f0790f23ca46a12b4fdcb24cf3",
       "design": true
     },
     {

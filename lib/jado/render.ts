@@ -1,4 +1,4 @@
-import { assignedAgent, type Catalog, type Agent, type GraphDocument, type SkillUse, type Workflow } from './schema.ts';
+import { assignedAgent, type Catalog, type Agent, type GraphDocument, type ResolvedUse, type SkillUse, type Workflow } from './schema.ts';
 
 // Template wording of the generated playbook pages.
 const t = {
@@ -78,12 +78,12 @@ export function workflowIndex(document: GraphDocument) {
   return `# JADO workflow diagrams\n\n<!-- Generated from jado/workflows.json. Do not edit. -->\n\nRead-only diagrams from the canonical graph. Operational workflows define activities and delivery checks; dashed arrows exist only in the stages they name. Follow the linked playbook page for conditions, permissions and completion checks. Edit the source graph on a branch, regenerate, verify and review the diff in a pull request.\n\n${diagrams}\n`;
 }
 
-export type Procedure = Omit<Agent, 'model' | 'reasoning' | 'sandbox' | 'skills'> & { instructions: string; writeScope: string; uses: SkillUse[]; modelInvocable?: boolean };
+export type Procedure = Omit<Agent, 'model' | 'reasoning' | 'sandbox' | 'skills' | 'uses'> & { instructions: string; writeScope: string; uses: SkillUse[]; modelInvocable?: boolean };
 type Inventory = { entries: { id: string; path: string }[] };
 // Owned procedures live in .agents/skills; upstream references install into skills/. Paths are relative to the JADO root.
-export const withPaths = (uses: SkillUse[], imported: Inventory) => uses.map(u => ({ ...u, path: imported.entries.find(s => s.id === u.skill)?.path ?? `.agents/skills/${u.skill}/SKILL.md` }));
+export const withPaths = (uses: SkillUse[], imported: Inventory): ResolvedUse[] => uses.map(u => ({ ...u, path: imported.entries.find(s => s.id === u.skill)?.path ?? `.agents/skills/${u.skill}/SKILL.md` }));
 // One wording for the conditional skills, shared by the generated procedures and the native profiles.
-export const skillList = (uses: SkillUse[]) => uses.map(u => `- \`${u.skill}\` (\`${u.path}\`): ${u.when}`).join('\n');
+export const skillList = (uses: ResolvedUse[]) => uses.map(u => `- \`${u.skill}\` (\`${u.path}\`): ${u.when}`).join('\n');
 export function resolveAgents(source: { entries: Pick<Agent, 'id' | 'name' | 'model' | 'reasoning' | 'claude' | 'sandbox' | 'procedure' | 'roles'>[]; procedures: Procedure[] }, imported: Inventory) {
   return source.entries.map(binding => {
     const procedure = source.procedures.find(p => p.procedure === binding.procedure);
