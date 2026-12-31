@@ -21,6 +21,7 @@ Read a skill only when its condition applies. Paths are relative to the JADO roo
 - `make-interfaces-feel-better` (`skills/make-interfaces-feel-better/SKILL.md`): Ship stage polish of an accepted design.
 - `jado-reference-analysis` (`.agents/skills/jado-reference-analysis/SKILL.md`): Inspected references need interpretation for this design.
 - `jado-motion` (`.agents/skills/jado-motion/SKILL.md`): Interaction intent is assigned; use design-only mode.
+- `jado-path-diff` (`.agents/skills/jado-path-diff/SKILL.md`): Proposals or a redesign may change steps, where a click leads or how the user goes back: write the paths before drawing and take the diff before presenting.
 
 ## Scope and handoff
 

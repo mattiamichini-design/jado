@@ -766,6 +766,29 @@
       ]
     },
     {
+      "id": "jado-path-diff",
+      "name": "jado-path-diff",
+      "description": "Draws the user flow of each design proposal and marks how it differs from today.",
+      "source": {
+        "kind": "local",
+        "author": "JADO",
+        "repository": "mattiamichini-design/jado",
+        "path": ".agents/skills/jado-path-diff/SKILL.md",
+        "url": "https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-path-diff/SKILL.md",
+        "localPath": ".agents/skills/jado-path-diff/SKILL.md",
+        "localUrl": "https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-path-diff/SKILL.md"
+      },
+      "does": "Writes the path of one task for today’s product and for every proposal, from the entry point to the way back. Compares them on five points: entry, steps, choices, destination of each action and return. When a path differs, it draws the flows side by side with new, changed and removed steps marked, next to the proposal’s screens, and lists the steps that have no screen yet.",
+      "when": "Use it before presenting design proposals, alternatives or a redesign that may change steps, where a click leads or how the user goes back. The JADO routes that produce proposals already include it. It can also run on its own when someone asks for the user flow of a proposal.",
+      "usage": "Provide the proposals and their screens, the task they serve and where today’s flow can be read: the running product, the code or an approved canvas. The project’s own conventions decide names, placement and language of the drawings.",
+      "example": "Use jado-path-diff on the three booking proposals: show the path of each one against today’s flow, including what happens after a click on a room and how the user goes back.",
+      "outputs": [
+        "One line per proposal: steps new, changed and removed, or unchanged",
+        "Flows side by side with the differences marked, only where the path differs",
+        "Steps that still need a screen"
+      ]
+    },
+    {
       "id": "jado-reference-analysis",
       "name": "jado-reference-analysis",
       "description": "Interprets references before using them in design decisions.",

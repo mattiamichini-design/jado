@@ -4,6 +4,9 @@
 ## Result
 <what was produced, with links to artifacts and captures>
 
+## User flow
+<one line per design proposal, as returned by jado-path-diff, "unchanged" included>
+
 ## Checks
 | Check | Outcome | Evidence | Coverage |
 
@@ -24,4 +27,4 @@
 JADO run · <route> · <stage> · <involvement> · <budget> · delegations <used>/<limit> · fix passes <used> · questions <asked> · <success|partial|blocked|failed>
 ```
 
-Drop a section that has no content, except the decision log and the run summary line. When project instructions name a JADO run log, append the run summary line there.
+Drop a section that has no content, except the decision log and the run summary line. The user flow section is required whenever the result holds a design proposal: without its lines, run `jado-path-diff` (`.agents/skills/jado-path-diff/SKILL.md`) before delivering. When project instructions name a JADO run log, append the run summary line there.

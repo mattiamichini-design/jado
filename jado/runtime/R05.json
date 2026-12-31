@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "c0ee007916aeb2e7bae40df3f7b20050556b4bf74ece9c14f836452426a46aab",
+  "methodRevision": "e9894552b49d340075b6259de813d1823d44735b12a991e8e87f790ac6af0808",
   "workflow": {
     "id": "R05",
     "title": "R05 · Explore alternatives",
@@ -13,13 +13,13 @@
       "refine"
     ],
     "status": "proposed",
-    "lastReviewed": "2026-10-06",
+    "lastReviewed": "2026-12-31",
     "stage": "operations",
     "inputs": [
       "Brief and comparison question"
     ],
     "outputs": [
-      "Comparable alternatives and a recorded selection"
+      "Comparable alternatives, the user flow of each one that differs, and a recorded selection"
     ],
     "budget": {
       "newDelegations": 4,
@@ -60,6 +60,13 @@
         "kind": "action",
         "label": "Self-check within the stage cap",
         "detail": "Explore: fix only broken text, clipping, overlaps or missing content, at most one pass. Refine: jado-canvas-verify, at most two passes. List remaining issues instead of polishing."
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "label": "Compare the user flows",
+        "detail": "Run it on the finished alternatives, reusing a current diff. Draw each path that differs beside its screens, add the screens a gap asks for, and keep one line per alternative for the delivery.",
+        "ref": "jado-path-diff"
       },
       {
         "id": "check",
@@ -155,8 +162,14 @@
         "label": ""
       },
       {
-        "id": "self-check",
+        "id": "self-flow",
         "from": "self",
+        "to": "flow",
+        "label": ""
+      },
+      {
+        "id": "flow-check",
+        "from": "flow",
         "to": "check",
         "label": ""
       },
@@ -246,6 +259,10 @@
       {
         "id": "choose",
         "kind": "human"
+      },
+      {
+        "id": "flow",
+        "kind": "skill"
       }
     ],
     "completionNodes": [
@@ -260,6 +277,10 @@
     ]
   },
   "skills": [
+    {
+      "id": "jado-path-diff",
+      "path": ".agents/skills/jado-path-diff/SKILL.md"
+    },
     {
       "id": "jado-researcher",
       "path": ".agents/skills/jado-researcher/SKILL.md"

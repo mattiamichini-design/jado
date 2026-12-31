@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "c0ee007916aeb2e7bae40df3f7b20050556b4bf74ece9c14f836452426a46aab",
+  "methodRevision": "e9894552b49d340075b6259de813d1823d44735b12a991e8e87f790ac6af0808",
   "workflow": {
     "id": "R09",
     "title": "R09 · VariantHub on explicit request",
@@ -13,7 +13,7 @@
       "refine"
     ],
     "status": "proposed",
-    "lastReviewed": "2026-10-06",
+    "lastReviewed": "2026-12-31",
     "stage": "operations",
     "inputs": [
       "Explicit VariantHub request and ready infrastructure"
@@ -100,6 +100,13 @@
         "detail": "Check visual comparison and targeted behavior for required functions."
       },
       {
+        "id": "flow",
+        "kind": "skill",
+        "label": "Compare the user flows",
+        "detail": "Compare the variants with the path in use today and show where they part; otherwise one line says the flow is unchanged.",
+        "ref": "jado-path-diff"
+      },
+      {
         "id": "fix",
         "kind": "action",
         "label": "Repair the comparison",
@@ -168,10 +175,16 @@
         "label": ""
       },
       {
-        "id": "e10",
+        "id": "gate-flow",
         "from": "gate",
-        "to": "human",
+        "to": "flow",
         "label": "Yes"
+      },
+      {
+        "id": "flow-human",
+        "from": "flow",
+        "to": "human",
+        "label": ""
       },
       {
         "id": "e11",
@@ -202,6 +215,10 @@
       {
         "id": "human",
         "kind": "human"
+      },
+      {
+        "id": "flow",
+        "kind": "skill"
       }
     ],
     "completionNodes": [
@@ -214,6 +231,10 @@
     ]
   },
   "skills": [
+    {
+      "id": "jado-path-diff",
+      "path": ".agents/skills/jado-path-diff/SKILL.md"
+    },
     {
       "id": "jado-ui-builder",
       "path": ".agents/skills/jado-ui-builder/SKILL.md"

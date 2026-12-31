@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "c0ee007916aeb2e7bae40df3f7b20050556b4bf74ece9c14f836452426a46aab",
+  "methodRevision": "e9894552b49d340075b6259de813d1823d44735b12a991e8e87f790ac6af0808",
   "workflow": {
     "id": "R08",
     "title": "R08 · Council",
@@ -13,7 +13,7 @@
       "refine"
     ],
     "status": "proposed",
-    "lastReviewed": "2026-10-06",
+    "lastReviewed": "2026-12-31",
     "stage": "operations",
     "inputs": [
       "Decision question, criteria and constraints"
@@ -61,6 +61,13 @@
         "kind": "action",
         "label": "Compare independent proposals",
         "detail": "Collect every proposal before sharing any of them."
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "label": "Compare the user flows",
+        "detail": "Put the proposals on the same task and show where their paths part; otherwise one line says the flow is unchanged.",
+        "ref": "jado-path-diff"
       },
       {
         "id": "conflict",
@@ -137,8 +144,14 @@
         "label": ""
       },
       {
-        "id": "collect-conflict",
+        "id": "collect-flow",
         "from": "collect",
+        "to": "flow",
+        "label": ""
+      },
+      {
+        "id": "flow-conflict",
+        "from": "flow",
         "to": "conflict",
         "label": ""
       },
@@ -185,6 +198,10 @@
       {
         "id": "collect",
         "kind": "action"
+      },
+      {
+        "id": "flow",
+        "kind": "skill"
       }
     ],
     "completionNodes": [
@@ -200,6 +217,10 @@
     ]
   },
   "skills": [
+    {
+      "id": "jado-path-diff",
+      "path": ".agents/skills/jado-path-diff/SKILL.md"
+    },
     {
       "id": "jado-researcher",
       "path": ".agents/skills/jado-researcher/SKILL.md"

@@ -58,7 +58,8 @@
     "jado-frontend",
     "jado-ux-traceability",
     "jado-art-direction",
-    "jado-motion"
+    "jado-motion",
+    "jado-path-diff"
   ],
   "agents": [
     "jado-agent-ux",

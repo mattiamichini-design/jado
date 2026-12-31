@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "c0ee007916aeb2e7bae40df3f7b20050556b4bf74ece9c14f836452426a46aab",
+  "methodRevision": "e9894552b49d340075b6259de813d1823d44735b12a991e8e87f790ac6af0808",
   "workflow": {
     "id": "R03",
     "title": "R03 · Decide with the user",
@@ -13,7 +13,7 @@
       "refine"
     ],
     "status": "proposed",
-    "lastReviewed": "2026-10-06",
+    "lastReviewed": "2026-12-31",
     "stage": "operations",
     "inputs": [
       "Open decision and existing choices"
@@ -67,6 +67,13 @@
         "kind": "action",
         "label": "Prepare the options",
         "detail": "Prepare 2–4 substantively different options with explicit criteria, tradeoffs and a recommended option."
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "label": "Compare the user flows",
+        "detail": "Options that change steps, destinations or ways back carry their user flow; otherwise one line says the flow is unchanged.",
+        "ref": "jado-path-diff"
       },
       {
         "id": "human",
@@ -137,8 +144,14 @@
         "label": ""
       },
       {
-        "id": "choices-human",
+        "id": "choices-flow",
         "from": "choices",
+        "to": "flow",
+        "label": ""
+      },
+      {
+        "id": "flow-human",
+        "from": "flow",
         "to": "human",
         "label": ""
       },
@@ -161,6 +174,10 @@
       {
         "id": "human",
         "kind": "human"
+      },
+      {
+        "id": "flow",
+        "kind": "skill"
       }
     ],
     "completionNodes": [
@@ -172,6 +189,10 @@
     {
       "id": "jado-art-direction",
       "path": ".agents/skills/jado-art-direction/SKILL.md"
+    },
+    {
+      "id": "jado-path-diff",
+      "path": ".agents/skills/jado-path-diff/SKILL.md"
     },
     {
       "id": "jado-researcher",

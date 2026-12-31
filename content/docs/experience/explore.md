@@ -6,7 +6,7 @@ lastReviewed: "2026-09-30"
 stage: "experience"
 workflow: true
 tools: ["varianthub", "paper"]
-skills: ["varianthub"]
+skills: ["varianthub","jado-path-diff"]
 agents: ["jado-agent-frontend", "jado-agent-visual"]
 inputs: ["Design question", "Constraints"]
 outputs: ["Comparable variants", "Decision"]
@@ -23,8 +23,9 @@ Use a comparison when a layout, interaction or hierarchy decision is open. Choos
 3. Choose `component` for a fragment or `page` for a complete experience.
 4. Create the variants, register them with stable IDs and update the metadata allowlist where required.
 5. Open the catalog and direct route; verify that reload works and all variants are visible.
-6. Present the comparison. A request to create or combine variants does not authorize promotion.
-7. Bring the selected direction into the [prototype to test](/docs/engineering/implement). Use **Promote** only when a contribution to shared code is requested and its scope is agreed.
+6. Compare the user flows with [jado-path-diff](/docs/automation/skills/jado-path-diff): where a variant changes steps, destinations or the way back, show its flow beside it.
+7. Present the comparison. A request to create or combine variants does not authorize promotion.
+8. Bring the selected direction into the [prototype to test](/docs/engineering/implement). Use **Promote** only when a contribution to shared code is requested and its scope is agreed.
 
 ## Verify the comparison
 

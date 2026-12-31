@@ -96,6 +96,8 @@ Record `stopAfter`, artifact, change, constraints, decisions, author and verific
 
 A checkpoint preserves the method revision, artifact, valid decisions, missing checks, remaining budget and next action. Resume with the same author; revalidate only changed dependencies. The budget does not reset.
 
+Every delivery with a design proposal carries its user flow: [jado-path-diff](/docs/automation/skills/jado-path-diff) compares each proposal with today’s path, draws the ones that differ and reports the others in one line. The routes that produce proposals guard this step, and the delivery format asks for its lines.
+
 For artifacts, use [jado-ux-artifacts](/docs/automation/skills/jado-ux-artifacts); for an assigned extended baseline, use [jado-ux-traceability](/docs/automation/skills/jado-ux-traceability). The root in new projects is `docs/ux/`.
 
 [Roles](/docs/jado/roles) · [Configuration](/docs/jado/configuration)

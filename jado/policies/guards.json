@@ -29,6 +29,10 @@
       {
         "id": "human",
         "kind": "human"
+      },
+      {
+        "id": "flow",
+        "kind": "skill"
       }
     ],
     "completionNodes": [
@@ -67,6 +71,10 @@
       {
         "id": "choose",
         "kind": "human"
+      },
+      {
+        "id": "flow",
+        "kind": "skill"
       }
     ],
     "completionNodes": [
@@ -126,6 +134,14 @@
         "before": [
           "ux_done"
         ]
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "before": [
+          "canvas_done",
+          "done"
+        ]
       }
     ],
     "completionNodes": [
@@ -146,6 +162,10 @@
       {
         "id": "collect",
         "kind": "action"
+      },
+      {
+        "id": "flow",
+        "kind": "skill"
       }
     ],
     "completionNodes": [
@@ -169,6 +189,10 @@
       {
         "id": "human",
         "kind": "human"
+      },
+      {
+        "id": "flow",
+        "kind": "skill"
       }
     ],
     "completionNodes": [

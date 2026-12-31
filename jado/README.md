@@ -109,6 +109,7 @@ flowchart TD
   n_ux["Clarify flow and states"]
   n_visual["Sketch visual directions"]
   n_choices["Prepare the options"]
+  n_flow["Compare the user flows"]
   n_human["Ask the user"]
   n_contract["Record choice and criteria"]
   n_next(["Deliver the decision"])
@@ -120,7 +121,8 @@ flowchart TD
   n_research --> n_choices
   n_ux --> n_choices
   n_visual --> n_choices
-  n_choices --> n_human
+  n_choices --> n_flow
+  n_flow --> n_human
   n_human --> n_contract
   n_contract --> n_next
 ```
@@ -183,6 +185,7 @@ flowchart TD
   n_r["Collect blocking evidence"]
   n_d["Design the alternatives"]
   n_self["Self-check within the stage cap"]
+  n_flow["Compare the user flows"]
   n_check{"Does the stage need an independent review?"}
   n_review["Review the alternatives"]
   n_fix["Repair blocking findings"]
@@ -198,7 +201,8 @@ flowchart TD
   n_evidence -->|"No"| n_d
   n_r --> n_d
   n_d --> n_self
-  n_self --> n_check
+  n_self --> n_flow
+  n_flow --> n_check
   n_check -.->|"No review · explore/refine only"| n_present
   n_check -.->|"Independent review · refine only"| n_review
   n_review -->|"No blocking findings"| n_present
@@ -232,6 +236,7 @@ flowchart TD
   n_copy_needed{"Does the content need work?"}
   n_copy["Prepare the content"]
   n_design["Design the canvas"]
+  n_flow["Compare the user flows"]
   n_canvas_check{"Does the stage need an independent canvas review?"}
   n_canvas_review["Review the canvas"]
   n_canvas_gate{"Is the canvas accepted?"}
@@ -260,7 +265,8 @@ flowchart TD
   n_copy_needed -->|"New, changed or unapproved"| n_copy
   n_copy_needed -->|"Approved and unchanged: reuse"| n_design
   n_copy --> n_design
-  n_design --> n_canvas_check
+  n_design --> n_flow
+  n_flow --> n_canvas_check
   n_canvas_check -.->|"Self-check only · explore/refine only"| n_canvas_gate
   n_canvas_check -->|"Independent review"| n_canvas_review
   n_canvas_review --> n_canvas_gate
@@ -293,6 +299,7 @@ flowchart TD
   n_u["UX proposal"]
   n_v["Visual proposal"]
   n_collect["Compare independent proposals"]
+  n_flow["Compare the user flows"]
   n_conflict{"Is there a substantive conflict?"}
   n_reply["One targeted reply"]
   n_decision["Record the decision"]
@@ -305,7 +312,8 @@ flowchart TD
   n_r --> n_collect
   n_u --> n_collect
   n_v --> n_collect
-  n_collect --> n_conflict
+  n_collect --> n_flow
+  n_flow --> n_conflict
   n_conflict -->|"Yes"| n_reply
   n_conflict -->|"No"| n_decision
   n_reply --> n_decision
@@ -333,6 +341,7 @@ flowchart TD
   n_done(["Deliver the alternatives"])
   n_production(["Hand off to verified integration"])
   n_gate{"Is comparison working and verified?"}
+  n_flow["Compare the user flows"]
   n_fix["Repair the comparison"]
   n_stop(["Report unverified comparison"])
   n_p --> n_ready
@@ -344,7 +353,8 @@ flowchart TD
   n_promote -->|"No"| n_done
   n_promote -->|"Yes, authorized"| n_production
   n_smoke --> n_gate
-  n_gate -->|"Yes"| n_human
+  n_gate -->|"Yes"| n_flow
+  n_flow --> n_human
   n_gate -->|"No, within budget"| n_fix
   n_fix -->|"Recheck"| n_smoke
   n_gate -->|"Budget exhausted or blocked"| n_stop

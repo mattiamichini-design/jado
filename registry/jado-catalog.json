@@ -529,7 +529,7 @@
       "description": "Coordinate a JADO run started by jado-run — resolve dials and route, assign executors, cap loops, ask at checkpoints and deliver with evidence.",
       "path": ".agents/skills/jado-flow/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "9e3e58b6e2db63da74ca12da046b76d7c20fbc6ee667a1730f5d2d2349643144",
+      "hash": "b9a909b32cbbbb6deccaa7ae7e8136d53648a3597a58356f1973cb70a3b93588",
       "design": true
     },
     {
@@ -557,6 +557,15 @@
       "path": ".agents/skills/jado-motion/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
       "hash": "114d903a7caf7913e21fd88bd0c52ee1156ddcd9ec3bd630f214f9d5bb07d486",
+      "design": true
+    },
+    {
+      "id": "jado-path-diff",
+      "name": "jado-path-diff",
+      "description": "Use before presenting design proposals, alternatives or a redesign. Draws the user flow of each one and marks what differs from today (steps, where a click leads, how the user goes back). Also when the user asks for the user flow of a proposal.",
+      "path": ".agents/skills/jado-path-diff/SKILL.md",
+      "source": "local snapshot; upstream provenance not established in the lock",
+      "hash": "4ea5a68afc93568eb27a341d70d767227e9dc5ac1b959bac13a46159d8d79138",
       "design": true
     },
     {
@@ -619,7 +628,7 @@
       "description": "Analyze tasks, flows, journeys and states; author requested UX artifacts and observable acceptance criteria.",
       "path": ".agents/skills/jado-ux-architect/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "5184f8f2154c06f9e355a90c4eece19c61b4d0866d37047c3c07739ef8dd5710",
+      "hash": "0549f2ea4a378a30876f3d332ced0eedd9de8f5afde26570128e10e90b977340",
       "design": true
     },
     {
@@ -664,7 +673,7 @@
       "description": "Design composition and hierarchy from a selected direction; build and verify assigned canvas work.",
       "path": ".agents/skills/jado-visual-designer/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "7e6763f9c26e3803835e5f7af0c5e6bc81703de7d88e44c611bb111e3baa74a7",
+      "hash": "1d5b2b1940f64a5b9c28fb2fc79f3520b9fb2faea4177c7af839b91a06388700",
       "design": true
     },
     {

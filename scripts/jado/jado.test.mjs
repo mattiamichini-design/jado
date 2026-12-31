@@ -82,6 +82,9 @@ console.log('JADO regressions passed: references, gate bypass, readonly review, 
 
 assert(change('R07',w=>{w.edges.push({id:'bypass-canvas',from:'design',to:'canvas_done',label:'bypass'});}).some(e=>e.includes('bypass')),'Canvas-only delivery keeps its gate');
 assert(change('R07',w=>{w.edges.push({id:'bypass-ux',from:'result',to:'ux_done',label:'bypass'});}).some(e=>e.includes('bypass')),'UX-only delivery keeps its verification gate');
+for (const [route, from, to] of [['R03','choices','human'],['R05','self','check'],['R07','design','canvas_check'],['R08','collect','conflict'],['R09','gate','human']]) {
+  assert(change(route,w=>{w.edges.push({id:'bypass-flow',from,to,label:'bypass'});}).some(e=>e.includes('flow')&&e.includes('bypass')),`${route}: proposals cannot skip the user flow comparison`);
+}
 
 const index = await readFile('jado/README.md','utf8');
 assert.equal(index, workflowIndex(current.document), 'The Mermaid index follows the canonical graph');
@@ -109,11 +112,12 @@ assert(current.document.workflows.length <= 12, 'The graph stays small enough to
 // Entry skills stay model-invoked; internal procedures load by path, so their descriptions stay out of every session.
 const hidden = async (id) => /^disable-model-invocation: true$/m.test((await readFile(`.agents/skills/${id}/SKILL.md`,'utf8')).split('\n---')[0]);
 for (const id of ['jado-run','ask-jado','jado-install']) assert(!(await hidden(id)), `${id} remains an entry point`);
+assert(!(await hidden('jado-path-diff')), 'Proposals drawn outside a route still reach the path diff');
 const procedureIds = JSON.parse(await readFile('jado/agents.json','utf8')).procedures.map(p => p.id);
 for (const id of ['jado-flow','jado-evidence-contract','jado-canvas-verify',...procedureIds]) assert(await hidden(id), `${id} is reached by path, not by implicit invocation`);
 
 // Branch files and formats sit beside SKILL.md and are reached by relative links that must resolve.
-for (const id of ['jado-flow','jado-evidence-contract','jado-install']) {
+for (const id of ['jado-flow','jado-evidence-contract','jado-install','jado-path-diff']) {
   const text = await readFile(`.agents/skills/${id}/SKILL.md`,'utf8');
   for (const [, link] of text.matchAll(/\]\(([A-Z-]+\.md)\)/g)) await readFile(`.agents/skills/${id}/${link}`,'utf8');
 }

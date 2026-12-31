@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "c0ee007916aeb2e7bae40df3f7b20050556b4bf74ece9c14f836452426a46aab",
+  "methodRevision": "e9894552b49d340075b6259de813d1823d44735b12a991e8e87f790ac6af0808",
   "workflow": {
     "id": "R07",
     "title": "R07 · Staged delivery",
@@ -14,7 +14,7 @@
       "ship"
     ],
     "status": "proposed",
-    "lastReviewed": "2026-10-06",
+    "lastReviewed": "2026-12-31",
     "stage": "operations",
     "inputs": [
       "Brief, delegated authority, stopAfter and budget"
@@ -100,6 +100,13 @@
         "label": "Design the canvas",
         "detail": "Integrate the copy as the single canvas writer; follow the stage's variant count, fidelity and fix cap.",
         "ref": "jado-visual-designer"
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "label": "Compare the user flows",
+        "detail": "Compare the canvas with the path in use today. Draw the flow beside the screens when it differs; otherwise one line says it is unchanged. Run it again when a repair changes a step.",
+        "ref": "jado-path-diff"
       },
       {
         "id": "canvas_check",
@@ -275,8 +282,14 @@
         "label": ""
       },
       {
-        "id": "design-canvas_check",
+        "id": "design-flow",
         "from": "design",
+        "to": "flow",
+        "label": ""
+      },
+      {
+        "id": "flow-canvas_check",
+        "from": "flow",
         "to": "canvas_check",
         "label": ""
       },
@@ -438,6 +451,14 @@
         "before": [
           "ux_done"
         ]
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "before": [
+          "canvas_done",
+          "done"
+        ]
       }
     ],
     "completionNodes": [
@@ -461,6 +482,10 @@
     {
       "id": "jado-evidence-contract",
       "path": ".agents/skills/jado-evidence-contract/SKILL.md"
+    },
+    {
+      "id": "jado-path-diff",
+      "path": ".agents/skills/jado-path-diff/SKILL.md"
     },
     {
       "id": "jado-researcher",

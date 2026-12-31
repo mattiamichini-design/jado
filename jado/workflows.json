@@ -607,7 +607,7 @@
         "refine"
       ],
       "status": "proposed",
-      "lastReviewed": "2026-10-06",
+      "lastReviewed": "2026-12-31",
       "stage": "operations",
       "inputs": [
         "Open decision and existing choices"
@@ -684,6 +684,17 @@
           "position": {
             "x": 0,
             "y": 1000
+          }
+        },
+        {
+          "id": "flow",
+          "kind": "skill",
+          "label": "Compare the user flows",
+          "detail": "Options that change steps, destinations or ways back carry their user flow; otherwise one line says the flow is unchanged.",
+          "ref": "jado-path-diff",
+          "position": {
+            "x": 0,
+            "y": 1100
           }
         },
         {
@@ -767,8 +778,14 @@
           "label": ""
         },
         {
-          "id": "choices-human",
+          "id": "choices-flow",
           "from": "choices",
+          "to": "flow",
+          "label": ""
+        },
+        {
+          "id": "flow-human",
+          "from": "flow",
           "to": "human",
           "label": ""
         },
@@ -1108,13 +1125,13 @@
         "refine"
       ],
       "status": "proposed",
-      "lastReviewed": "2026-10-06",
+      "lastReviewed": "2026-12-31",
       "stage": "operations",
       "inputs": [
         "Brief and comparison question"
       ],
       "outputs": [
-        "Comparable alternatives and a recorded selection"
+        "Comparable alternatives, the user flow of each one that differs, and a recorded selection"
       ],
       "budget": {
         "newDelegations": 4,
@@ -1174,6 +1191,17 @@
           "position": {
             "x": 0,
             "y": 800
+          }
+        },
+        {
+          "id": "flow",
+          "kind": "skill",
+          "label": "Compare the user flows",
+          "detail": "Run it on the finished alternatives, reusing a current diff. Draw each path that differs beside its screens, add the screens a gap asks for, and keep one line per alternative for the delivery.",
+          "ref": "jado-path-diff",
+          "position": {
+            "x": 0,
+            "y": 900
           }
         },
         {
@@ -1310,8 +1338,14 @@
           "label": ""
         },
         {
-          "id": "self-check",
+          "id": "self-flow",
           "from": "self",
+          "to": "flow",
+          "label": ""
+        },
+        {
+          "id": "flow-check",
+          "from": "flow",
           "to": "check",
           "label": ""
         },
@@ -1409,7 +1443,7 @@
         "ship"
       ],
       "status": "proposed",
-      "lastReviewed": "2026-10-06",
+      "lastReviewed": "2026-12-31",
       "stage": "operations",
       "inputs": [
         "Brief, delegated authority, stopAfter and budget"
@@ -1538,6 +1572,17 @@
           "position": {
             "x": 0,
             "y": 2000
+          }
+        },
+        {
+          "id": "flow",
+          "kind": "skill",
+          "label": "Compare the user flows",
+          "detail": "Compare the canvas with the path in use today. Draw the flow beside the screens when it differs; otherwise one line says it is unchanged. Run it again when a repair changes a step.",
+          "ref": "jado-path-diff",
+          "position": {
+            "x": 0,
+            "y": 2100
           }
         },
         {
@@ -1766,8 +1811,14 @@
           "label": ""
         },
         {
-          "id": "design-canvas_check",
+          "id": "design-flow",
           "from": "design",
+          "to": "flow",
+          "label": ""
+        },
+        {
+          "id": "flow-canvas_check",
+          "from": "flow",
           "to": "canvas_check",
           "label": ""
         },
@@ -1895,7 +1946,7 @@
         "refine"
       ],
       "status": "proposed",
-      "lastReviewed": "2026-10-06",
+      "lastReviewed": "2026-12-31",
       "stage": "operations",
       "inputs": [
         "Decision question, criteria and constraints"
@@ -1962,6 +2013,17 @@
           "position": {
             "x": 0,
             "y": 800
+          }
+        },
+        {
+          "id": "flow",
+          "kind": "skill",
+          "label": "Compare the user flows",
+          "detail": "Put the proposals on the same task and show where their paths part; otherwise one line says the flow is unchanged.",
+          "ref": "jado-path-diff",
+          "position": {
+            "x": 0,
+            "y": 900
           }
         },
         {
@@ -2063,8 +2125,14 @@
           "label": ""
         },
         {
-          "id": "collect-conflict",
+          "id": "collect-flow",
           "from": "collect",
+          "to": "flow",
+          "label": ""
+        },
+        {
+          "id": "flow-conflict",
+          "from": "flow",
           "to": "conflict",
           "label": ""
         },
@@ -2118,7 +2186,7 @@
         "refine"
       ],
       "status": "proposed",
-      "lastReviewed": "2026-10-06",
+      "lastReviewed": "2026-12-31",
       "stage": "operations",
       "inputs": [
         "Explicit VariantHub request and ready infrastructure"
@@ -2249,6 +2317,17 @@
           "detail": "Check visual comparison and targeted behavior for required functions."
         },
         {
+          "id": "flow",
+          "kind": "skill",
+          "label": "Compare the user flows",
+          "detail": "Compare the variants with the path in use today and show where they part; otherwise one line says the flow is unchanged.",
+          "ref": "jado-path-diff",
+          "position": {
+            "x": 170,
+            "y": 1540
+          }
+        },
+        {
           "id": "fix",
           "kind": "action",
           "label": "Repair the comparison",
@@ -2325,10 +2404,16 @@
           "label": ""
         },
         {
-          "id": "e10",
+          "id": "gate-flow",
           "from": "gate",
-          "to": "human",
+          "to": "flow",
           "label": "Yes"
+        },
+        {
+          "id": "flow-human",
+          "from": "flow",
+          "to": "human",
+          "label": ""
         },
         {
           "id": "e11",

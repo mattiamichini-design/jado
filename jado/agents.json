@@ -119,6 +119,10 @@
         {
           "skill": "jado-evidence-contract",
           "when": "The stage persists evidence."
+        },
+        {
+          "skill": "jado-path-diff",
+          "when": "Proposals or a redesign may change steps, where a click leads or how the user goes back: write the paths before drawing and take the diff before presenting."
         }
       ],
       "writeScope": "Assigned UX specifications and artifacts; implementation requires its own scope."
@@ -157,6 +161,10 @@
         {
           "skill": "jado-motion",
           "when": "Interaction intent is assigned; use design-only mode."
+        },
+        {
+          "skill": "jado-path-diff",
+          "when": "Proposals or a redesign may change steps, where a click leads or how the user goes back: write the paths before drawing and take the diff before presenting."
         }
       ],
       "writeScope": "Assigned visual specification, artboards and nodes; exclusive canvas writing during the phase."

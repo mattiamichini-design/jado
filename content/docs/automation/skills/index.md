@@ -2,7 +2,7 @@
 title: "Skill catalog"
 description: "JADO procedures and upstream references for design work. Each entry explains what the skill does, when to use it, how to request it and what outcome to expect."
 status: "observed"
-lastReviewed: "2026-12-30"
+lastReviewed: "2026-12-31"
 ---
 
 [How to choose a skill or agent](/docs/automation/routing)
@@ -41,6 +41,7 @@ lastReviewed: "2026-12-30"
 | [jado-frontend](/docs/automation/skills/jado-frontend) | Design systems, implementation and technical corrections in the same context. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-frontend/SKILL.md) |
 | [jado-install](/docs/automation/skills/jado-install) | Installs JADO locally or globally, links a repository to the global method and guides migration of design instructions. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-install/SKILL.md) |
 | [jado-motion](/docs/automation/skills/jado-motion) | Designs or implements assigned motion and verifies its behavior. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-motion/SKILL.md) |
+| [jado-path-diff](/docs/automation/skills/jado-path-diff) | Draws the user flow of each design proposal and marks how it differs from today. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-path-diff/SKILL.md) |
 | [jado-reference-analysis](/docs/automation/skills/jado-reference-analysis) | Interprets references before using them in design decisions. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-reference-analysis/SKILL.md) |
 | [jado-researcher](/docs/automation/skills/jado-researcher) | Gathers evidence about users, needs, the problem and domain, with stated sources and limitations. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-researcher/SKILL.md) |
 | [jado-run](/docs/automation/skills/jado-run) | Starts an assignment using the current JADO method and catalog. | [JADO](https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-run/SKILL.md) |
