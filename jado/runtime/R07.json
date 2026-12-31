@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "e9894552b49d340075b6259de813d1823d44735b12a991e8e87f790ac6af0808",
+  "methodRevision": "6063727d44f4e8470c6207cf70b58eae18af53e3500738c8930988872ea4b78f",
   "workflow": {
     "id": "R07",
     "title": "R07 · Staged delivery",
@@ -105,7 +105,7 @@
         "id": "flow",
         "kind": "skill",
         "label": "Compare the user flows",
-        "detail": "Compare the canvas with the path in use today. Draw the flow beside the screens when it differs; otherwise one line says it is unchanged. Run it again when a repair changes a step.",
+        "detail": "Reuse a current diff. Compare the canvas with the path in use today. Draw the flow beside the screens when it differs; otherwise one line says it is unchanged.",
         "ref": "jado-path-diff"
       },
       {
@@ -131,7 +131,7 @@
         "id": "canvas_fix",
         "kind": "action",
         "label": "Repair the canvas",
-        "detail": "The same designer repairs one batch, recaptures and verifies the findings."
+        "detail": "The same designer repairs one batch and recaptures. The comparison and the review that the stage needs run again on the repaired revision."
       },
       {
         "id": "code_scope",
@@ -334,9 +334,9 @@
         "label": "Decision or budget missing"
       },
       {
-        "id": "canvas_fix-canvas_gate",
+        "id": "canvas_fix-flow",
         "from": "canvas_fix",
-        "to": "canvas_gate",
+        "to": "flow",
         "label": ""
       },
       {
@@ -458,6 +458,13 @@
         "before": [
           "canvas_done",
           "done"
+        ],
+        "ref": "jado-path-diff",
+        "precedes": [
+          "canvas_check"
+        ],
+        "rerunAfter": [
+          "canvas_fix"
         ]
       }
     ],

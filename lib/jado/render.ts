@@ -1,4 +1,4 @@
-import { assignedAgent, type Catalog, type Agent, type GraphDocument, type Workflow } from './schema.ts';
+import { assignedAgent, type Catalog, type Agent, type GraphDocument, type SkillUse, type Workflow } from './schema.ts';
 
 // Template wording of the generated playbook pages.
 const t = {
@@ -78,28 +78,37 @@ export function workflowIndex(document: GraphDocument) {
   return `# JADO workflow diagrams\n\n<!-- Generated from jado/workflows.json. Do not edit. -->\n\nRead-only diagrams from the canonical graph. Operational workflows define activities and delivery checks; dashed arrows exist only in the stages they name. Follow the linked playbook page for conditions, permissions and completion checks. Edit the source graph on a branch, regenerate, verify and review the diff in a pull request.\n\n${diagrams}\n`;
 }
 
-export type Procedure = Omit<Agent, 'model' | 'reasoning' | 'sandbox' | 'skills'> & { instructions: string; writeScope: string; uses: { skill: string; when: string }[] };
-export function resolveAgents(source: { entries: Pick<Agent, 'id' | 'name' | 'model' | 'reasoning' | 'claude' | 'sandbox' | 'procedure' | 'roles'>[]; procedures: Procedure[] }) {
+export type Procedure = Omit<Agent, 'model' | 'reasoning' | 'sandbox' | 'skills'> & { instructions: string; writeScope: string; uses: SkillUse[]; modelInvocable?: boolean };
+type Inventory = { entries: { id: string; path: string }[] };
+// Owned procedures live in .agents/skills; upstream references install into skills/. Paths are relative to the JADO root.
+export const withPaths = (uses: SkillUse[], imported: Inventory) => uses.map(u => ({ ...u, path: imported.entries.find(s => s.id === u.skill)?.path ?? `.agents/skills/${u.skill}/SKILL.md` }));
+// One wording for the conditional skills, shared by the generated procedures and the native profiles.
+export const skillList = (uses: SkillUse[]) => uses.map(u => `- \`${u.skill}\` (\`${u.path}\`): ${u.when}`).join('\n');
+export function resolveAgents(source: { entries: Pick<Agent, 'id' | 'name' | 'model' | 'reasoning' | 'claude' | 'sandbox' | 'procedure' | 'roles'>[]; procedures: Procedure[] }, imported: Inventory) {
   return source.entries.map(binding => {
     const procedure = source.procedures.find(p => p.procedure === binding.procedure);
     if (!procedure) throw new Error(`Missing profile procedure: ${binding.id}`);
-    return { ...procedure, skills: procedure.uses.map(u => u.skill), ...binding };
+    return { ...procedure, uses: withPaths(procedure.uses, imported), skills: procedure.uses.map(u => u.skill), ...binding };
   });
 }
 
 export function agentPrompt(agent: Agent & { instructions?: string; writeScope?: string }, root?: string) {
-  const source = root ?? 'the JADO root supplied in jadoRoot';
+  const source = root ?? 'the JADO root supplied in jadoRoot, otherwise `.jado` in the project or in the home directory';
   return `You are ${agent.id}: ${agent.name}.
 
-The primary agent assigns you work from a selected JADO route through a contract: route, stage, involvement, budget and their resolved limits (variant count, fidelity, maxFixPasses, review, evidence level), goal, scope, decisions and checks. Method source: ${source}. Read the procedure the contract names (default ${agent.procedure}); it lists its conditional skills with paths relative to the JADO root. Consult the graph or the catalog only when a required capability is missing.
+The primary agent assigns you work from a selected JADO route through a contract: route, stage, involvement, budget and their resolved limits (variant count, fidelity, maxFixPasses, review, evidence level), goal, scope, decisions and checks. Method source: ${source}. Your procedure is the text below; when the contract names another one, read that file. Paths are relative to the JADO root. Consult the graph or the catalog only when a required capability is missing.
 
 ${agent.instructions ?? agent.description}
-${agent.roles?.length ? `\nActivities you can run in this context: ${agent.roles.join(', ')}. Run only those the contract assigns.\n` : ''}
+${agent.roles?.length ? `\nActivities you can run in this context: ${agent.roles.join(', ')}. Run only those the contract assigns.\n` : ''}${agent.uses?.length ? `
+Read each of these skills when its condition applies, before the work it covers:
+
+${skillList(agent.uses)}
+` : ''}
 Write scope: ${agent.writeScope ?? 'Assigned artifact.'}
 
 Work at the contract's stage. A fix pass is one batch of edits, one fresh capture and one check; at maxFixPasses, deliver with the remaining issues listed. The primary agent owns every user question: for a choice that belongs to the user, continue on your recommended default when it is reversible, mark it provisional and add it to questions; pause the dependent work only for irreversible or out-of-scope choices. Delegation and scope expansion need an explicit assignment.${agent.sandbox === 'read-only' ? ' Stay read-only: product files, Paper, Figma and every other canvas stay unchanged, even when a tool would allow edits.' : ''}
 
-Commits, pushes, deployment, global configuration, credentials and method changes are outside this assignment. Return the handoff defined in .agents/skills/jado-evidence-contract/SKILL.md, reporting only what you actually did and observed.
+Commits, pushes, deployment, global configuration, credentials and method changes are outside this assignment. Return the handoff in .agents/skills/jado-evidence-contract/HANDOFF-FORMAT.md, reporting only what you actually did and observed: the artifact revision, then ${agent.sandbox === 'read-only' ? 'each finding with its severity, element, criterion and evidence from that revision' : 'each check with its outcome and evidence from that revision, the decisions taken and the open questions'}.
 `;
 }
 
@@ -121,9 +130,9 @@ description: Start JADO design work — research, UX, visuals, content, design s
 
 # Start a JADO assignment
 
-1. Locate the method. Use the JADO directory supplied by the user or contract; in the JADO repository, use the current directory. Read jado/runtime/index.json for the revision, policy and routes. If the root is missing, ask for it before claiming to run the method.
+1. Locate the method. Use the JADO directory supplied by the user or contract; in the JADO repository, use the current directory. If the root is missing, ask for it before claiming to run the method.
 2. For questions about JADO skills, agents, workflows or next steps, read .agents/skills/ask-jado/SKILL.md and return guidance without executing.
-3. For work, read .agents/skills/jado-flow/SKILL.md. It resolves the three dials (stage, involvement, budget), selects the route, records the contract, coordinates roles and checks delivery. Resume an assigned route from its checkpoint instead of re-routing.
+3. For work, run node <jadoRoot>/.agents/skills/jado-flow/scripts/resolve.mjs. It lists the routes and what each stage is inferred from; skip the list when the contract names both. Resolve the run once with --route, the product root as --project, and --stage when the request states or implies one: it prints the dials, the limits, every step with its skill path, and the files to read next. Without Node, read jado/runtime/index.json and the packet it names. Follow .agents/skills/jado-flow/SKILL.md with that output. Resume an assigned route from its checkpoint instead of re-routing.
 4. Method changes are separate from product work: edit canonical sources in the JADO source checkout on a dedicated branch, run npm run jado:compile, npm run check and npm run build, and open a pull request. Merge only with authorization. An installed .jado copy keeps its revision until an explicit install or update.
 `;
 }

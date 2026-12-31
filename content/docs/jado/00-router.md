@@ -96,7 +96,7 @@ Continue with «Resolve stage, involvement and budget».
 
 ### Resolve stage, involvement and budget
 
-Use explicit choices, then a valid checkpoint, then the project's 'JADO defaults' line, then policy defaults. When the stage is unstated, infer it: ideas, options or moodboards mean explore; a selected direction means refine; production code or release means ship. Announce the resolved dials in one line; ask only in pair involvement or when two readings would produce different work.
+Use explicit choices, then a valid checkpoint, then the project's 'JADO defaults' line, then policy defaults. When the stage is unstated, infer it from the request. Announce the resolved dials in one line; ask only in pair involvement or when two readings would produce different work.
 
 ID: `dials`.
 

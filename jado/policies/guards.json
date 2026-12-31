@@ -32,7 +32,11 @@
       },
       {
         "id": "flow",
-        "kind": "skill"
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "human"
+        ]
       }
     ],
     "completionNodes": [
@@ -74,7 +78,16 @@
       },
       {
         "id": "flow",
-        "kind": "skill"
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "self",
+          "present",
+          "stop"
+        ],
+        "rerunAfter": [
+          "fix"
+        ]
       }
     ],
     "completionNodes": [
@@ -141,6 +154,13 @@
         "before": [
           "canvas_done",
           "done"
+        ],
+        "ref": "jado-path-diff",
+        "precedes": [
+          "canvas_check"
+        ],
+        "rerunAfter": [
+          "canvas_fix"
         ]
       }
     ],
@@ -165,7 +185,12 @@
       },
       {
         "id": "flow",
-        "kind": "skill"
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "decision",
+          "wait"
+        ]
       }
     ],
     "completionNodes": [
@@ -192,7 +217,15 @@
       },
       {
         "id": "flow",
-        "kind": "skill"
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "smoke",
+          "human"
+        ],
+        "rerunAfter": [
+          "fix"
+        ]
       }
     ],
     "completionNodes": [

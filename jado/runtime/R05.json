@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "e9894552b49d340075b6259de813d1823d44735b12a991e8e87f790ac6af0808",
+  "methodRevision": "6063727d44f4e8470c6207cf70b58eae18af53e3500738c8930988872ea4b78f",
   "workflow": {
     "id": "R05",
     "title": "R05 · Explore alternatives",
@@ -56,17 +56,17 @@
         "ref": "jado-visual-designer"
       },
       {
-        "id": "self",
-        "kind": "action",
-        "label": "Self-check within the stage cap",
-        "detail": "Explore: fix only broken text, clipping, overlaps or missing content, at most one pass. Refine: jado-canvas-verify, at most two passes. List remaining issues instead of polishing."
-      },
-      {
         "id": "flow",
         "kind": "skill",
         "label": "Compare the user flows",
         "detail": "Run it on the finished alternatives, reusing a current diff. Draw each path that differs beside its screens, add the screens a gap asks for, and keep one line per alternative for the delivery.",
         "ref": "jado-path-diff"
+      },
+      {
+        "id": "self",
+        "kind": "action",
+        "label": "Self-check within the stage cap",
+        "detail": "Check the final screens, those added by the comparison included. Explore: fix only broken text, clipping, overlaps or missing content, at most one pass. Refine: jado-canvas-verify (`.agents/skills/jado-canvas-verify/SKILL.md`), at most two passes. List remaining issues instead of polishing."
       },
       {
         "id": "check",
@@ -85,13 +85,13 @@
         "id": "fix",
         "kind": "action",
         "label": "Repair blocking findings",
-        "detail": "The same designer spends one fix pass and recaptures; the flow continues with the fresh capture."
+        "detail": "The same designer spends one repair batch and recaptures. The repaired alternatives go through the comparison, the self-check and the review again."
       },
       {
         "id": "present",
         "kind": "action",
         "label": "Present the options",
-        "detail": "Show each option with its hypothesis, capture and known issues; recommend one with reasons."
+        "detail": "Show each option with its hypothesis, capture, user flow line and known issues, blocking findings left by the cap included; recommend one with reasons."
       },
       {
         "id": "choose",
@@ -156,20 +156,20 @@
         "label": ""
       },
       {
-        "id": "d-self",
+        "id": "d-flow",
         "from": "d",
-        "to": "self",
-        "label": ""
-      },
-      {
-        "id": "self-flow",
-        "from": "self",
         "to": "flow",
         "label": ""
       },
       {
-        "id": "flow-check",
+        "id": "flow-self",
         "from": "flow",
+        "to": "self",
+        "label": ""
+      },
+      {
+        "id": "self-check",
+        "from": "self",
         "to": "check",
         "label": ""
       },
@@ -196,18 +196,18 @@
         "id": "review-present",
         "from": "review",
         "to": "present",
-        "label": "No blocking findings"
+        "label": "No blocking findings, or no repair batch left"
       },
       {
         "id": "review-fix",
         "from": "review",
         "to": "fix",
-        "label": "Blocking findings"
+        "label": "Blocking findings, repair batch left"
       },
       {
-        "id": "fix-present",
+        "id": "fix-flow",
         "from": "fix",
-        "to": "present",
+        "to": "flow",
         "label": ""
       },
       {
@@ -262,7 +262,16 @@
       },
       {
         "id": "flow",
-        "kind": "skill"
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "self",
+          "present",
+          "stop"
+        ],
+        "rerunAfter": [
+          "fix"
+        ]
       }
     ],
     "completionNodes": [

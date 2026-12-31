@@ -7,11 +7,11 @@ description: Use before presenting design proposals, alternatives or a redesign.
 
 A **path** is what one person does to finish one task, written as steps: place → action → what opens. A **path diff** sets the path of each proposal against the baseline and marks where they part. An empty diff is a valid result: one line reports it and nothing is drawn.
 
-Whoever prepares the proposals runs this in the current context, before the proposals reach the user. Reuse a current diff instead of repeating it.
+The agent that presents the proposals owns the diff and takes it before the final check of the screens. It reuses a diff that is still current, such as one in the designer's handoff. Screens that a gap asks for are drawn by the surface's one writer.
 
 ## 1. Write the paths
 
-Choose one task that every proposal serves, with the same person, start and goal. The **baseline** is the path in use today, read from the running product or the code. When the proposals are versions of an approved direction, that direction is the baseline. With neither, the recommended proposal is.
+Choose one task that every proposal serves, with the same person, start and goal. A proposal that serves another task is `not comparable`: name its task in its line and compare the rest. The **baseline** is the path in use today, read from the running product or the code. When the proposals are versions of an approved direction, that direction is the baseline. With neither, the first proposal stands in as the **provisional baseline**: the others are compared with it, and its own line says so.
 
 Write the baseline and each proposal as numbered steps with shared names. Follow each path past its main action: open an item, open something inside that item, then close or go back. An exit that leaves the main path, such as closing a panel halfway, is a lettered side step (4a) of the step it leaves.
 
@@ -33,9 +33,9 @@ Compare each proposal with the baseline on five **points**:
 
 A change of copy, icon, color, size or position that leaves the five points equal is layout, so its diff is empty. A control the proposal takes away changes the step that used it, even when another control leads to the same place.
 
-When the diff is empty for every proposal, report `User flow: unchanged · <paths compared>` and stop here.
+When no comparable proposal has a difference, skip step 3.
 
-Complete when every proposal has an outcome on each of the five points.
+Complete when every comparable proposal has an outcome on each of the five points.
 
 ## 3. Draw the flows
 
@@ -47,16 +47,19 @@ Complete when the drawings alone show where the proposals part, with the screens
 
 ## 4. Close the gaps and report
 
-A **gap** is a step where the proposal parts from the baseline and that has no screen, or a control whose destination no source states. The user cannot judge the proposal there. Add the screen or state the destination when it is in scope, otherwise report the gap.
+A **gap** is a step where the proposal parts from the baseline and that has no screen, or a step marked `assumed`. The user cannot judge the proposal there. Add the screen or find the source when it is in scope, otherwise report the gap; an `assumed` outcome stays one until a source or the user confirms it.
 
-Return one line per proposal, in the message that presents the proposals. `parts at` is the first step that differs; side steps count.
+Return one line per proposal, in the message that presents the proposals, in the form its outcome calls for. `parts at` is the first step that differs; side steps count.
 
 ```text
 User flow · <proposal>: <n> new, <n> changed, <n> removed · parts at <step> · <link> · gaps: <none, or the steps>
+User flow · <proposal>: unchanged · <task> · against <baseline> · gaps: <none, or the steps>
+User flow · <proposal>: provisional baseline · <task> · gaps: <none, or the steps>
+User flow · <proposal>: not comparable · serves <its task>
 ```
 
 A later edit that touches one of the five points makes that line stale: take the diff again.
 
 After the selection, `jado-ux-artifacts` (`.agents/skills/jado-ux-artifacts/SKILL.md`) saves the chosen path when the project keeps UX documents.
 
-Complete when every presented proposal has its line, unchanged ones included.
+Complete when every presented proposal has its own line.

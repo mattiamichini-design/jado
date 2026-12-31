@@ -4,7 +4,7 @@ Read this before the first delegation of a run.
 
 ## Modes
 
-- `solo`: you author everything; delegate only a stage-required independent review. With a `lean` budget that review spends the single delegation the budget reserves for it, unless the user waived the review explicitly.
+- `solo`: you author everything; delegate only a stage-required independent review. With a `lean` budget that review spends the single delegation the budget reserves for it, unless the user waived the review explicitly. Council authors, the `independent` steps of R08, need one context each in this mode too: when `limits.newDelegations` cannot cover them, report the budget as the blocker.
 - `macro`: author yourself and delegate to isolate substantive work, permissions or independent judgment. `jado-agent-ux` groups research, UX architecture and content; `jado-agent-visual` reference research, art direction and visual design; `jado-agent-frontend` design systems, implementation, motion and engineering. Reuse an instance for compatible later phases.
 - `specialists`: one procedure per delegated instance, when the user asks or a council needs separate contexts.
 

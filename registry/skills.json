@@ -847,7 +847,7 @@
         "localPath": ".agents/skills/jado-run/SKILL.md",
         "localUrl": "https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-run/SKILL.md"
       },
-      "does": "Locates the JADO folder and verifies the method index. For questions about capabilities or next steps, consults ask-jado and returns guidance; for execution, opens jado-flow, reusing decisions and assignments already received. Method changes go through source files, checks and a PR.",
+      "does": "Locates the JADO folder and sends questions about capabilities or next steps to ask-jado. For execution, lists the routes, resolves the chosen one into limits and steps with one command, and follows jado-flow, reusing decisions and assignments already received. Method changes go through source files, checks and a PR.",
       "when": "Use it as the entry point when requesting work from JADO without remembering the coordination procedure. jado-flow handles execution; ask-jado answers guidance requests and clarifies missing decisions during work.",
       "usage": "Specify the JADO folder when working in another repository and describe the outcome, materials and boundaries, optionally with the stage, involvement and budget dials. Request the activity or plan. If a contract already exists, pass it along so the agent resumes from the assigned point.",
       "example": "Use jado-run, with this JADO folder, to review the new invitation flow read-only and return issues, evidence and priorities.",
@@ -857,7 +857,7 @@
         "Any proposed method change for review"
       ],
       "prerequisites": [
-        "Requires access to jado/runtime/index.json and the selected route packet in the specified JADO folder."
+        "Requires the specified JADO folder and Node for the resolver. Without Node, the agent reads the index and the route packet itself."
       ]
     },
     {

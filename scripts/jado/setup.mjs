@@ -54,13 +54,19 @@ export function instructions(root, scope) {
 
 ## Resolve the method
 
-The method root is ${location}. Read \`jado/runtime/index.json\` and \`.agents/skills/jado-run/SKILL.md\` from that root. Verify the revision, selected tools and readability of required files before declaring the method available.
+The method root is ${location}. Questions about JADO go to \`.agents/skills/ask-jado/SKILL.md\`. Work starts with one command${scope === 'local' ? ', run from the repository root' : ''}:
+
+\`\`\`sh
+node "${scope === 'local' ? '.jado' : root}/.agents/skills/jado-flow/scripts/resolve.mjs"
+\`\`\`
+
+It lists the routes and what each stage is inferred from. Resolve the run once with \`--route <id> --project <product root>\`, adding \`--stage <stage>\` when the request states or implies one: it prints the revision, the dials, the limits, every step with its skill path, and the files to read next. Report a missing file or a failed command before declaring the method available; without Node, read \`jado/runtime/index.json\` and the packet it names.
 
 When a project has a complete local JADO copy, use it for the entire assignment. A manifest with linked scope points to the global installation. Keep the assignment on one method copy.
 
 ## Run the assignment
 
-Follow \`.agents/skills/jado-run/SKILL.md\` from that root: it sends questions to ask-jado and work to jado-flow, which owns the dials, routes, delegation and user questions. A \`JADO defaults: …\` line in project instructions sets the project's dial defaults. Pass delegates an absolute jadoRoot and the product root, and read procedures at the exact paths in the selected packet. Consult dependencies.json when present and jado/skill-lock.json in the installed copy.
+Follow \`.agents/skills/jado-flow/SKILL.md\` with that output: it owns the contract, delegation, user questions and delivery. Before each step, read the skill at the path the step names. A \`JADO defaults: …\` line in project instructions sets the project's dial defaults. Pass delegates an absolute jadoRoot and the product root. Consult dependencies.json when present and jado/skill-lock.json in the installed copy.
 
 File presence does not prove native profile loading: report missing profiles or tools.
 

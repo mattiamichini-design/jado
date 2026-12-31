@@ -10,8 +10,8 @@ Fill every field; write `none` rather than leaving one out. A small assignment f
 - Goal: <the outcome in one sentence>
 - Dials: <the resolver's announce line>
 - Limits: <the resolver's limits: variants, fidelity, selfCheck, maxFixPasses, independentReview, evidence, newDelegations, repairBatches>
-- Procedures: <procedure ids with paths from the packet>
-- Settled decisions: <decision → source (user, approved artifact, provisional)>
+- Procedures: <the `read` paths of the assigned steps>
+- Settled decisions: <decision → source (user, approved artifact, provisional)>; records searched: <the project notes, briefs and approved artifacts read for them, or none found>
 - Write scope: <files or Paper nodes>; owner: <author>
 - stopAfter: <exit node or none>
 - Required checks: <checks the stage requires>

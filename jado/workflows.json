@@ -41,7 +41,7 @@
           "id": "dials",
           "kind": "action",
           "label": "Resolve stage, involvement and budget",
-          "detail": "Use explicit choices, then a valid checkpoint, then the project's 'JADO defaults' line, then policy defaults. When the stage is unstated, infer it: ideas, options or moodboards mean explore; a selected direction means refine; production code or release means ship. Announce the resolved dials in one line; ask only in pair involvement or when two readings would produce different work.",
+          "detail": "Use explicit choices, then a valid checkpoint, then the project's 'JADO defaults' line, then policy defaults. When the stage is unstated, infer it from the request. Announce the resolved dials in one line; ask only in pair involvement or when two readings would produce different work.",
           "position": {
             "x": 0,
             "y": 200
@@ -434,7 +434,8 @@
       "budget": {
         "newDelegations": 0,
         "concurrent": 0,
-        "repairBatches": 1
+        "repairBatches": 1,
+        "fixPasses": 1
       },
       "entry": "in",
       "requiredNodes": [],
@@ -485,7 +486,7 @@
           "id": "proof",
           "kind": "action",
           "label": "Capture and check",
-          "detail": "Code: check the affected viewport and state in the browser. Paper: apply jado-canvas-verify to the changed nodes.",
+          "detail": "Code: check the affected viewport and state in the browser. Paper: apply jado-canvas-verify (`.agents/skills/jado-canvas-verify/SKILL.md`) to the changed nodes.",
           "position": {
             "x": 0,
             "y": 800
@@ -1184,21 +1185,21 @@
           }
         },
         {
-          "id": "self",
-          "kind": "action",
-          "label": "Self-check within the stage cap",
-          "detail": "Explore: fix only broken text, clipping, overlaps or missing content, at most one pass. Refine: jado-canvas-verify, at most two passes. List remaining issues instead of polishing.",
+          "id": "flow",
+          "kind": "skill",
+          "label": "Compare the user flows",
+          "detail": "Run it on the finished alternatives, reusing a current diff. Draw each path that differs beside its screens, add the screens a gap asks for, and keep one line per alternative for the delivery.",
+          "ref": "jado-path-diff",
           "position": {
             "x": 0,
             "y": 800
           }
         },
         {
-          "id": "flow",
-          "kind": "skill",
-          "label": "Compare the user flows",
-          "detail": "Run it on the finished alternatives, reusing a current diff. Draw each path that differs beside its screens, add the screens a gap asks for, and keep one line per alternative for the delivery.",
-          "ref": "jado-path-diff",
+          "id": "self",
+          "kind": "action",
+          "label": "Self-check within the stage cap",
+          "detail": "Check the final screens, those added by the comparison included. Explore: fix only broken text, clipping, overlaps or missing content, at most one pass. Refine: jado-canvas-verify (`.agents/skills/jado-canvas-verify/SKILL.md`), at most two passes. List remaining issues instead of polishing.",
           "position": {
             "x": 0,
             "y": 900
@@ -1229,7 +1230,7 @@
           "id": "fix",
           "kind": "action",
           "label": "Repair blocking findings",
-          "detail": "The same designer spends one fix pass and recaptures; the flow continues with the fresh capture.",
+          "detail": "The same designer spends one repair batch and recaptures. The repaired alternatives go through the comparison, the self-check and the review again.",
           "position": {
             "x": 0,
             "y": 1400
@@ -1239,7 +1240,7 @@
           "id": "present",
           "kind": "action",
           "label": "Present the options",
-          "detail": "Show each option with its hypothesis, capture and known issues; recommend one with reasons.",
+          "detail": "Show each option with its hypothesis, capture, user flow line and known issues, blocking findings left by the cap included; recommend one with reasons.",
           "position": {
             "x": 0,
             "y": 1600
@@ -1332,20 +1333,20 @@
           "label": ""
         },
         {
-          "id": "d-self",
+          "id": "d-flow",
           "from": "d",
-          "to": "self",
-          "label": ""
-        },
-        {
-          "id": "self-flow",
-          "from": "self",
           "to": "flow",
           "label": ""
         },
         {
-          "id": "flow-check",
+          "id": "flow-self",
           "from": "flow",
+          "to": "self",
+          "label": ""
+        },
+        {
+          "id": "self-check",
+          "from": "self",
           "to": "check",
           "label": ""
         },
@@ -1372,18 +1373,18 @@
           "id": "review-present",
           "from": "review",
           "to": "present",
-          "label": "No blocking findings"
+          "label": "No blocking findings, or no repair batch left"
         },
         {
           "id": "review-fix",
           "from": "review",
           "to": "fix",
-          "label": "Blocking findings"
+          "label": "Blocking findings, repair batch left"
         },
         {
-          "id": "fix-present",
+          "id": "fix-flow",
           "from": "fix",
-          "to": "present",
+          "to": "flow",
           "label": ""
         },
         {
@@ -1578,7 +1579,7 @@
           "id": "flow",
           "kind": "skill",
           "label": "Compare the user flows",
-          "detail": "Compare the canvas with the path in use today. Draw the flow beside the screens when it differs; otherwise one line says it is unchanged. Run it again when a repair changes a step.",
+          "detail": "Reuse a current diff. Compare the canvas with the path in use today. Draw the flow beside the screens when it differs; otherwise one line says it is unchanged.",
           "ref": "jado-path-diff",
           "position": {
             "x": 0,
@@ -1620,7 +1621,7 @@
           "id": "canvas_fix",
           "kind": "action",
           "label": "Repair the canvas",
-          "detail": "The same designer repairs one batch, recaptures and verifies the findings.",
+          "detail": "The same designer repairs one batch and recaptures. The comparison and the review that the stage needs run again on the repaired revision.",
           "position": {
             "x": 0,
             "y": 2800
@@ -1863,9 +1864,9 @@
           "label": "Decision or budget missing"
         },
         {
-          "id": "canvas_fix-canvas_gate",
+          "id": "canvas_fix-flow",
           "from": "canvas_fix",
-          "to": "canvas_gate",
+          "to": "flow",
           "label": ""
         },
         {
@@ -2040,7 +2041,7 @@
           "id": "reply",
           "kind": "action",
           "label": "One targeted reply",
-          "detail": "Ask only the involved specialists for one reply on the conflict.",
+          "detail": "Ask only the involved specialists for one reply on the conflict. When the reply changes a path, take its diff again.",
           "position": {
             "x": 0,
             "y": 1200
@@ -2320,11 +2321,11 @@
           "id": "flow",
           "kind": "skill",
           "label": "Compare the user flows",
-          "detail": "Compare the variants with the path in use today and show where they part; otherwise one line says the flow is unchanged.",
+          "detail": "Reuse a current diff. Compare the variants with the path in use today and show where they part; otherwise one line says the flow is unchanged.",
           "ref": "jado-path-diff",
           "position": {
-            "x": 170,
-            "y": 1540
+            "x": 980,
+            "y": 170
           }
         },
         {
@@ -2335,7 +2336,7 @@
             "x": 340,
             "y": 1680
           },
-          "detail": "Use one repair batch and rerun the affected checks."
+          "detail": "Use one repair batch; the comparison and the affected checks run again."
         },
         {
           "id": "stop",
@@ -2374,9 +2375,9 @@
           "label": ""
         },
         {
-          "id": "e5",
+          "id": "variants-flow",
           "from": "variants",
-          "to": "smoke",
+          "to": "flow",
           "label": ""
         },
         {
@@ -2404,15 +2405,15 @@
           "label": ""
         },
         {
-          "id": "gate-flow",
+          "id": "gate-human",
           "from": "gate",
-          "to": "flow",
+          "to": "human",
           "label": "Yes"
         },
         {
-          "id": "flow-human",
+          "id": "flow-smoke",
           "from": "flow",
-          "to": "human",
+          "to": "smoke",
           "label": ""
         },
         {
@@ -2422,9 +2423,9 @@
           "label": "No, within budget"
         },
         {
-          "id": "e12",
+          "id": "fix-flow",
           "from": "fix",
-          "to": "smoke",
+          "to": "flow",
           "label": "Recheck"
         },
         {

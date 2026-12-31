@@ -60,21 +60,24 @@ async function state(target, relative) {
 const same = (a,b) => a?.hash && b?.hash ? a.hash === b.hash && (b.mode === undefined || a.mode === b.mode) : JSON.stringify(a) === JSON.stringify(b);
 const signature = item => item.link ? { link:item.link } : { hash:hash(item.content), mode:item.mode ?? 0o644 };
 
-// Read-only reviewers keep capture and inspection tools but lose known canvas mutations.
-// Claude Code matches MCP tools by full name; unknown servers stay protected only by the prompt.
-const paperWrites = ['create_artboard','create_file','create_page','create_tokens','delete_nodes','duplicate_nodes','move_nodes','rename_nodes','rename_pages','rename_resource','set_comment_thread_status','set_text_content','set_tokens','update_styles','write_html'];
-const figmaConsoleWrites = ['figma_execute','figma_execute_across_files','figma_delete_node','figma_create_child','figma_clone_node','figma_move_node','figma_resize_node','figma_rename_node','figma_set_fills','figma_set_strokes','figma_set_text','figma_set_image_fill','figma_set_instance_properties','figma_set_description','figma_instantiate_component','figma_create_variable','figma_update_variable','figma_delete_variable','figma_batch_create_variables','figma_batch_update_variables','figma_post_comment','figma_delete_comment','figma_create_component_set','figma_arrange_component_set'];
-const figmaWrites = ['use_figma','generate_figma_design','create_new_file','upload_assets'];
-export const readOnlyDenied = ['Write','Edit','NotebookEdit','Bash',
-  ...['paper','Paper','paper-direct'].flatMap(server => paperWrites.map(tool => `mcp__${server}__${tool}`)),
-  ...figmaConsoleWrites.map(tool => `mcp__figma-console__${tool}`),
-  ...figmaWrites.map(tool => `mcp__figma__${tool}`)];
+// Read-only reviewers get a closed list of inspection tools, so a new or unknown tool stays out until it is added here.
+// The list is the whole boundary: Claude Code ignores a subagent's plan mode when the parent runs in auto, acceptEdits or bypassPermissions.
+// No server wildcards, shell or script evaluation. A browser click can still change page state; reviewers need it to reach a state.
+const paperReads = ['get_guide','get_basic_info','get_tree_summary','get_children','get_node_info','find_nodes','get_jsx','get_computed_styles','get_screenshot','get_fill_image','get_tokens','get_font_family_info','list_comment_threads','get_comment_thread'];
+const figmaReads = ['get_design_context','get_screenshot','get_metadata','get_variable_defs','get_comments'];
+const figmaConsoleReads = ['figma_get_status','figma_get_selection','figma_take_screenshot','figma_capture_screenshot'];
+const paneReads = ['tabs_context','tabs_create','navigate','resize_window','computer','find','read_page','get_page_text','read_console_messages','read_network_requests'];
+const chromeReads = ['tabs_context_mcp','tabs_create_mcp','navigate','resize_window','computer','find','read_page','get_page_text','read_console_messages','read_network_requests'];
+const named = (server, tools) => tools.map(tool => `mcp__${server}__${tool}`);
+export const readOnlyTools = ['Read','Grep','Glob','WebFetch','ToolSearch',
+  ...['paper','Paper','paper-direct'].flatMap(server => named(server,paperReads)),
+  ...named('figma',figmaReads), ...named('figma-console',figmaConsoleReads), ...named('Claude_Browser',paneReads), ...named('claude-in-chrome',chromeReads)];
 
-export function adapter(agent, tool, root = 'the JADO root received in jadoRoot') {
+export function adapter(agent, tool, root) {
   // Native discovery gets a real small profile; skills use individual relative links.
   if (tool === 'codex') return profile(agent,root);
   const header = tool === 'claude-code'
-    ? { name:agent.id, description:agent.description, model:agent.claude.model, effort:agent.claude.effort, ...(agent.sandbox === 'read-only' ? { permissionMode:'plan', disallowedTools:readOnlyDenied } : {}) }
+    ? { name:agent.id, description:agent.description, model:agent.claude.model, effort:agent.claude.effort, ...(agent.sandbox === 'read-only' ? { permissionMode:'plan', tools:readOnlyTools } : {}) }
     : { description:agent.description, mode:'subagent', ...(agent.sandbox === 'read-only' ? { permission:{ '*':'deny', read:'allow', glob:'allow', grep:'allow', list:'allow', webfetch:'allow' } } : {}) };
   return `---\n${stringify(header)}---\n\n${agentPrompt(agent,root)}`;
 }

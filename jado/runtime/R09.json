@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "e9894552b49d340075b6259de813d1823d44735b12a991e8e87f790ac6af0808",
+  "methodRevision": "6063727d44f4e8470c6207cf70b58eae18af53e3500738c8930988872ea4b78f",
   "workflow": {
     "id": "R09",
     "title": "R09 · VariantHub on explicit request",
@@ -103,14 +103,14 @@
         "id": "flow",
         "kind": "skill",
         "label": "Compare the user flows",
-        "detail": "Compare the variants with the path in use today and show where they part; otherwise one line says the flow is unchanged.",
+        "detail": "Reuse a current diff. Compare the variants with the path in use today and show where they part; otherwise one line says the flow is unchanged.",
         "ref": "jado-path-diff"
       },
       {
         "id": "fix",
         "kind": "action",
         "label": "Repair the comparison",
-        "detail": "Use one repair batch and rerun the affected checks."
+        "detail": "Use one repair batch; the comparison and the affected checks run again."
       },
       {
         "id": "stop",
@@ -145,9 +145,9 @@
         "label": ""
       },
       {
-        "id": "e5",
+        "id": "variants-flow",
         "from": "variants",
-        "to": "smoke",
+        "to": "flow",
         "label": ""
       },
       {
@@ -175,15 +175,15 @@
         "label": ""
       },
       {
-        "id": "gate-flow",
+        "id": "gate-human",
         "from": "gate",
-        "to": "flow",
+        "to": "human",
         "label": "Yes"
       },
       {
-        "id": "flow-human",
+        "id": "flow-smoke",
         "from": "flow",
-        "to": "human",
+        "to": "smoke",
         "label": ""
       },
       {
@@ -193,9 +193,9 @@
         "label": "No, within budget"
       },
       {
-        "id": "e12",
+        "id": "fix-flow",
         "from": "fix",
-        "to": "smoke",
+        "to": "flow",
         "label": "Recheck"
       },
       {
@@ -218,7 +218,15 @@
       },
       {
         "id": "flow",
-        "kind": "skill"
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "smoke",
+          "human"
+        ],
+        "rerunAfter": [
+          "fix"
+        ]
       }
     ],
     "completionNodes": [

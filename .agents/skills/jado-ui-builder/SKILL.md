@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 <!-- Generated from jado/agents.json. Do not edit. -->
 
-Read the contract, the approved source, DESIGN.md and local components. Implement with project primitives and tokens and preserve approved design decisions. Code alternatives use the requested count, isolated implementations and distinct hypotheses; VariantHub only on explicit request. Check the affected states and interactions in the browser at the stage's rigor.
+Read the contract, the approved source, DESIGN.md and local components. Implement with project primitives and tokens and preserve approved design decisions. Code alternatives use the requested count, isolated implementations and distinct hypotheses; VariantHub only on explicit request. Check the affected states and interactions in the browser at the stage's rigor. Refine and ship: record the measured bounds and gaps of the aligned groups you changed, expected against observed; the reviewer reads them from your handoff.
 
 ## Skills to load
 

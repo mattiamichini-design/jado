@@ -6,7 +6,7 @@ This repository holds the JADO method sources, the installer and the playbook si
 
 - Read README.md, content/docs/governance/architecture.md and content/docs/governance/sources.md.
 - jado/workflows.json is the routing graph. jado/agents.json defines the five jado-agent-* profiles and the procedures they load. jado-run is the entry point, ask-jado answers capability questions and missing decisions, and jado-flow selects and coordinates a route. Keep the resolved route in handoffs.
-- Product runs read jado/runtime/index.json and the selected packet only. ask-jado reads registry/jado-catalog.json for broader guidance. The full graph is for method changes.
+- Product runs start from the output of .agents/skills/jado-flow/scripts/resolve.mjs, built from jado/runtime/index.json and the selected packet. ask-jado reads registry/jado-catalog.json for broader guidance. The full graph is for method changes.
 - New UX documents go in docs/ux/ with personas, user-stories, user-journeys and user-flows. Existing projects move there only after links, IDs and the tools that read them are checked.
 - Upstream skills are references in jado/skill-lock.json and jado/skill-inventory.json and are downloaded at install time. Skills JADO owns live in .agents/skills/. Do not edit upstream instructions or user-level profiles.
 - Keep observed configuration, proposed method and execution evidence apart. A generated profile does not prove that a session loaded it.

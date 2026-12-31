@@ -17,7 +17,7 @@ The word carries the meaning; color repeats it. `NO SCREEN` and `ASSUMED` join a
 
 ## Lane grid
 
-- One lane per path, baseline first, recommended proposal second. The lane title is the proposal's name and its hypothesis in a few words.
+- One lane per path, baseline first, recommended proposal second. The lane title is the proposal's name and its hypothesis in a few words. A proposal that combines two others gets its own lane, written out in full.
 - One column per step, shared by all lanes, so the same step sits at the same place in every lane. A step a path lacks leaves its cell empty.
 - Each cell holds the mark, the step (action, then what opens) and the name of its screen.
 - The return is the last column. A side step sits under the step it leaves.

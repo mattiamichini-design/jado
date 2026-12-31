@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "e9894552b49d340075b6259de813d1823d44735b12a991e8e87f790ac6af0808",
+  "methodRevision": "6063727d44f4e8470c6207cf70b58eae18af53e3500738c8930988872ea4b78f",
   "workflow": {
     "id": "R01",
     "title": "R01 · Patch",
@@ -25,7 +25,8 @@
     "budget": {
       "newDelegations": 0,
       "concurrent": 0,
-      "repairBatches": 1
+      "repairBatches": 1,
+      "fixPasses": 1
     },
     "entry": "in",
     "requiredNodes": [],
@@ -60,7 +61,7 @@
         "id": "proof",
         "kind": "action",
         "label": "Capture and check",
-        "detail": "Code: check the affected viewport and state in the browser. Paper: apply jado-canvas-verify to the changed nodes."
+        "detail": "Code: check the affected viewport and state in the browser. Paper: apply jado-canvas-verify (`.agents/skills/jado-canvas-verify/SKILL.md`) to the changed nodes."
       },
       {
         "id": "gate",

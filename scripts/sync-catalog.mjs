@@ -155,7 +155,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const skills = await collectSkills(values['skills-root'], lock, selection.skills, { ownRoot: values['own-skills-root'], references: JSON.parse(await readFile('jado/skill-inventory.json','utf8')).entries });
   for (const id of selection.skills) if (!skills.some((entry) => entry.id === id)) throw new Error(`Selected skill is missing or excluded: ${id}`);
   const agents = [];
-  const roles = resolveAgents(JSON.parse(await readFile('jado/agents.json', 'utf8')));
+  const roles = resolveAgents(JSON.parse(await readFile('jado/agents.json', 'utf8')), JSON.parse(await readFile('jado/skill-inventory.json','utf8')));
   for (const selectedId of selection.agents) {
     if (!/^[a-z0-9-]+$/.test(selectedId)) throw new Error(`Invalid agent ID: ${selectedId}`);
     const name = `${selectedId}.toml`;

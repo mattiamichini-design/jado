@@ -14,19 +14,23 @@
       "uses": [
         {
           "skill": "jado-researcher",
-          "when": "The contract assigns this activity."
+          "when": "The contract assigns this activity.",
+          "path": ".agents/skills/jado-researcher/SKILL.md"
         },
         {
           "skill": "jado-ux-architect",
-          "when": "The contract assigns this activity."
+          "when": "The contract assigns this activity.",
+          "path": ".agents/skills/jado-ux-architect/SKILL.md"
         },
         {
           "skill": "jado-content-designer",
-          "when": "The contract assigns this activity."
+          "when": "The contract assigns this activity.",
+          "path": ".agents/skills/jado-content-designer/SKILL.md"
         },
         {
           "skill": "jado-visual-researcher",
-          "when": "A UI-pattern comparison supports the UX question."
+          "when": "A UI-pattern comparison supports the UX question.",
+          "path": ".agents/skills/jado-visual-researcher/SKILL.md"
         }
       ],
       "writeScope": "Assigned research, UX artifacts and strings; product stays read-only during research.",
@@ -57,19 +61,23 @@
       "uses": [
         {
           "skill": "jado-visual-researcher",
-          "when": "The contract assigns this activity."
+          "when": "The contract assigns this activity.",
+          "path": ".agents/skills/jado-visual-researcher/SKILL.md"
         },
         {
           "skill": "jado-art-direction",
-          "when": "The contract assigns this activity."
+          "when": "The contract assigns this activity.",
+          "path": ".agents/skills/jado-art-direction/SKILL.md"
         },
         {
           "skill": "jado-visual-designer",
-          "when": "The contract assigns this activity."
+          "when": "The contract assigns this activity.",
+          "path": ".agents/skills/jado-visual-designer/SKILL.md"
         },
         {
           "skill": "jado-motion",
-          "when": "Interaction intent is assigned (design-only)."
+          "when": "Interaction intent is assigned (design-only).",
+          "path": ".agents/skills/jado-motion/SKILL.md"
         }
       ],
       "writeScope": "Assigned references, direction, moodboard and Paper nodes; one writer per document.",
@@ -101,19 +109,23 @@
       "uses": [
         {
           "skill": "jado-design-systems",
-          "when": "The contract assigns this activity."
+          "when": "The contract assigns this activity.",
+          "path": ".agents/skills/jado-design-systems/SKILL.md"
         },
         {
           "skill": "jado-ui-builder",
-          "when": "The contract assigns this activity."
+          "when": "The contract assigns this activity.",
+          "path": ".agents/skills/jado-ui-builder/SKILL.md"
         },
         {
           "skill": "jado-motion",
-          "when": "The contract assigns this activity."
+          "when": "The contract assigns this activity.",
+          "path": ".agents/skills/jado-motion/SKILL.md"
         },
         {
           "skill": "jado-ui-engineer",
-          "when": "The contract assigns this activity."
+          "when": "The contract assigns this activity.",
+          "path": ".agents/skills/jado-ui-engineer/SKILL.md"
         }
       ],
       "writeScope": "Assigned design-system and feature files, with exclusive phases per artifact.",
@@ -139,11 +151,13 @@
       "uses": [
         {
           "skill": "fixing-accessibility",
-          "when": "Accessibility criteria are in scope."
+          "when": "Accessibility criteria are in scope.",
+          "path": "skills/fixing-accessibility/SKILL.md"
         },
         {
           "skill": "jado-evidence-contract",
-          "when": "The stage persists evidence."
+          "when": "The stage persists evidence.",
+          "path": ".agents/skills/jado-evidence-contract/SKILL.md"
         }
       ],
       "writeScope": "Read-only product and canvas; return findings to the coordinator.",
@@ -166,19 +180,22 @@
       "name": "JADO Agent Visual Reviewer",
       "description": "Review final captures against selected composition, art direction and any assigned motion criteria.",
       "procedure": ".agents/skills/jado-visual-reviewer/SKILL.md",
-      "instructions": "Open the final captures and compare them with the expected result, viewport, state and revision. Check composition, fidelity, alignment, text, clipping and overflow, plus art-direction criteria when assigned and motion behavior when in scope (static captures cannot prove motion). Report only issues that affect the decision or the stage's acceptance criteria, each tied to an element and evidence. Missing or stale evidence yields blocked. Keep code and canvas read-only.",
+      "instructions": "Open the final captures and compare them with the expected result, viewport, state and revision. Check composition, fidelity, alignment, text, clipping and overflow, plus art-direction criteria when assigned and motion behavior when in scope (static captures cannot prove motion). Read geometry from the canvas nodes; for a browser result use the author's recorded measurements. Report only issues that affect the decision or the stage's acceptance criteria, each tied to an element and evidence. Missing or stale evidence yields blocked. Keep code and canvas read-only.",
       "uses": [
         {
           "skill": "jado-canvas-verify",
-          "when": "Always, as the inspection checklist; never edit."
+          "when": "Always, as the inspection checklist; never edit.",
+          "path": ".agents/skills/jado-canvas-verify/SKILL.md"
         },
         {
           "skill": "better-interface",
-          "when": "Ship stage with a full UI quality audit in the contract."
+          "when": "Ship stage with a full UI quality audit in the contract.",
+          "path": "skills/better-interface/SKILL.md"
         },
         {
           "skill": "jado-evidence-contract",
-          "when": "The stage persists evidence."
+          "when": "The stage persists evidence.",
+          "path": ".agents/skills/jado-evidence-contract/SKILL.md"
         }
       ],
       "writeScope": "Read-only product and canvas; verdict uses evidence from the latest revision.",
@@ -439,7 +456,7 @@
       "description": "Advise which JADO route, skill or agent fits a design situation and what comes next; resolve a decision gap inside an assigned JADO task.",
       "path": ".agents/skills/ask-jado/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "9a17c1e26a7a487ee820f535196412a3535ef7500fcaa837f589ac6b137c15f7",
+      "hash": "38d9f74c20a48ce8a2d5ea2b3e0d26889d6f62acf4ce101ea10dcee5fe992dfe",
       "design": true
     },
     {
@@ -484,7 +501,7 @@
       "description": "Verify a changed canvas through its structure and inspected captures from the final revision.",
       "path": ".agents/skills/jado-canvas-verify/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "c5ee02e1bce406fbfc3242dfcf96311d4742ecc24fe860cda2bdba6080493117",
+      "hash": "b49960123c3c4171cf602c05507e298524924415d98b8e96b885a72ba304ca7a",
       "design": true
     },
     {
@@ -502,7 +519,7 @@
       "description": "Apply stack-neutral UI craft checks when creating or changing layouts, components, or interaction states.",
       "path": ".agents/skills/jado-craft-core/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "12a67a30843a3f123d6942f705992190522cee676daa3622ea63cf20db8b54af",
+      "hash": "98737da5b9bf5b22f345a5adf0e1a44e1e4b555abaafae1a040bd512639a617d",
       "design": true
     },
     {
@@ -529,7 +546,7 @@
       "description": "Coordinate a JADO run started by jado-run — resolve dials and route, assign executors, cap loops, ask at checkpoints and deliver with evidence.",
       "path": ".agents/skills/jado-flow/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "b9a909b32cbbbb6deccaa7ae7e8136d53648a3597a58356f1973cb70a3b93588",
+      "hash": "e288faee8f9a33ad9dfd6b5a0cacce57f0a3add3957018d0d0a6cd1432e15d04",
       "design": true
     },
     {
@@ -547,16 +564,16 @@
       "description": "Install, link, update or uninstall JADO, refresh upstream skills, and migrate design instructions for the selected AI tools.",
       "path": ".agents/skills/jado-install/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "8061ff3567d0b7418e094be6c206c352f16baeceef2f3d5537d828884579264e",
+      "hash": "5f96347b6e78c8de41dd3c14032905fbf661ab31d19ccbde203046202c349c4f",
       "design": true
     },
     {
       "id": "jado-motion",
       "name": "jado-motion",
-      "description": "Define useful motion, implement an approved interaction or inspect animation behavior and performance within an assigned phase.",
+      "description": "Motion for an interface. Use when an interaction needs an animation or transition designed or built, or when existing motion feels wrong, drops frames or ignores reduced motion.",
       "path": ".agents/skills/jado-motion/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "114d903a7caf7913e21fd88bd0c52ee1156ddcd9ec3bd630f214f9d5bb07d486",
+      "hash": "6a226ceaf10c7a8609b886daef2bc932eeb3e148523a01400a38c56d1d0aa63a",
       "design": true
     },
     {
@@ -565,7 +582,7 @@
       "description": "Use before presenting design proposals, alternatives or a redesign. Draws the user flow of each one and marks what differs from today (steps, where a click leads, how the user goes back). Also when the user asks for the user flow of a proposal.",
       "path": ".agents/skills/jado-path-diff/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "4ea5a68afc93568eb27a341d70d767227e9dc5ac1b959bac13a46159d8d79138",
+      "hash": "dc9787937b7b972e2a856318447a4b9e04ffa2a1a4faeb5493030c52c3ec4366",
       "design": true
     },
     {
@@ -592,7 +609,7 @@
       "description": "Start JADO design work — research, UX, visuals, content, design systems, UI implementation or review — tuned by stage, involvement and budget dials.",
       "path": ".agents/skills/jado-run/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "eb6ac109f9d9552bf9a77f7b2b69b20b4df320ed369daa55c01a0037519c5c40",
+      "hash": "179abcd50b04ba62a0ddf3bbc757b8b729b8850517f9abcea13b0c2217a264c2",
       "design": true
     },
     {
@@ -601,7 +618,7 @@
       "description": "Implement the selected UI and verify its assigned states, interactions and variants.",
       "path": ".agents/skills/jado-ui-builder/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "e5b9a9137109eaab4447082f1f9a24f909229802e15bc2ce6e7c71719606003d",
+      "hash": "d6f5002c946932d03215f700fd5ead5318d98e12c59407382a55697709c50669",
       "design": true
     },
     {
@@ -673,7 +690,7 @@
       "description": "Design composition and hierarchy from a selected direction; build and verify assigned canvas work.",
       "path": ".agents/skills/jado-visual-designer/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "1d5b2b1940f64a5b9c28fb2fc79f3520b9fb2faea4177c7af839b91a06388700",
+      "hash": "ab876e6228c0e33b0f62c77ebe307c6afb5d2d7c87d709b861e4e67c8acf8cb6",
       "design": true
     },
     {
@@ -691,7 +708,7 @@
       "description": "Review final captures against selected composition, art direction and any assigned motion criteria.",
       "path": ".agents/skills/jado-visual-reviewer/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "81d510647d219d9879cc748e0a512922ff8df2b3ef5f42ed3e52a6e38e44a86e",
+      "hash": "81d921cbe103245d8f649325c9a1d697e469463adadb7cc77a50438ec433a899",
       "design": true
     },
     {

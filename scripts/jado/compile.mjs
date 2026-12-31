@@ -4,18 +4,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inventory } from "./import-local.mjs";
 import { validateDocument } from '../../lib/jado/schema.ts';
-import { profile, workflowPage, workflowIndex, workflowSections, runInstructions, resolveAgents } from '../../lib/jado/render.ts';
+import { profile, workflowPage, workflowIndex, workflowSections, runInstructions, resolveAgents, skillList, withPaths } from '../../lib/jado/render.ts';
 
 import { runtimeArtifacts } from '../../lib/jado/runtime.ts';
 
 const readJSON = async (file) => JSON.parse(await readFile(file,'utf8'));
-// Owned procedures live in .agents/skills; upstream references install into skills/. Paths are relative to the JADO root.
-const skillPath = (id, imported) => imported.entries.find(s => s.id === id)?.path ?? `.agents/skills/${id}/SKILL.md`;
 const roleSkill = (agent, imported) => `---
 name: ${agent.id}
 description: ${JSON.stringify(agent.description)}
-disable-model-invocation: true
----
+${agent.modelInvocable ? '' : 'disable-model-invocation: true\n'}---
 
 # ${agent.name}
 
@@ -25,9 +22,9 @@ ${agent.instructions}
 
 ## Skills to load
 
-Read a skill only when its condition applies. Paths are relative to the JADO root.
+Read a skill only when its condition applies. Paths are relative to the JADO root${agent.modelInvocable ? ', `.jado` in the project or in the home directory' : ''}.
 
-${agent.uses.map(u => `- \`${u.skill}\` (\`${skillPath(u.skill, imported)}\`): ${u.when}`).join('\n')}
+${skillList(withPaths(agent.uses, imported))}
 
 ## Scope and handoff
 
@@ -36,13 +33,14 @@ Write scope: ${agent.writeScope}
 Complete when the assigned outputs exist within this scope at the stage's limits and you return the handoff defined in \`jado-evidence-contract\` (\`.agents/skills/jado-evidence-contract/SKILL.md\`).
 `;
 // Internal procedures stay out of implicit invocation in Codex as well; jado-flow and the profiles reach them by path.
-const internalPolicy = 'policy:\n  allow_implicit_invocation: false\n';
+// A procedure marked modelInvocable in jado/agents.json is also needed outside a route, so both tools may call it.
+const invocationPolicy = (agent) => `policy:\n  allow_implicit_invocation: ${agent.modelInvocable === true}\n`;
 const policyPath = (procedure) => path.join(path.dirname(procedure),'agents/openai.yaml');
 
 export async function artifacts(root = process.cwd()) {
   const [document,agents,lock,imported,guards,tools,selection] = await Promise.all(['jado/workflows.json','jado/agents.json','jado/skill-lock.json','jado/skill-inventory.json','jado/policies/guards.json','jado/tools.json','registry/catalog-selection.json'].map((file) => readJSON(path.join(root,file))));
   const skills = await inventory(path.join(root,'.agents/skills'),{skills:{}},[],'.agents/skills');
-  const catalog = { agents: resolveAgents(agents), skills:[...imported.entries.filter(s => !['ask-design','ui-flow'].includes(s.name)),...skills].map((s) => ({ id:s.id,name:s.name,description:s.description,path:s.path,source:s.source,hash:s.hash,design:s.path.startsWith('.agents/') || selection.skills.includes(s.id) })), tools:tools.entries };
+  const catalog = { agents: resolveAgents(agents, imported), skills:[...imported.entries.filter(s => !['ask-design','ui-flow'].includes(s.name)),...skills].map((s) => ({ id:s.id,name:s.name,description:s.description,path:s.path,source:s.source,hash:s.hash,design:s.path.startsWith('.agents/') || selection.skills.includes(s.id) })), tools:tools.entries };
   for (const dependency of imported.entries) {
     const record = lock.skills[dependency.id];
     if (!record || record.sourceType !== 'github' || !/^[\w.-]+\/[\w.-]+$/.test(record.source) || dependency.path !== `skills/${dependency.id}/SKILL.md` || record.source !== dependency.sourceRecord?.source) throw new Error(`Invalid upstream reference: ${dependency.id}`);
@@ -78,7 +76,7 @@ export async function artifacts(root = process.cwd()) {
   for (const agent of catalog.agents) {
     outputs.set(`.codex/agents/${agent.id}.toml`,profile(agent));
   }
-  for (const procedure of agents.procedures) { outputs.set(procedure.procedure,roleSkill(procedure,imported)); outputs.set(policyPath(procedure.procedure),internalPolicy); }
+  for (const procedure of agents.procedures) { outputs.set(procedure.procedure,roleSkill(procedure,imported)); outputs.set(policyPath(procedure.procedure),invocationPolicy(procedure)); }
   outputs.set('.agents/skills/jado-run/SKILL.md',runInstructions(document));
   outputs.set('jado/README.md',workflowIndex(document));
   for (const w of document.workflows) outputs.set(`content/docs/jado/${w.id.toLowerCase()}.md`,workflowPage(w,catalog));
@@ -120,7 +118,7 @@ export async function compile(root = process.cwd(), check = false) {
   if (!check) {
     const imported = await readJSON(path.join(root,'jado/skill-inventory.json'));
     const preliminary = new Map([[entry,runInstructions(document)]]);
-    for (const a of agents.procedures) { preliminary.set(a.procedure,roleSkill(a,imported)); preliminary.set(policyPath(a.procedure),internalPolicy); }
+    for (const a of agents.procedures) { preliminary.set(a.procedure,roleSkill(a,imported)); preliminary.set(policyPath(a.procedure),invocationPolicy(a)); }
     for (const [file,contents] of preliminary) { await mkdir(path.dirname(path.join(root,file)),{recursive:true}); await writeFile(path.join(root,file),contents); }
   }
   const outputs = await artifacts(root);

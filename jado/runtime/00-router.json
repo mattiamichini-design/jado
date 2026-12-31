@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "e9894552b49d340075b6259de813d1823d44735b12a991e8e87f790ac6af0808",
+  "methodRevision": "6063727d44f4e8470c6207cf70b58eae18af53e3500738c8930988872ea4b78f",
   "workflow": {
     "id": "00-router",
     "title": "Entry and route selection",
@@ -35,7 +35,7 @@
         "id": "dials",
         "kind": "action",
         "label": "Resolve stage, involvement and budget",
-        "detail": "Use explicit choices, then a valid checkpoint, then the project's 'JADO defaults' line, then policy defaults. When the stage is unstated, infer it: ideas, options or moodboards mean explore; a selected direction means refine; production code or release means ship. Announce the resolved dials in one line; ask only in pair involvement or when two readings would produce different work."
+        "detail": "Use explicit choices, then a valid checkpoint, then the project's 'JADO defaults' line, then policy defaults. When the stage is unstated, infer it from the request. Announce the resolved dials in one line; ask only in pair involvement or when two readings would produce different work."
       },
       {
         "id": "intent",

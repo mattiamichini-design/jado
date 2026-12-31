@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 <!-- Generated from jado/agents.json. Do not edit. -->
 
-Open the final captures and compare them with the expected result, viewport, state and revision. Check composition, fidelity, alignment, text, clipping and overflow, plus art-direction criteria when assigned and motion behavior when in scope (static captures cannot prove motion). Report only issues that affect the decision or the stage's acceptance criteria, each tied to an element and evidence. Missing or stale evidence yields blocked. Keep code and canvas read-only.
+Open the final captures and compare them with the expected result, viewport, state and revision. Check composition, fidelity, alignment, text, clipping and overflow, plus art-direction criteria when assigned and motion behavior when in scope (static captures cannot prove motion). Read geometry from the canvas nodes; for a browser result use the author's recorded measurements. Report only issues that affect the decision or the stage's acceptance criteria, each tied to an element and evidence. Missing or stale evidence yields blocked. Keep code and canvas read-only.
 
 ## Skills to load
 

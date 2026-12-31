@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util';
 import { profile, resolveAgents } from '../../lib/jado/render.ts';
 const {values}=parseArgs({options:{export:{type:'string'}}});
 const root = process.cwd();
-const agents=resolveAgents(JSON.parse(await readFile('jado/agents.json','utf8')));
+const agents=resolveAgents(JSON.parse(await readFile('jado/agents.json','utf8')), JSON.parse(await readFile('jado/skill-inventory.json','utf8')));
 if(values.export){
  const out=path.resolve(values.export);
  await mkdir(out,{recursive:true});

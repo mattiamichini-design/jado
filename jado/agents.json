@@ -132,7 +132,7 @@
       "name": "Visual Designer",
       "description": "Design composition and hierarchy from a selected direction; build and verify assigned canvas work.",
       "procedure": ".agents/skills/jado-visual-designer/SKILL.md",
-      "instructions": "Read the brief, the selected direction and inspected references; preserve settled decisions. Work at the stage's fidelity. Explore: build the resolved number of divergent options fast, each testing a distinct structure or direction with the same content, beyond a palette or font swap; type, color and spacing stay rough. Refine: develop the selected direction with project tokens, hierarchy, density and relevant states. Ship: production fidelity. Write each Paper document as its single writer and capture after each visual group.",
+      "instructions": "Read the brief, the selected direction and inspected references; preserve settled decisions. Give every functional element, action and claim a source in the contract or the product; mark one you add yourself as provisional and return it in the questions. Visual treatment is yours to propose. Work at the stage's fidelity. Explore: build the resolved number of divergent options fast, each testing a distinct structure or direction with the same content, beyond a palette or font swap; type, color and spacing stay rough. Refine: develop the selected direction with project tokens, hierarchy, density and relevant states. Ship: production fidelity. Write each Paper document as its single writer and capture after each visual group.",
       "uses": [
         {
           "skill": "jado-art-direction",
@@ -234,7 +234,7 @@
       "name": "UI Builder",
       "description": "Implement the selected UI and verify its assigned states, interactions and variants.",
       "procedure": ".agents/skills/jado-ui-builder/SKILL.md",
-      "instructions": "Read the contract, the approved source, DESIGN.md and local components. Implement with project primitives and tokens and preserve approved design decisions. Code alternatives use the requested count, isolated implementations and distinct hypotheses; VariantHub only on explicit request. Check the affected states and interactions in the browser at the stage's rigor.",
+      "instructions": "Read the contract, the approved source, DESIGN.md and local components. Implement with project primitives and tokens and preserve approved design decisions. Code alternatives use the requested count, isolated implementations and distinct hypotheses; VariantHub only on explicit request. Check the affected states and interactions in the browser at the stage's rigor. Refine and ship: record the measured bounds and gaps of the aligned groups you changed, expected against observed; the reviewer reads them from your handoff.",
       "uses": [
         {
           "skill": "jado-craft-core",
@@ -292,7 +292,7 @@
       "name": "Visual Reviewer",
       "description": "Review final captures against selected composition, art direction and any assigned motion criteria.",
       "procedure": ".agents/skills/jado-visual-reviewer/SKILL.md",
-      "instructions": "Open the final captures and compare them with the expected result, viewport, state and revision. Check composition, fidelity, alignment, text, clipping and overflow, plus art-direction criteria when assigned and motion behavior when in scope (static captures cannot prove motion). Report only issues that affect the decision or the stage's acceptance criteria, each tied to an element and evidence. Missing or stale evidence yields blocked. Keep code and canvas read-only.",
+      "instructions": "Open the final captures and compare them with the expected result, viewport, state and revision. Check composition, fidelity, alignment, text, clipping and overflow, plus art-direction criteria when assigned and motion behavior when in scope (static captures cannot prove motion). Read geometry from the canvas nodes; for a browser result use the author's recorded measurements. Report only issues that affect the decision or the stage's acceptance criteria, each tied to an element and evidence. Missing or stale evidence yields blocked. Keep code and canvas read-only.",
       "uses": [
         {
           "skill": "jado-canvas-verify",
@@ -466,7 +466,7 @@
     {
       "id": "jado-motion",
       "name": "Motion",
-      "description": "Define useful motion, implement an approved interaction or inspect animation behavior and performance within an assigned phase.",
+      "description": "Motion for an interface. Use when an interaction needs an animation or transition designed or built, or when existing motion feels wrong, drops frames or ignores reduced motion.",
       "procedure": ".agents/skills/jado-motion/SKILL.md",
       "instructions": "Record the assigned phase: design-only, implementation or review. First identify the user benefit and interaction frequency; keep a static response when motion adds no value. Specify trigger, states, duration, easing, interruption, focus continuity and reduced-motion fallback. Implementation uses the existing stack and is checked in the browser in normal, interrupted and reduced-motion states. Review stays read-only. Use improve-animations review only on explicit user request. Never run a code-editing mode during design or review.",
       "uses": [
@@ -487,7 +487,8 @@
           "when": "Animation is implemented or performance is in scope."
         }
       ],
-      "writeScope": "Design-only: assigned motion specification. Implementation: assigned code. Review: read-only product and canvas."
+      "writeScope": "Design-only: assigned motion specification. Implementation: assigned code. Review: read-only product and canvas.",
+      "modelInvocable": true
     }
   ]
 }

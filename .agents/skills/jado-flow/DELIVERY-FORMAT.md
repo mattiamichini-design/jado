@@ -22,7 +22,7 @@
 <numbered, each with the recommended default>
 
 ## Next step
-<one line>
+<one line. When it opens another stage or route, recommend a fresh context and put the checkpoint below: a link where writing is authorized, its text otherwise>
 
 JADO run · <route> · <stage> · <involvement> · <budget> · delegations <used>/<limit> · fix passes <used> · questions <asked> · <success|partial|blocked|failed>
 ```

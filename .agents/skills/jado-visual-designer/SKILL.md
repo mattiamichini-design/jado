@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 <!-- Generated from jado/agents.json. Do not edit. -->
 
-Read the brief, the selected direction and inspected references; preserve settled decisions. Work at the stage's fidelity. Explore: build the resolved number of divergent options fast, each testing a distinct structure or direction with the same content, beyond a palette or font swap; type, color and spacing stay rough. Refine: develop the selected direction with project tokens, hierarchy, density and relevant states. Ship: production fidelity. Write each Paper document as its single writer and capture after each visual group.
+Read the brief, the selected direction and inspected references; preserve settled decisions. Give every functional element, action and claim a source in the contract or the product; mark one you add yourself as provisional and return it in the questions. Visual treatment is yours to propose. Work at the stage's fidelity. Explore: build the resolved number of divergent options fast, each testing a distinct structure or direction with the same content, beyond a palette or font swap; type, color and spacing stay rough. Refine: develop the selected direction with project tokens, hierarchy, density and relevant states. Ship: production fidelity. Write each Paper document as its single writer and capture after each visual group.
 
 ## Skills to load
 

@@ -28,7 +28,7 @@ Complete when the assigned specification, canvas, or UI accounts for hierarchy, 
 
 ## 3. Verify the change
 
-Check in **fix passes**, at most the stage's `maxFixPasses`. For implemented code, inspect the rendered result and exercise affected keyboard, focus, responsive, and error states. For specifications or canvas work, perform the applicable checks resolved in step 1 and state the unverified runtime boundary. Apply `jado-evidence-contract` (`.agents/skills/jado-evidence-contract/SKILL.md`) to report the actual checks and gaps. Keep a patch within its assigned scope.
+Check in **fix passes**, at most the contract's `limits.maxFixPasses`. For implemented code, inspect the rendered result and exercise affected keyboard, focus, responsive, and error states. For specifications or canvas work, perform the applicable checks resolved in step 1 and state the unverified runtime boundary. Apply `jado-evidence-contract` (`.agents/skills/jado-evidence-contract/SKILL.md`) to report the actual checks and gaps. Keep a patch within its assigned scope.
 
 In refine or ship, when the contract asks for a design critique or polish pass, `impeccable` (`skills/impeccable/SKILL.md`: critique, polish) and `make-interfaces-feel-better` (`skills/make-interfaces-feel-better/SKILL.md`) are the deeper tools: read and follow the selected protocol, counting any delegation it requires in the route budget. In explore they are out of scope.
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "e9894552b49d340075b6259de813d1823d44735b12a991e8e87f790ac6af0808",
+  "methodRevision": "6063727d44f4e8470c6207cf70b58eae18af53e3500738c8930988872ea4b78f",
   "workflow": {
     "id": "R08",
     "title": "R08 · Council",
@@ -79,7 +79,7 @@
         "id": "reply",
         "kind": "action",
         "label": "One targeted reply",
-        "detail": "Ask only the involved specialists for one reply on the conflict."
+        "detail": "Ask only the involved specialists for one reply on the conflict. When the reply changes a path, take its diff again."
       },
       {
         "id": "decision",
@@ -201,7 +201,12 @@
       },
       {
         "id": "flow",
-        "kind": "skill"
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "decision",
+          "wait"
+        ]
       }
     ],
     "completionNodes": [

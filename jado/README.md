@@ -184,8 +184,8 @@ flowchart TD
   n_evidence{"Does missing evidence block the options?"}
   n_r["Collect blocking evidence"]
   n_d["Design the alternatives"]
-  n_self["Self-check within the stage cap"]
   n_flow["Compare the user flows"]
+  n_self["Self-check within the stage cap"]
   n_check{"Does the stage need an independent review?"}
   n_review["Review the alternatives"]
   n_fix["Repair blocking findings"]
@@ -200,14 +200,14 @@ flowchart TD
   n_evidence -->|"Yes"| n_r
   n_evidence -->|"No"| n_d
   n_r --> n_d
-  n_d --> n_self
-  n_self --> n_flow
-  n_flow --> n_check
+  n_d --> n_flow
+  n_flow --> n_self
+  n_self --> n_check
   n_check -.->|"No review · explore/refine only"| n_present
   n_check -.->|"Independent review · refine only"| n_review
-  n_review -->|"No blocking findings"| n_present
-  n_review -->|"Blocking findings"| n_fix
-  n_fix --> n_present
+  n_review -->|"No blocking findings, or no repair batch left"| n_present
+  n_review -->|"Blocking findings, repair batch left"| n_fix
+  n_fix --> n_flow
   n_present --> n_choose
   n_choose --> n_next
   n_next -->|"Iterate with feedback"| n_d
@@ -273,7 +273,7 @@ flowchart TD
   n_canvas_gate -->|"Yes"| n_code_scope
   n_canvas_gate -->|"No, repair batch left"| n_canvas_fix
   n_canvas_gate -->|"Decision or budget missing"| n_stop
-  n_canvas_fix --> n_canvas_gate
+  n_canvas_fix --> n_flow
   n_code_scope -->|"Yes"| n_b
   n_code_scope -->|"No, design only"| n_canvas_done
   n_b --> n_code_check
@@ -348,15 +348,15 @@ flowchart TD
   n_ready -->|"No"| n_blocked
   n_ready -->|"Yes"| n_b
   n_b --> n_variants
-  n_variants --> n_smoke
+  n_variants --> n_flow
   n_human --> n_promote
   n_promote -->|"No"| n_done
   n_promote -->|"Yes, authorized"| n_production
   n_smoke --> n_gate
-  n_gate -->|"Yes"| n_flow
-  n_flow --> n_human
+  n_gate -->|"Yes"| n_human
+  n_flow --> n_smoke
   n_gate -->|"No, within budget"| n_fix
-  n_fix -->|"Recheck"| n_smoke
+  n_fix -->|"Recheck"| n_flow
   n_gate -->|"Budget exhausted or blocked"| n_stop
 ```
 
