@@ -34,6 +34,7 @@
     "jado-frontend",
     "jado-install",
     "jado-motion",
+    "jado-path-diff",
     "jado-reference-analysis",
     "jado-researcher",
     "jado-run",

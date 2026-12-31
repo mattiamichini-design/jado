@@ -17,7 +17,7 @@ Complete when the branch, the current stage and the known and missing facts are 
 
 ## 2. Find the applicable capabilities
 
-For user guidance, start from `routes` in `jado/runtime/index.json`: each route's summary and stages place the situation on the explore → refine → ship path, and its packet names the procedures. Read `registry/jado-catalog.json` only for a question about a specific skill, a profile binding or a capability no route names. For an assignment gap, start from the selected route packet and widen to the index or catalog only when the packet leaves the question open.
+For user guidance, start from the route list that `node <jadoRoot>/.agents/skills/jado-flow/scripts/resolve.mjs` prints: each route's summary and stages place the situation on the explore → refine → ship path, and the same command with `--route` names the procedures. Read `registry/jado-catalog.json` only for a question about a specific skill, a profile binding or a capability no route names. For an assignment gap, start from the selected route packet and widen to the index or catalog only when the packet leaves the question open.
 
 Read a candidate skill's instructions before recommending it, at its exact catalog or packet path. A user-invoked skill is recommended for the user to invoke. Report unreadable instructions, missing tools and unavailable profiles separately from catalog membership, and name the gap when nothing in JADO fits.
 

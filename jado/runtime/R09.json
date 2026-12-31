@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "c0ee007916aeb2e7bae40df3f7b20050556b4bf74ece9c14f836452426a46aab",
+  "methodRevision": "d1617f4b7f317310275a0602af64e9f3eed5e0075fb46aa31e8a5c6a599225f4",
   "workflow": {
     "id": "R09",
     "title": "R09 · VariantHub on explicit request",
@@ -13,7 +13,7 @@
       "refine"
     ],
     "status": "proposed",
-    "lastReviewed": "2026-10-06",
+    "lastReviewed": "2026-12-31",
     "stage": "operations",
     "inputs": [
       "Explicit VariantHub request and ready infrastructure"
@@ -100,10 +100,17 @@
         "detail": "Check visual comparison and targeted behavior for required functions."
       },
       {
+        "id": "flow",
+        "kind": "skill",
+        "label": "Compare the user flows",
+        "detail": "Reuse a current diff. Compare the variants with the path in use today and show where they part; otherwise one line says the flow is unchanged.",
+        "ref": "jado-path-diff"
+      },
+      {
         "id": "fix",
         "kind": "action",
         "label": "Repair the comparison",
-        "detail": "Use one repair batch and rerun the affected checks."
+        "detail": "Use one repair batch; the comparison and the affected checks run again."
       },
       {
         "id": "stop",
@@ -138,9 +145,9 @@
         "label": ""
       },
       {
-        "id": "e5",
+        "id": "variants-flow",
         "from": "variants",
-        "to": "smoke",
+        "to": "flow",
         "label": ""
       },
       {
@@ -168,10 +175,16 @@
         "label": ""
       },
       {
-        "id": "e10",
+        "id": "gate-human",
         "from": "gate",
         "to": "human",
         "label": "Yes"
+      },
+      {
+        "id": "flow-smoke",
+        "from": "flow",
+        "to": "smoke",
+        "label": ""
       },
       {
         "id": "e11",
@@ -180,9 +193,9 @@
         "label": "No, within budget"
       },
       {
-        "id": "e12",
+        "id": "fix-flow",
         "from": "fix",
-        "to": "smoke",
+        "to": "flow",
         "label": "Recheck"
       },
       {
@@ -202,6 +215,18 @@
       {
         "id": "human",
         "kind": "human"
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "smoke",
+          "human"
+        ],
+        "rerunAfter": [
+          "fix"
+        ]
       }
     ],
     "completionNodes": [
@@ -214,6 +239,10 @@
     ]
   },
   "skills": [
+    {
+      "id": "jado-path-diff",
+      "path": ".agents/skills/jado-path-diff/SKILL.md"
+    },
     {
       "id": "jado-ui-builder",
       "path": ".agents/skills/jado-ui-builder/SKILL.md"

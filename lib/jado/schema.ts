@@ -18,7 +18,7 @@ export const workflowSchema = z.object({
   stages: stageList.optional(),
   status: z.enum(['proposed', 'observed']), lastReviewed: z.iso.date(), stage: text,
   inputs: z.array(text).min(1), outputs: z.array(text).min(1),
-  budget: z.object({ newDelegations: z.number().int().min(0).max(20), concurrent: z.number().int().min(0).max(4), repairBatches: z.number().int().min(0).max(3) }).strict(),
+  budget: z.object({ newDelegations: z.number().int().min(0).max(20), concurrent: z.number().int().min(0).max(4), repairBatches: z.number().int().min(0).max(3), fixPasses: z.number().int().min(0).max(3).optional() }).strict(),
   entry: id, requiredNodes: z.array(id), nodes: z.array(nodeSchema).min(1).max(200),
   // An edge with stages is traversable only in those stages; edges without stages are always available.
   edges: z.array(z.object({ id, from: id, to: id, label: z.string().max(500), stages: stageList.optional() }).strict()).max(500),
@@ -29,10 +29,14 @@ export type GraphNode = z.infer<typeof nodeSchema>;
 export type GraphEdge = z.infer<typeof workflowSchema>['edges'][number];
 export type Workflow = z.infer<typeof workflowSchema>;
 export type GraphDocument = z.infer<typeof documentSchema>;
-export type Agent = { id: string; name: string; description: string; model?: string; reasoning: string; claude?: { model: string; effort: string }; sandbox: string; skills: string[]; procedure: string; roles?: string[]; uses?: { skill: string; when: string }[] };
+// Sources name a skill; only the resolved form, with its path, may reach a profile or a generated procedure.
+export type SkillUse = { skill: string; when: string };
+export type ResolvedUse = SkillUse & { path: string };
+export type Agent = { id: string; name: string; description: string; model?: string; reasoning: string; claude?: { model: string; effort: string }; sandbox: string; skills: string[]; procedure: string; roles?: string[]; uses?: ResolvedUse[] };
 export type Skill = { id: string; name: string; description: string; path: string; source: string; hash: string; design: boolean };
 export type Catalog = { agents: Agent[]; skills: Skill[]; tools: { id: string; name: string }[] };
-export type Guard = { required: { id: string; kind: NodeKind; readOnly?: boolean; before?: string[]; requiredAt?: Stage[] }[]; completionNodes: string[]; checkpointNodes?: string[]; independentNodes?: string[] };
+// ref pins the skill a protected node runs; precedes lists nodes that nothing may reach without passing the protected one; rerunAfter lists repairs that must lead straight back to it.
+export type Guard = { required: { id: string; kind: NodeKind; ref?: string; readOnly?: boolean; before?: string[]; precedes?: string[]; rerunAfter?: string[]; requiredAt?: Stage[] }[]; completionNodes: string[]; checkpointNodes?: string[]; independentNodes?: string[] };
 
 export function assignedAgent(node: GraphNode, catalog: Catalog) {
   if (node.kind === 'agent') return catalog.agents.find(a => a.id === node.ref);
@@ -82,6 +86,14 @@ export function validateWorkflow(workflow: Workflow, catalog: Catalog, document:
     if (node.kind === 'start' && workflow.edges.some((e) => e.to === node.id)) errors.push(`${node.id}: the entry cannot have incoming edges.`);
     if (node.kind !== 'end' && outgoing.length === 0) errors.push(`${node.id}: a node without outgoing edges must be an end node.`);
   }
+  // An exit limited to some stages must not leave a dead end, or open a route that rejects the stage, in the others.
+  for (const stage of workflow.stages ?? stages) for (const id of reachable(workflow, undefined, stage)) {
+    const node = nodes.get(id);
+    if (!node) continue;
+    if (node.kind !== 'end' && !workflow.edges.some((e) => e.from === id && activeIn(e, stage))) errors.push(`${id}: no exit in ${stage}.`);
+    const target = node.kind === 'subflow' ? document.workflows.find((w) => w.id === node.ref) : undefined;
+    if (target?.stages && !target.stages.includes(stage)) errors.push(`${id}: ${target.id} does not support ${stage}.`);
+  }
   for (const required of workflow.requiredNodes) {
     if (!nodes.has(required)) errors.push(`Required check ${required} is missing.`);
     const bypass = reachable(workflow, required);
@@ -93,6 +105,9 @@ export function validateWorkflow(workflow: Workflow, catalog: Catalog, document:
     for (const required of guard.required) {
       const node = nodes.get(required.id);
       if (!node || node.kind !== required.kind) errors.push(`Protected check ${required.id} is missing or has the wrong type.`);
+      if (required.ref && node?.ref !== required.ref) errors.push(`Protected check ${required.id} must run ${required.ref}.`);
+      for (const target of required.precedes ?? []) if (!nodes.has(target) || target === required.id) errors.push(`Invalid target for check ${required.id}: ${target}.`);
+      for (const repair of required.rerunAfter ?? []) if (!nodes.has(repair) || repair === required.id) errors.push(`Invalid repair for check ${required.id}: ${repair}.`);
       if (required.readOnly && (node && assignedAgent(node,catalog))?.sandbox !== 'read-only') errors.push(`${required.id}: review requires a read-only profile.`);
       if (required.requiredAt && workflow.stages && required.requiredAt.some((s) => !workflow.stages!.includes(s))) errors.push(`Check ${required.id}: requiredAt names a stage the route does not support.`);
       for (const end of required.before ?? []) if (nodes.get(end)?.kind !== 'end' || guard.checkpointNodes?.includes(end)) errors.push(`Invalid outcome for check ${required.id}: ${end}.`);
@@ -100,6 +115,12 @@ export function validateWorkflow(workflow: Workflow, catalog: Catalog, document:
       for (const stage of guardedStages(workflow, required)) {
         const bypass = reachable(workflow, required.id, stage);
         if (completions.some((n) => bypass.has(n.id))) errors.push(`Check ${required.id} can be bypassed before delivery in ${stage}.`);
+        const live = reachable(workflow, undefined, stage);
+        for (const repair of (required.rerunAfter ?? []).filter((id) => live.has(id))) {
+          const exits = workflow.edges.filter((e) => e.from === repair && activeIn(e, stage));
+          if (!exits.length || exits.some((e) => e.to !== required.id)) errors.push(`Repair ${repair} must return to check ${required.id} in ${stage}.`);
+        }
+        for (const target of required.precedes ?? []) if (bypass.has(target)) errors.push(`Check ${required.id} can be bypassed before ${target} in ${stage}.`);
       }
     }
     for (const completion of guard.completionNodes) if (!nodes.has(completion) || nodes.get(completion)?.kind !== 'end') errors.push(`Protected outcome ${completion} is missing or is not an end node.`);

@@ -4,13 +4,19 @@ For design research, UX, UI, references/moodboards, interface content, design sy
 
 ## Resolve the installed method
 
-The JADO root is `.jado` relative to the product repository root. Read `.jado/jado/runtime/index.json` and `.jado/.agents/skills/jado-run/SKILL.md`; verify the revision and selected packet are available. Read `install.json` only for installation/configured-tool details. Report missing files before claiming to follow JADO.
+The JADO root is `.jado` relative to the product repository root. Questions about JADO go to `.jado/.agents/skills/ask-jado/SKILL.md`. Work starts with one command, run from the repository root:
+
+```sh
+node .jado/.agents/skills/jado-flow/scripts/resolve.mjs
+```
+
+It lists the routes and what each stage is inferred from. Resolve the run once with `--route <id> --project .`, adding `--stage <stage>` when the request states or implies one: it prints the revision, the dials, the limits, every step with its skill path, and the files to read next. Report a missing file or a failed command before claiming to follow JADO; without Node, read `.jado/jado/runtime/index.json` and the packet it names. Read `install.json` only for installation/configured-tool details.
 
 This copy contains the installed revision. Source changes reach it through an explicit installation update. Keep this root throughout the assignment.
 
 ## Run the route
 
-Follow the installed `jado-run`: questions go to `ask-jado`, work goes to `jado-flow`, which owns the dials, routes, delegation, caps and user questions. Execution reads only the pertinent `.jado/jado/runtime/` packet and the procedures at the exact paths it lists.
+Follow `.jado/.agents/skills/jado-flow/SKILL.md` with that output: it owns the contract, delegation, caps, user questions and delivery. Before each step, read the skill at the path the step names, relative to `.jado`.
 
 Project defaults for the dials (edit to taste; a request or `jado: …` mid-run overrides them):
 

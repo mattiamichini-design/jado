@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "c0ee007916aeb2e7bae40df3f7b20050556b4bf74ece9c14f836452426a46aab",
+  "methodRevision": "d1617f4b7f317310275a0602af64e9f3eed5e0075fb46aa31e8a5c6a599225f4",
   "workflow": {
     "id": "00-router",
     "title": "Entry and route selection",
@@ -35,7 +35,7 @@
         "id": "dials",
         "kind": "action",
         "label": "Resolve stage, involvement and budget",
-        "detail": "Use explicit choices, then a valid checkpoint, then the project's 'JADO defaults' line, then policy defaults. When the stage is unstated, infer it: ideas, options or moodboards mean explore; a selected direction means refine; production code or release means ship. Announce the resolved dials in one line; ask only in pair involvement or when two readings would produce different work."
+        "detail": "Use explicit choices, then a valid checkpoint, then the project's 'JADO defaults' line, then policy defaults. When the stage is unstated, infer it from the request. Announce the resolved dials in one line; ask only in pair involvement or when two readings would produce different work."
       },
       {
         "id": "intent",
@@ -73,7 +73,7 @@
         "id": "route",
         "kind": "decision",
         "label": "Which route fits the outcome?",
-        "detail": "Pick the smallest route that produces the requested result. A defined fix goes straight to the patch route."
+        "detail": "Pick the smallest route that produces the requested result. A defined fix goes straight to the patch route. A route that does not support the stage is not offered: when the request needs it, change the stage first."
       },
       {
         "id": "ask",
@@ -228,19 +228,31 @@
         "id": "route-rdecide",
         "from": "route",
         "to": "rdecide",
-        "label": "Open decision the user wants to make"
+        "label": "Open decision the user wants to make",
+        "stages": [
+          "explore",
+          "refine"
+        ]
       },
       {
         "id": "route-rbuild",
         "from": "route",
         "to": "rbuild",
-        "label": "Code from a direction or selected canvas"
+        "label": "Code from a direction or selected canvas",
+        "stages": [
+          "refine",
+          "ship"
+        ]
       },
       {
         "id": "route-rexplore",
         "from": "route",
         "to": "rexplore",
-        "label": "Paper alternatives"
+        "label": "Paper alternatives",
+        "stages": [
+          "explore",
+          "refine"
+        ]
       },
       {
         "id": "route-rstaged",
@@ -252,19 +264,31 @@
         "id": "route-rcouncil",
         "from": "route",
         "to": "rcouncil",
-        "label": "Competing perspectives on one decision"
+        "label": "Competing perspectives on one decision",
+        "stages": [
+          "explore",
+          "refine"
+        ]
       },
       {
         "id": "route-rvh",
         "from": "route",
         "to": "rvh",
-        "label": "VariantHub named"
+        "label": "VariantHub named",
+        "stages": [
+          "explore",
+          "refine"
+        ]
       },
       {
         "id": "route-rresearch",
         "from": "route",
         "to": "rresearch",
-        "label": "References or moodboard"
+        "label": "References or moodboard",
+        "stages": [
+          "explore",
+          "refine"
+        ]
       },
       {
         "id": "rpatch-contract",

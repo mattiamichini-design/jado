@@ -82,9 +82,17 @@ try {
     assert(pending?.after.content.toString().includes(`model: ${model}`),'Installed Claude profiles use the selected binding');
     if (agent.sandbox==='read-only') {
       assert.equal(claude.permissionMode,'plan');
-      assert(claude.disallowedTools.includes('Write') && claude.disallowedTools.includes('Bash'));
-      assert(claude.disallowedTools.includes('mcp__paper__write_html') && claude.disallowedTools.includes('mcp__figma-console__figma_execute'),'Reviewers cannot mutate the canvas');
-      assert(!claude.disallowedTools.some(t => /get_screenshot|get_tree_summary/.test(t)),'Reviewers keep inspection tools');
+      for (const server of ['paper','Paper','paper-direct']) for (const tool of ['get_screenshot','get_tree_summary','get_computed_styles']) assert(claude.tools.includes(`mcp__${server}__${tool}`),'Reviewers keep inspection tools');
+      for (const tool of ['Write','Edit','NotebookEdit','Bash','Agent','mcp__paper__write_jsx','mcp__paper__update_props','mcp__paper__move_resources','mcp__figma__use_figma','mcp__figma-console__figma_execute','mcp__terminal__run_in_terminal','mcp__Claude_Browser__javascript_tool','mcp__Claude_Browser__browser_batch']) assert(!claude.tools.includes(tool),`Reviewers cannot use ${tool}`);
+      assert(claude.tools.every(t => /^[A-Za-z][\w-]*$/.test(t)),'No wildcard opens a whole server');
+      assert(!claude.tools.some(t => /__(figma_)?(create_(?!mcp)|write|update|delete|move|set|rename|duplicate|archive|execute|run)/.test(t.replace('tabs_create',''))),'No listed tool changes a canvas or runs code');
+    } else assert(!claude.tools && !claude.disallowedTools,'Author profiles keep their tools');
+    // The profile alone is enough to start: conditional skills and the handoff are in it, for both tools.
+    for (const text of [adapter(agent,'claude-code'), codex]) {
+      for (const use of agent.uses) assert(use.path && text.includes(`(\`${use.path}\`)`),`${agent.id} names ${use.skill} with its path`);
+      assert(text.includes('jado-evidence-contract/HANDOFF-FORMAT.md') && text.includes('artifact revision'));
+      assert(text.includes('otherwise `.jado` in the project or in the home directory'),'Paths resolve without a contract too');
+      assert(!text.includes(agent.procedure),'The profile does not send the agent to reread its own procedure');
     }
   }
   assert((await readFile(path.join(target,'.jado/jado/runtime/R01.json'),'utf8')).includes('methodRevision'),'Installed copy includes standalone route packets');

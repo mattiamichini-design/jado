@@ -6,19 +6,21 @@ disable-model-invocation: true
 
 # Coordinate the work
 
-Three **dials** shape the run: **stage** (`explore` · `refine` · `ship`), **involvement** (`autopilot` · `checkpoints` · `pair`) and **budget** (`lean` · `normal` · `deep`). Their values and the method **rules** live in `policy` of `jado/runtime/index.json`; `scripts/resolve.mjs` turns them into the limits of one run. Match the rigor to the stage: exploration buys range and speed; polish, audits and independent reviews belong to refine and ship.
+Three **dials** shape the run: **stage** (`explore` · `refine` · `ship`), **involvement** (`autopilot` · `checkpoints` · `pair`) and **budget** (`lean` · `normal` · `deep`). `scripts/resolve.mjs` turns them and the method **rules** into one run: its limits and its **steps**. Match the rigor to the stage: exploration buys range and speed; polish, audits and independent reviews belong to refine and ship.
 
 ## 1. Resolve the dials and the route
 
-Pick the route from `routes` in the index: `00-router` when the route is unclear, R01 for a defined fix, R09 VariantHub only on explicit request. When the stage is unstated, infer it: ideas, options, directions or moodboards → explore; a selected direction → refine; production code or release → ship. Then resolve the run:
+Pick the route and the stage. Without arguments the script lists every route and what each stage is inferred from; run it when either is open. Take R01 for a defined fix, R09 VariantHub only on explicit request, and `00-router` when two routes still fit. Then resolve the run once:
 
 ```sh
 node <jadoRoot>/.agents/skills/jado-flow/scripts/resolve.mjs --route R05 --stage explore --project <product root>
 ```
 
-Pass `--involvement`, `--budget` or `--mode` only when the request or a checkpoint states them; the script applies the project's `JADO defaults:` line and the policy defaults, rejects a stage the route does not support, and prints the limits and an `announce` line. Announce that line to the user. A mid-run change such as `jado: autopilot` re-runs the script and applies from the next step. Without Node, derive the same values by hand from `policy`.
+Pass `--stage` when the request states or implies it, and `--involvement`, `--budget` or `--mode` only when the request or a checkpoint states them; the script applies the project's `JADO defaults:` line and the policy defaults, and rejects a stage the route does not support. Announce its `announce` line to the user. A mid-run change such as `jado: autopilot` re-runs the script and applies from the next step. Without Node, derive the same values by hand from `policy` in `jado/runtime/index.json` and the route's packet.
 
-For a checkpoint, verify the artifact, decisions and revisions, then resume with the same author and the remaining budget. Read only the selected route packet. A plan request ends with the route and its assignments; a review-only request keeps product and canvas read-only.
+A step with `resolve` selects another route: run the script with those arguments before recording the contract. The new limits replace the current ones, and what is already spent counts against them.
+
+For a checkpoint, verify the artifact, decisions and revisions, then resume with the same author and the remaining budget. A plan request ends with the route and its assignments; a review-only request keeps product and canvas read-only.
 
 Complete when the resolved limits are announced and the route's applicable branches are explicit.
 
@@ -26,7 +28,7 @@ Complete when the resolved limits are announced and the route's applicable branc
 
 The resolver's `mode` decides who works. In `solo`, you apply the assigned procedures sequentially in this context. Before any delegation, including the review that `solo` delegates, read [DELEGATION.md](DELEGATION.md).
 
-Every independent review (the packet's `independentNodes`) runs in its own read-only reviewer context, distinct from the author.
+Every step marked `independent` runs in its own context, distinct from the author's; a review also runs read-only.
 
 Choose research by the question: needs, constraints and domain facts → `jado-researcher`; task flows, states and recovery → `jado-ux-architect`; interface patterns or style references → `jado-visual-researcher`; the concept that guides the visuals → `jado-art-direction`.
 
@@ -40,11 +42,11 @@ Complete when an executor could start from the contract alone, without rediscove
 
 ## 4. Execute with caps
 
-Run the route. Parallelize independent outputs up to `limits.concurrent` and keep one writer per shared artifact, including each Paper document. Assign UI engineering only for an identified technical problem or an explicit request.
+Walk the resolver's steps from the first one. When a step has `read`, open that file before the step. Leave by the exit in `next` whose condition holds, or by every exit when they carry no condition. A step with `requiredBefore` comes before every step it names, on every path. Parallelize independent outputs up to `limits.concurrent` and keep one writer per shared artifact, including each Paper document. Assign UI engineering only for an identified technical problem or an explicit request.
 
-Bound every loop with `policy.rules`: **fix passes** up to `maxFixPasses`, the stage's `selfCheck`, one capture per visual group, one review per changed revision. At a cap, deliver with the remaining issues listed. Iteration rounds the user requests spend the same budget; at its limit, deliver and ask for more.
+Bound every loop with the resolver's `rules`: **fix passes** up to `maxFixPasses`, the stage's `selfCheck`, one capture per visual group, one review per changed revision. At a cap, deliver with the remaining issues listed. Iteration rounds the user requests spend the same budget; at its limit, deliver and ask for more.
 
-Complete when every activated assignment returns its handoff or a precise blocker.
+Complete when every step on the path taken has its outcome, and every assignment its handoff or a precise blocker.
 
 ## 5. Ask the user at the right moments
 

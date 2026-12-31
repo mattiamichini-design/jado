@@ -28,11 +28,14 @@ for (const workflow of document.workflows) {
   const macro = plan(workflow.id, 'macro');
   const solo = plan(workflow.id, 'solo');
   assert.deepEqual(macro.assignments.map(a => [a.workflow,a.node,a.activity,a.procedure,a.independent]), specialists.assignments.map(a => [a.workflow,a.node,a.activity,a.procedure,a.independent]), 'Changing executors must preserve activities and review requirements');
-  assert(specialists.assignments.every(a => a.executor.startsWith('jado-agent-')));
-  assert.equal(new Set(specialists.assignments.map(a => a.context)).size,specialists.assignments.length,'Specialist tasks use separate instances even when profiles match');
+  // Procedures without a profile stay with the coordinator in every mode.
+  const delegated = specialists.assignments.filter(a => a.profile);
+  assert(delegated.every(a => a.executor.startsWith('jado-agent-')));
+  assert(specialists.assignments.filter(a => !a.profile).every(a => a.executor === 'primary' && !a.independent));
+  assert.equal(new Set(delegated.map(a => a.context)).size,delegated.length,'Specialist tasks use separate instances even when profiles match');
   assert(solo.assignments.filter(a => !a.independent).every(a => a.executor === 'primary'), 'Solo authors in the primary context');
   assert(solo.assignments.filter(a => a.independent).every(a => a.executor !== 'primary'), 'Independent reviews never run in the author context');
-  for (const a of macro.assignments) {
+  for (const a of macro.assignments.filter(a => a.profile)) {
     const role = catalog.agents.find(r => r.id === a.executor);
     if (role.sandbox === 'read-only') {
       assert(a.independent);
@@ -43,7 +46,9 @@ for (const workflow of document.workflows) {
     }
   }
 }
-assert.equal(new Set(plan('R08','macro').assignments.map(a => a.context)).size,3,'Council proposals remain independent when two roles share a macro profile');
+assert.equal(new Set(plan('R08','macro').assignments.filter(a => a.profile).map(a => a.context)).size,3,'Council proposals remain independent when two roles share a macro profile');
+
+for (const id of ['R03','R05','R07','R08','R09']) assert.equal(plan(id,'macro').assignments.find(a => a.node === 'flow')?.executor,'primary',`${id}: someone owns the user flow comparison`);
 
 // Stage shapes the work: exploration on a lean budget needs no delegation and no review.
 const profiles = catalog.agents.map(a => a.id), toolIds = catalog.tools.map(t => t.id);
@@ -98,9 +103,10 @@ const twice = structuredClone(document);
 const router = twice.workflows.find(w=>w.id==='00-router');
 router.nodes.push({...router.nodes.find(n=>n.id==='rcouncil'),id:'second'});
 router.edges.push({id:'route-second',from:'route',to:'second',label:'Second council'},{id:'second-contract',from:'second',to:'contract',label:''});
-const repeated=executionPlan(twice,catalog,guards,'00-router','macro',{branches:{'00-router/intent':['intent-route'],'00-router/route':['route-rcouncil','route-second']}});
-assert.equal(repeated.assignments.length,6);
-assert.equal(new Set(repeated.assignments.map(a=>a.context)).size,6);
+const repeated=executionPlan(twice,catalog,guards,'00-router','macro',{stage:'refine',branches:{'00-router/intent':['intent-route'],'00-router/route':['route-rcouncil','route-second']}});
+const councils = repeated.assignments.filter(a => a.profile);
+assert.equal(councils.length,6);
+assert.equal(new Set(councils.map(a=>a.context)).size,6);
 const readonlyCatalog=structuredClone(catalog);
 readonlyCatalog.agents.find(a=>a.id==='jado-agent-ux').sandbox='read-only';
 assert(!executionPlan(document,readonlyCatalog,guards,'R03','macro').assignments.some(a=>a.independent),'Readonly permissions alone do not imply independence');

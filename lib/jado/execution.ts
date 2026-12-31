@@ -62,7 +62,12 @@ export function executionPlan(document: GraphDocument, catalog: Catalog, guards:
       if (skill) procedures.set(skill.id,skill.path);
       if (!['agent','skill'].includes(node.kind)) continue;
       const role = assignedAgent(node,catalog);
-      if (!role) { if (node.kind === 'agent') throw new Error(`Unknown agent: ${node.ref}`); continue; }
+      if (!role) {
+        if (!skill) throw new Error(`Unknown agent: ${node.ref}`);
+        // No profile owns this procedure: the coordinator runs it, at no delegation cost.
+        assignments.push({workflow:id,invocation,node:node.id,activity:node.ref!,profile:'',executor:'primary',procedure:skill.path,independent:false,independentFrom:'',context:'primary'});
+        continue;
+      }
       const independent = !!guards[id]?.independentNodes?.includes(node.id);
       // Solo keeps authoring in the primary context; independent reviews still need their own read-only context.
       const executor = !independent && (mode === 'solo' || options.author === 'primary') ? 'primary' : role.id;

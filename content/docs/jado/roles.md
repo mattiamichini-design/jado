@@ -43,6 +43,7 @@ In macro mode, reuse the same instance across compatible stages. In specialists 
 | --- | --- |
 | Evidence about users, needs, the problem or domain | `jado-researcher`: documentary research in the current context |
 | Analysis of tasks, sequences, decisions, states and errors | `jado-ux-architect`; also `mobbin-search` to compare actual flows; `jado-ux-artifacts` for requested artifacts |
+| What a design proposal changes in the user’s path | `jado-path-diff`: flows side by side with the differences marked; nothing is drawn when the path is unchanged |
 | Interface patterns for UI development | `jado-visual-researcher`, with `mobbin-search` and `jado-reference-analysis` |
 | Visual language and moodboard | `jado-visual-researcher`, using Pinterest, images and relevant websites |
 

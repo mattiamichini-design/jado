@@ -29,6 +29,14 @@
       {
         "id": "human",
         "kind": "human"
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "human"
+        ]
       }
     ],
     "completionNodes": [
@@ -67,6 +75,19 @@
       {
         "id": "choose",
         "kind": "human"
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "self",
+          "present",
+          "stop"
+        ],
+        "rerunAfter": [
+          "fix"
+        ]
       }
     ],
     "completionNodes": [
@@ -126,6 +147,21 @@
         "before": [
           "ux_done"
         ]
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "before": [
+          "canvas_done",
+          "done"
+        ],
+        "ref": "jado-path-diff",
+        "precedes": [
+          "canvas_check"
+        ],
+        "rerunAfter": [
+          "canvas_fix"
+        ]
       }
     ],
     "completionNodes": [
@@ -146,6 +182,15 @@
       {
         "id": "collect",
         "kind": "action"
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "decision",
+          "wait"
+        ]
       }
     ],
     "completionNodes": [
@@ -169,6 +214,18 @@
       {
         "id": "human",
         "kind": "human"
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "smoke",
+          "human"
+        ],
+        "rerunAfter": [
+          "fix"
+        ]
       }
     ],
     "completionNodes": [

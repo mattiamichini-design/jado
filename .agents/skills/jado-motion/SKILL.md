@@ -1,7 +1,6 @@
 ---
 name: jado-motion
-description: "Define useful motion, implement an approved interaction or inspect animation behavior and performance within an assigned phase."
-disable-model-invocation: true
+description: "Motion for an interface. Use when an interaction needs an animation or transition designed or built, or when existing motion feels wrong, drops frames or ignores reduced motion."
 ---
 
 # Motion
@@ -12,7 +11,7 @@ Record the assigned phase: design-only, implementation or review. First identify
 
 ## Skills to load
 
-Read a skill only when its condition applies. Paths are relative to the JADO root.
+Read a skill only when its condition applies. Paths are relative to the JADO root, `.jado` in the project or in the home directory.
 
 - `emil-design-eng` (`skills/emil-design-eng/SKILL.md`): Decide whether a new interaction needs motion. Build it only during implementation.
 - `animation-vocabulary` (`skills/animation-vocabulary/SKILL.md`): An effect needs a precise name.

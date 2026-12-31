@@ -18,6 +18,7 @@ Read a skill only when its condition applies. Paths are relative to the JADO roo
 - `jado-reference-analysis` (`.agents/skills/jado-reference-analysis/SKILL.md`): Real-product flow comparisons are needed: plan candidates before searching and compare them after.
 - `mobbin-search` (`skills/mobbin-search/SKILL.md`): Observable real-product sequences answer an assigned flow question and Mobbin is available.
 - `jado-evidence-contract` (`.agents/skills/jado-evidence-contract/SKILL.md`): The stage persists evidence.
+- `jado-path-diff` (`.agents/skills/jado-path-diff/SKILL.md`): Proposals or a redesign may change steps, where a click leads or how the user goes back: write the paths before drawing and take the diff before presenting.
 
 ## Scope and handoff
 

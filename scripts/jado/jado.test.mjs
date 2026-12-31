@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile, cp, mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { documentSchema, validateDocument } from '../../lib/jado/schema.ts';
+import { documentSchema, reachable, validateDocument } from '../../lib/jado/schema.ts';
 import { readJado } from '../../lib/jado/store.ts';
 import { mermaid, workflowIndex, workflowPage } from '../../lib/jado/render.ts';
 import { mayCopy, inventory, importLocal } from './import-local.mjs';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 
 const current = await readJado();
 assert.deepEqual(validateDocument(current.document,current.catalog,current.guards),[]);
@@ -82,6 +84,27 @@ console.log('JADO regressions passed: references, gate bypass, readonly review, 
 
 assert(change('R07',w=>{w.edges.push({id:'bypass-canvas',from:'design',to:'canvas_done',label:'bypass'});}).some(e=>e.includes('bypass')),'Canvas-only delivery keeps its gate');
 assert(change('R07',w=>{w.edges.push({id:'bypass-ux',from:'result',to:'ux_done',label:'bypass'});}).some(e=>e.includes('bypass')),'UX-only delivery keeps its verification gate');
+for (const [route, from, to] of [['R03','choices','human'],['R05','d','self'],['R05','d','stop'],['R07','design','canvas_check'],['R08','collect','conflict'],['R08','collect','wait'],['R09','variants','smoke']]) {
+  assert(change(route,w=>{w.edges.push({id:'bypass-flow',from,to,label:'bypass'});}).some(e=>e.includes('flow')&&e.includes('bypass')),`${route}: ${from} -> ${to} skips the user flow comparison`);
+}
+for (const route of ['R03','R05','R07','R08','R09']) assert(change(route,w=>{w.nodes.find(n=>n.id==='flow').ref='jado-craft-core';}).some(e=>e.includes('must run jado-path-diff')),`${route}: the protected step keeps its skill, not only its name`);
+// A repair changes the paths, so the comparison runs again on the repaired revision.
+for (const [route, repair, to] of [['R05','fix','present'],['R07','canvas_fix','canvas_gate'],['R09','fix','smoke']]) {
+  assert(change(route,w=>{w.edges.find(e=>e.from===repair).to=to;}).some(e=>e.includes(`Repair ${repair} must return to check flow`)),`${route}: ${repair} -> ${to} keeps an old comparison`);
+  assert(change(route,w=>{w.edges.find(e=>e.from===repair).stages=['explore'];}).some(e=>e.includes(`Repair ${repair} must return to check flow in refine`)),`${route}: ${repair} returns in every stage that reaches it`);
+  assert(change(route,w=>{w.edges.push({id:'refine-exit',from:repair,to,label:'',stages:['refine']});}).some(e=>e.includes(`Repair ${repair} must return to check flow in refine`)),`${route}: ${repair} has no second exit in one stage`);
+}
+assert(change('R01',w=>{w.edges.find(e=>e.from===w.entry).stages=['ship'];}).some(e=>e.includes('no exit in refine')),'A stage-limited exit cannot leave a dead end');
+assert(change('00-router',w=>{delete w.edges.find(e=>e.to==='rbuild').stages;}).some(e=>e.includes('R04 does not support explore')),'The router cannot offer a route that rejects the stage');
+// The comparison comes before the choice and before the check that covers the screens it adds.
+for (const [route, a, b] of [['R03','flow','human'],['R05','flow','self'],['R09','flow','smoke']]) {
+  assert(change(route,w=>{const at={[a]:b,[b]:a};for(const e of w.edges){e.from=at[e.from]??e.from;e.to=at[e.to]??e.to;}}).some(e=>e.includes(`before ${b}`)),`${route}: ${a} cannot move after ${b}`);
+}
+{
+  const guards = structuredClone(current.guards);
+  guards.R05.required.find(r=>r.id==='flow').precedes = ['missing'];
+  assert(validateDocument(current.document,current.catalog,guards).some(e=>e.includes('Invalid target')),'A guard cannot name a step that does not exist');
+}
 
 const index = await readFile('jado/README.md','utf8');
 assert.equal(index, workflowIndex(current.document), 'The Mermaid index follows the canonical graph');
@@ -109,17 +132,21 @@ assert(current.document.workflows.length <= 12, 'The graph stays small enough to
 // Entry skills stay model-invoked; internal procedures load by path, so their descriptions stay out of every session.
 const hidden = async (id) => /^disable-model-invocation: true$/m.test((await readFile(`.agents/skills/${id}/SKILL.md`,'utf8')).split('\n---')[0]);
 for (const id of ['jado-run','ask-jado','jado-install']) assert(!(await hidden(id)), `${id} remains an entry point`);
+assert(!(await hidden('jado-path-diff')), 'Proposals drawn outside a route still reach the path diff');
 const procedureIds = JSON.parse(await readFile('jado/agents.json','utf8')).procedures.map(p => p.id);
-for (const id of ['jado-flow','jado-evidence-contract','jado-canvas-verify',...procedureIds]) assert(await hidden(id), `${id} is reached by path, not by implicit invocation`);
+for (const id of ['jado-flow','jado-evidence-contract','jado-canvas-verify',...procedureIds.filter(id => id !== 'jado-motion')]) assert(await hidden(id), `${id} is reached by path, not by implicit invocation`);
+assert(!(await hidden('jado-motion')), 'Motion is also needed outside a route');
+assert.match(await readFile('.agents/skills/jado-motion/agents/openai.yaml','utf8'), /allow_implicit_invocation: true/, 'Codex and Claude agree on motion');
 
 // Branch files and formats sit beside SKILL.md and are reached by relative links that must resolve.
-for (const id of ['jado-flow','jado-evidence-contract','jado-install']) {
+for (const id of ['jado-flow','jado-evidence-contract','jado-install','jado-path-diff']) {
   const text = await readFile(`.agents/skills/${id}/SKILL.md`,'utf8');
   for (const [, link] of text.matchAll(/\]\(([A-Z-]+\.md)\)/g)) await readFile(`.agents/skills/${id}/${link}`,'utf8');
 }
 
 // The resolver turns dials into one run's limits deterministically.
-const { resolve } = await import('../../.agents/skills/jado-flow/scripts/resolve.mjs');
+const resolver = path.resolve('.agents/skills/jado-flow/scripts/resolve.mjs');
+const { resolve, routes, print } = await import(resolver);
 const method = JSON.parse(await readFile('jado/policies/method.json','utf8'));
 const leanExplore = await resolve({ route:'R05', stage:'explore', budget:'lean' });
 assert.equal(leanExplore.announce, `JADO · R05 explore · ${method.dials.involvement.default} · lean`);
@@ -132,6 +159,69 @@ const r05 = JSON.parse(await readFile('jado/runtime/R05.json','utf8')).workflow.
 assert.equal((await resolve({ route:'R05', budget:'deep', stage:'explore' })).limits.newDelegations, Math.min(method.dials.budget.values.deep.newDelegations, r05.newDelegations), 'The route cap bounds the budget dial');
 await assert.rejects(resolve({ route:'R05', stage:'ship' }), /does not support ship/);
 await assert.rejects(resolve({ route:'R99' }), /Unknown route/);
+await assert.rejects(resolve({ route:'R05', mode:'bogus' }), /Invalid mode/);
+
+// A review is required only where a reviewer exists; separate council authors are not reviewers.
+const patch = (await resolve({ route:'R01' })).limits;
+assert.deepEqual([patch.independentReview, patch.maxFixPasses, patch.newDelegations], ['none in this route', 1, 0], 'A patch prints limits its graph can meet');
+const council = (await resolve({ route:'R08', stage:'refine' })).limits;
+assert.equal(council.independentReview, 'none in this route');
+assert.deepEqual(council.independentNodes, ['r','u','v'], 'Council authors stay independent');
+
+// The output carries the route: every reachable step, its exits, its skill and its protections, in less text than the files it replaces.
+const list = await routes();
+assert.deepEqual(list.routes.map(r => r.id), current.document.workflows.map(w => w.id));
+assert(['explore','refine','ship'].every(s => list.inferStageFrom[s]), 'The list is enough to infer the stage before resolving');
+for (const w of current.document.workflows) for (const stage of w.stages ?? ['explore','refine','ship']) {
+  const run = await resolve({ route:w.id, stage });
+  const packet = JSON.parse(await readFile(`jado/runtime/${w.id}.json`,'utf8'));
+  const ids = reachable(w, undefined, stage), live = w.edges.filter(e => (!e.stages || e.stages.includes(stage)) && ids.has(e.from));
+  assert.deepEqual(run.steps.map(s => s.id).sort(), [...ids].sort(), `${w.id} ${stage}: no reachable step is missing`);
+  assert.equal(run.steps[0].id, w.entry);
+  assert.deepEqual(run.steps.flatMap(s => s.next.map(n => `${s.id}>${n}`)).sort(), live.map(e => `${e.from}>${e.to}${e.label ? `: ${e.label}` : ''}`).sort(), `${w.id} ${stage}: every live edge is an exit`);
+  for (const s of run.steps) {
+    const { kind, ref } = w.nodes.find(n => n.id === s.id);
+    if (kind === 'skill') {
+      assert.equal(s.read, current.catalog.skills.find(k => k.id === ref).path, `${w.id}: ${s.id} names its own skill`);
+      if (s.read.startsWith('.agents/')) await readFile(s.read,'utf8');
+    }
+    if (kind === 'tool') assert.equal(s.tool, ref);
+    if (kind === 'subflow') {
+      assert.equal(s.resolve, `--route ${ref} --stage ${stage} --involvement checkpoints --budget normal`, 'A subroute replaces the limits and keeps the dials');
+      const args = s.resolve.split(' ');
+      assert.equal((await resolve(Object.fromEntries(args.flatMap((a,i) => i % 2 ? [] : [[a.slice(2),args[i+1]]])))).route.id, ref, `${stage}: the command for ${ref} runs`);
+    }
+  }
+  for (const r of packet.guards?.required ?? []) if (!r.requiredAt || r.requiredAt.includes(stage)) assert(run.steps.find(s => s.id === r.id)?.requiredBefore.length, `${w.id} ${stage}: ${r.id} stays protected`);
+  assert(Buffer.byteLength(print(run)) < Buffer.byteLength(JSON.stringify(packet,null,2)) + Buffer.byteLength(await readFile('jado/runtime/index.json')), `${w.id}: shorter than the index and the packet`);
+  assert.deepEqual(JSON.parse(print(run)), JSON.parse(JSON.stringify(run)), 'The printed form is valid JSON');
+}
+const steps = async (route, stage) => (await resolve({ route, stage })).steps;
+const destinations = current.document.workflows.find(w => w.id === '00-router').nodes.filter(n => n.kind === 'subflow').map(n => current.document.workflows.find(w => w.id === n.ref));
+for (const stage of ['explore','refine','ship']) {
+  const offered = (await steps('00-router',stage)).filter(s => s.kind === 'subflow').map(s => s.resolve.split(' ')[1]);
+  assert.deepEqual(offered.sort(), destinations.filter(w => !w.stages || w.stages.includes(stage)).map(w => w.id).sort(), `${stage}: the router offers every route that supports it`);
+}
+assert(!(await steps('R05','explore')).some(s => s.id === 'review'), 'Explore never offers the review');
+assert.equal((await steps('R05','explore')).find(s => s.id === 'flow').read, '.agents/skills/jado-path-diff/SKILL.md');
+const canvasReview = (await steps('R07','ship')).find(s => s.id === 'canvas_review');
+assert.deepEqual([canvasReview.requiredBefore, canvasReview.independent], [['canvas_done','done'], true], 'Outcome-specific guards survive');
+for (const path of Object.values((await resolve({ route:'R01' })).read)) await readFile(path,'utf8');
+
+// Installed skill folders are symlinks: the command must answer from there too.
+const linked = await mkdtemp(path.join(tmpdir(),'jado-linked-'));
+await symlink(path.resolve('.agents/skills/jado-flow'), path.join(linked,'jado-flow'));
+const viaLink = await promisify(execFile)(process.execPath,[path.join(linked,'jado-flow/scripts/resolve.mjs'),'--route','R01']);
+assert.equal(JSON.parse(viaLink.stdout).route.id, 'R01', 'The resolver runs through a symlinked skill folder');
+await assert.rejects(promisify(execFile)(process.execPath,[resolver,'--route','R99']), error => error.code === 1 && /Unknown route/.test(error.stderr), 'A wrong route fails loudly');
+await rm(linked,{recursive:true});
+const exported = await mkdtemp(path.join(tmpdir(),'jado-export-'));
+await promisify(execFile)(process.execPath,['scripts/jado/configure.mjs','--export',exported]);
+for (const agent of current.catalog.agents) {
+  const text = await readFile(path.join(exported,`${agent.id}.toml`),'utf8');
+  for (const use of agent.uses) assert(text.includes(`\`${use.skill}\` (\`${current.catalog.skills.find(s => s.id === use.skill).path}\`)`), `${agent.id}: the exported profile names ${use.skill} with its path`);
+}
+await rm(exported,{recursive:true});
 const project = await mkdtemp(path.join(tmpdir(),'jado-defaults-'));
 await writeFile(path.join(project,'AGENTS.md'),'# Product\n\nJADO defaults: stage=explore involvement=autopilot budget=lean\n');
 const defaults = await resolve({ route:'R05', project, budget:'normal' });

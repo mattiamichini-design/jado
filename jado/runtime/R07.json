@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "c0ee007916aeb2e7bae40df3f7b20050556b4bf74ece9c14f836452426a46aab",
+  "methodRevision": "d1617f4b7f317310275a0602af64e9f3eed5e0075fb46aa31e8a5c6a599225f4",
   "workflow": {
     "id": "R07",
     "title": "R07 · Staged delivery",
@@ -14,7 +14,7 @@
       "ship"
     ],
     "status": "proposed",
-    "lastReviewed": "2026-10-06",
+    "lastReviewed": "2026-12-31",
     "stage": "operations",
     "inputs": [
       "Brief, delegated authority, stopAfter and budget"
@@ -102,6 +102,13 @@
         "ref": "jado-visual-designer"
       },
       {
+        "id": "flow",
+        "kind": "skill",
+        "label": "Compare the user flows",
+        "detail": "Reuse a current diff. Compare the canvas with the path in use today. Draw the flow beside the screens when it differs; otherwise one line says it is unchanged.",
+        "ref": "jado-path-diff"
+      },
+      {
         "id": "canvas_check",
         "kind": "decision",
         "label": "Does the stage need an independent canvas review?",
@@ -124,7 +131,7 @@
         "id": "canvas_fix",
         "kind": "action",
         "label": "Repair the canvas",
-        "detail": "The same designer repairs one batch, recaptures and verifies the findings."
+        "detail": "The same designer repairs one batch and recaptures. The comparison and the review that the stage needs run again on the repaired revision."
       },
       {
         "id": "code_scope",
@@ -275,8 +282,14 @@
         "label": ""
       },
       {
-        "id": "design-canvas_check",
+        "id": "design-flow",
         "from": "design",
+        "to": "flow",
+        "label": ""
+      },
+      {
+        "id": "flow-canvas_check",
+        "from": "flow",
         "to": "canvas_check",
         "label": ""
       },
@@ -321,9 +334,9 @@
         "label": "Decision or budget missing"
       },
       {
-        "id": "canvas_fix-canvas_gate",
+        "id": "canvas_fix-flow",
         "from": "canvas_fix",
-        "to": "canvas_gate",
+        "to": "flow",
         "label": ""
       },
       {
@@ -438,6 +451,21 @@
         "before": [
           "ux_done"
         ]
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "before": [
+          "canvas_done",
+          "done"
+        ],
+        "ref": "jado-path-diff",
+        "precedes": [
+          "canvas_check"
+        ],
+        "rerunAfter": [
+          "canvas_fix"
+        ]
       }
     ],
     "completionNodes": [
@@ -461,6 +489,10 @@
     {
       "id": "jado-evidence-contract",
       "path": ".agents/skills/jado-evidence-contract/SKILL.md"
+    },
+    {
+      "id": "jado-path-diff",
+      "path": ".agents/skills/jado-path-diff/SKILL.md"
     },
     {
       "id": "jado-researcher",

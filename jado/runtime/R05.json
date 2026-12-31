@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "c0ee007916aeb2e7bae40df3f7b20050556b4bf74ece9c14f836452426a46aab",
+  "methodRevision": "d1617f4b7f317310275a0602af64e9f3eed5e0075fb46aa31e8a5c6a599225f4",
   "workflow": {
     "id": "R05",
     "title": "R05 · Explore alternatives",
@@ -13,13 +13,13 @@
       "refine"
     ],
     "status": "proposed",
-    "lastReviewed": "2026-10-06",
+    "lastReviewed": "2026-12-31",
     "stage": "operations",
     "inputs": [
       "Brief and comparison question"
     ],
     "outputs": [
-      "Comparable alternatives and a recorded selection"
+      "Comparable alternatives, the user flow of each one that differs, and a recorded selection"
     ],
     "budget": {
       "newDelegations": 4,
@@ -56,10 +56,17 @@
         "ref": "jado-visual-designer"
       },
       {
+        "id": "flow",
+        "kind": "skill",
+        "label": "Compare the user flows",
+        "detail": "Run it on the finished alternatives, reusing a current diff. Draw each path that differs beside its screens, add the screens a gap asks for, and keep one line per alternative for the delivery.",
+        "ref": "jado-path-diff"
+      },
+      {
         "id": "self",
         "kind": "action",
         "label": "Self-check within the stage cap",
-        "detail": "Explore: fix only broken text, clipping, overlaps or missing content, at most one pass. Refine: jado-canvas-verify, at most two passes. List remaining issues instead of polishing."
+        "detail": "Check the final screens, those added by the comparison included. Explore: fix only broken text, clipping, overlaps or missing content, at most one pass. Refine: jado-canvas-verify (`.agents/skills/jado-canvas-verify/SKILL.md`), at most two passes. List remaining issues instead of polishing."
       },
       {
         "id": "check",
@@ -78,13 +85,13 @@
         "id": "fix",
         "kind": "action",
         "label": "Repair blocking findings",
-        "detail": "The same designer spends one fix pass and recaptures; the flow continues with the fresh capture."
+        "detail": "The same designer spends one repair batch and recaptures. The repaired alternatives go through the comparison, the self-check and the review again."
       },
       {
         "id": "present",
         "kind": "action",
         "label": "Present the options",
-        "detail": "Show each option with its hypothesis, capture and known issues; recommend one with reasons."
+        "detail": "Show each option with its hypothesis, capture, user flow line and known issues, blocking findings left by the cap included; recommend one with reasons."
       },
       {
         "id": "choose",
@@ -149,8 +156,14 @@
         "label": ""
       },
       {
-        "id": "d-self",
+        "id": "d-flow",
         "from": "d",
+        "to": "flow",
+        "label": ""
+      },
+      {
+        "id": "flow-self",
+        "from": "flow",
         "to": "self",
         "label": ""
       },
@@ -183,18 +196,18 @@
         "id": "review-present",
         "from": "review",
         "to": "present",
-        "label": "No blocking findings"
+        "label": "No blocking findings, or no repair batch left"
       },
       {
         "id": "review-fix",
         "from": "review",
         "to": "fix",
-        "label": "Blocking findings"
+        "label": "Blocking findings, repair batch left"
       },
       {
-        "id": "fix-present",
+        "id": "fix-flow",
         "from": "fix",
-        "to": "present",
+        "to": "flow",
         "label": ""
       },
       {
@@ -246,6 +259,19 @@
       {
         "id": "choose",
         "kind": "human"
+      },
+      {
+        "id": "flow",
+        "kind": "skill",
+        "ref": "jado-path-diff",
+        "precedes": [
+          "self",
+          "present",
+          "stop"
+        ],
+        "rerunAfter": [
+          "fix"
+        ]
       }
     ],
     "completionNodes": [
@@ -260,6 +286,10 @@
     ]
   },
   "skills": [
+    {
+      "id": "jado-path-diff",
+      "path": ".agents/skills/jado-path-diff/SKILL.md"
+    },
     {
       "id": "jado-researcher",
       "path": ".agents/skills/jado-researcher/SKILL.md"

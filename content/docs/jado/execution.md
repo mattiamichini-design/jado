@@ -5,7 +5,7 @@ status: "proposed"
 lastReviewed: "2026-10-06"
 ---
 
-The workflow defines activities, conditions, outcomes and checks. Three dials decide how much rigor, how much of your attention and how many resources a run spends. Their values live in `jado/policies/method.json` and reach agents through `jado/runtime/index.json`.
+The workflow defines activities, conditions, outcomes and checks. Three dials decide how much rigor, how much of your attention and how many resources a run spends. Their values live in `jado/policies/method.json` and reach agents through the resolver's output.
 
 ## Stage: how mature the design is
 
@@ -16,10 +16,10 @@ The workflow defines activities, conditions, outcomes and checks. Three dials de
 | Fidelity | Real content, rough type and color | Project tokens, relevant states | Production, accessibility, edge states |
 | Self-check | Broken text, clipping, overlaps, missing content | Full canvas or browser check | Full checks |
 | Fix passes per artifact | 1 | 2 | 3 |
-| Independent review | None | With a normal or deep budget | Required |
+| Independent review, in routes that have a reviewer | None | With a normal or deep budget | Required |
 | Evidence | In the handoff | Handoff with captures | Persisted in the product repository |
 
-A **fix pass** is one batch of edits, one fresh capture and one check. At the cap, the agent stops and lists the remaining issues instead of polishing. Captures happen after each visual group, not after every write, and an unchanged artifact is never reviewed twice. Routes encode the stage in their maps: dashed arrows, such as "self-check only", exist only in the stages they name, and the compiler rejects any path that skips a review in a stage where it is required.
+A **fix pass** is one batch of edits, one fresh capture and one check. A route can lower the cap: a patch gets one. At the cap, the agent stops and lists the remaining issues instead of polishing. Captures happen after each visual group, not after every write, and an unchanged artifact is never reviewed twice. Routes encode the stage in their maps: dashed arrows, such as "self-check only", exist only in the stages they name, and the compiler rejects any path that skips a review in a stage where it is required.
 
 When the stage is not stated, JADO infers it: ideas, options or moodboards mean explore; a selected direction means refine; production code or release means ship.
 
@@ -72,7 +72,7 @@ At the start of a run, `jado-flow` runs a small resolver that ships with every i
 node <jadoRoot>/.agents/skills/jado-flow/scripts/resolve.mjs --route R05 --stage explore --project <product root>
 ```
 
-It applies the request, the project's `JADO defaults:` line and the policy defaults in that order, rejects a stage the route does not support, and prints the run's limits: variants, fidelity, self-check, fix passes, review requirement, evidence level, delegations (the lower of the budget and the route cap), mode and model tier. The agent pastes those limits into the contract instead of computing them.
+It applies the request, the project's `JADO defaults:` line and the policy defaults in that order, rejects a stage the route does not support, and prints the run: its limits (variants, fidelity, self-check, fix passes, review requirement, evidence level, delegations, mode and model tier), then every step the stage can reach, with the skill to read, the exits and the steps that cannot be skipped. The agent pastes the limits into the contract and walks the steps, so the skill that follows is always named by the step before it. The script does not choose branches or record progress. Without `--route` it lists the routes.
 
 ## Plan a run in the source checkout
 
@@ -95,6 +95,8 @@ Example: a UX artifact only in R07, main agent as author, zero delegations:
 Record `stopAfter`, artifact, change, constraints, decisions, author and verification in the contract; a micro-change keeps it in the message. R07 has distinct UX, canvas and code exits, each with its own gate.
 
 A checkpoint preserves the method revision, artifact, valid decisions, missing checks, remaining budget and next action. Resume with the same author; revalidate only changed dependencies. The budget does not reset.
+
+Every delivery with a design proposal carries its user flow: [jado-path-diff](/docs/automation/skills/jado-path-diff) compares each proposal with today’s path, draws the ones that differ and reports the others in one line. The routes that produce proposals guard this step, and the delivery format asks for its lines.
 
 For artifacts, use [jado-ux-artifacts](/docs/automation/skills/jado-ux-artifacts); for an assigned extended baseline, use [jado-ux-traceability](/docs/automation/skills/jado-ux-traceability). The root in new projects is `docs/ux/`.
 

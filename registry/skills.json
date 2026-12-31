@@ -766,6 +766,29 @@
       ]
     },
     {
+      "id": "jado-path-diff",
+      "name": "jado-path-diff",
+      "description": "Draws the user flow of each design proposal and marks how it differs from today.",
+      "source": {
+        "kind": "local",
+        "author": "JADO",
+        "repository": "mattiamichini-design/jado",
+        "path": ".agents/skills/jado-path-diff/SKILL.md",
+        "url": "https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-path-diff/SKILL.md",
+        "localPath": ".agents/skills/jado-path-diff/SKILL.md",
+        "localUrl": "https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-path-diff/SKILL.md"
+      },
+      "does": "Writes the path of one task for today’s product and for every proposal, from the entry point to the way back. Compares them on five points: entry, steps, choices, destination of each action and return. When a path differs, it draws the flows side by side with new, changed and removed steps marked, next to the proposal’s screens, and lists the steps that have no screen yet.",
+      "when": "Use it before presenting design proposals, alternatives or a redesign that may change steps, where a click leads or how the user goes back. The JADO routes that produce proposals already include it. It can also run on its own when someone asks for the user flow of a proposal.",
+      "usage": "Provide the proposals and their screens, the task they serve and where today’s flow can be read: the running product, the code or an approved canvas. The project’s own conventions decide names, placement and language of the drawings.",
+      "example": "Use jado-path-diff on the three booking proposals: show the path of each one against today’s flow, including what happens after a click on a room and how the user goes back.",
+      "outputs": [
+        "One line per proposal: steps new, changed and removed, or unchanged",
+        "Flows side by side with the differences marked, only where the path differs",
+        "Steps that still need a screen"
+      ]
+    },
+    {
       "id": "jado-reference-analysis",
       "name": "jado-reference-analysis",
       "description": "Interprets references before using them in design decisions.",
@@ -824,7 +847,7 @@
         "localPath": ".agents/skills/jado-run/SKILL.md",
         "localUrl": "https://github.com/mattiamichini-design/jado/blob/HEAD/.agents/skills/jado-run/SKILL.md"
       },
-      "does": "Locates the JADO folder and verifies the method index. For questions about capabilities or next steps, consults ask-jado and returns guidance; for execution, opens jado-flow, reusing decisions and assignments already received. Method changes go through source files, checks and a PR.",
+      "does": "Locates the JADO folder and sends questions about capabilities or next steps to ask-jado. For execution, lists the routes, resolves the chosen one into limits and steps with one command, and follows jado-flow, reusing decisions and assignments already received. Method changes go through source files, checks and a PR.",
       "when": "Use it as the entry point when requesting work from JADO without remembering the coordination procedure. jado-flow handles execution; ask-jado answers guidance requests and clarifies missing decisions during work.",
       "usage": "Specify the JADO folder when working in another repository and describe the outcome, materials and boundaries, optionally with the stage, involvement and budget dials. Request the activity or plan. If a contract already exists, pass it along so the agent resumes from the assigned point.",
       "example": "Use jado-run, with this JADO folder, to review the new invitation flow read-only and return issues, evidence and priorities.",
@@ -834,7 +857,7 @@
         "Any proposed method change for review"
       ],
       "prerequisites": [
-        "Requires access to jado/runtime/index.json and the selected route packet in the specified JADO folder."
+        "Requires the specified JADO folder and Node for the resolver. Without Node, the agent reads the index and the route packet itself."
       ]
     },
     {

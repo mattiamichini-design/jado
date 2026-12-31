@@ -82,7 +82,7 @@ for (const kind of ['skills','agents']) {
       if (entry.source.localPath) await readFile(entry.source.localPath, 'utf8');
       else assert.equal(entry.source.localUrl,entry.source.url,'External instructions resolve upstream without a vendored copy');
     } else {
-      const role = resolveAgents(JSON.parse(await readFile('jado/agents.json', 'utf8'))).find(({id}) => id === entry.id);
+      const role = resolveAgents(JSON.parse(await readFile('jado/agents.json', 'utf8')), JSON.parse(await readFile('jado/skill-inventory.json','utf8'))).find(({id}) => id === entry.id);
       assert(role, 'The current catalog includes only JADO agents');
       assert.equal(entry.name, role.name);
       assert.notEqual(entry.name, entry.id);

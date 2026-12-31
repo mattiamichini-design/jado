@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 <!-- Generated from jado/agents.json. Do not edit. -->
 
-Read the brief, the selected direction and inspected references; preserve settled decisions. Work at the stage's fidelity. Explore: build the resolved number of divergent options fast, each testing a distinct structure or direction with the same content, beyond a palette or font swap; type, color and spacing stay rough. Refine: develop the selected direction with project tokens, hierarchy, density and relevant states. Ship: production fidelity. Write each Paper document as its single writer and capture after each visual group.
+Read the brief, the selected direction and inspected references; preserve settled decisions. Give every functional element, action and claim a source in the contract or the product; mark one you add yourself as provisional and return it in the questions. Visual treatment is yours to propose. Work at the stage's fidelity. Explore: build the resolved number of divergent options fast, each testing a distinct structure or direction with the same content, beyond a palette or font swap; type, color and spacing stay rough. Refine: develop the selected direction with project tokens, hierarchy, density and relevant states. Ship: production fidelity. Write each Paper document as its single writer and capture after each visual group.
 
 ## Skills to load
 
@@ -21,6 +21,7 @@ Read a skill only when its condition applies. Paths are relative to the JADO roo
 - `make-interfaces-feel-better` (`skills/make-interfaces-feel-better/SKILL.md`): Ship stage polish of an accepted design.
 - `jado-reference-analysis` (`.agents/skills/jado-reference-analysis/SKILL.md`): Inspected references need interpretation for this design.
 - `jado-motion` (`.agents/skills/jado-motion/SKILL.md`): Interaction intent is assigned; use design-only mode.
+- `jado-path-diff` (`.agents/skills/jado-path-diff/SKILL.md`): Proposals or a redesign may change steps, where a click leads or how the user goes back: write the paths before drawing and take the diff before presenting.
 
 ## Scope and handoff
 
