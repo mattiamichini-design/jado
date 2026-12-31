@@ -54,6 +54,16 @@ JADO defaults: stage=explore involvement=autopilot budget=lean
 
 A request overrides the defaults, and a message such as `jado: pair` or `jado: deep` changes a dial from the next step on. Every delivery ends with a run summary (route, dials, delegations, fix passes, questions, outcome). When project instructions name a JADO run log file, the summary is appended there, which lets you tune the dials on real runs.
 
+## See what past runs did
+
+```sh
+npm run jado -- runs --since 2026-12-01
+```
+
+The command reads the transcripts that Claude Code and Codex keep on your computer and changes nothing. It lists each route that was resolved, with its dials, whether the `JADO run` line was found, how many of its procedures were opened, and the guarded ones that were not. It also counts the sessions that read the JADO entry and resolved no route. Agents write no log for it, so a run that skips a step is still listed.
+
+Read the counts as leads, then open the session. A procedure that was not opened can belong to a branch the run did not take or to a delivery it never reached, and an opened one does not prove that its step was done. The line is found only in its exact form, not translated. Runs without a complete list of steps are marked `unknown`. The report names your project folders: keep it out of public places. OpenCode sessions are not read.
+
 ## Execution modes
 
 | Mode | Executors | Use |
