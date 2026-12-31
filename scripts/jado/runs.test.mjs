@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { setTimeout as pause } from 'node:timers/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { print, resolve } from '../../.agents/skills/jado-flow/scripts/resolve.mjs';
@@ -41,6 +42,7 @@ async function report(t, files, since = '2026-03-01T00:00:00.000Z') {
     const file = path.join(userRoot, name);
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, Array.isArray(content) ? content.map(l => typeof l === 'string' ? l : JSON.stringify(l)).join('\n') : JSON.stringify(content));
+    await pause(10); // Linux gives files written together the same creation time.
   }
   return readRuns({ since, userRoot });
 }
