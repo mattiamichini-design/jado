@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "d1617f4b7f317310275a0602af64e9f3eed5e0075fb46aa31e8a5c6a599225f4",
+  "methodRevision": "8869eec9eb9374f2ccc42d6c5856450ac766665ddfaa3a1e2ebe07eb95acc226",
   "policy": {
     "name": "JADO",
     "version": "2026-10-06-v6",
@@ -137,7 +137,7 @@
     },
     {
       "id": "R03",
-      "summary": "Resolve one open decision with the user through a few substantively different options.",
+      "summary": "Resolve one open decision with the user through a few described options; mockups and screens belong to R05 or R07.",
       "stages": [
         "explore",
         "refine"
@@ -164,7 +164,7 @@
     },
     {
       "id": "R07",
-      "summary": "Carry one mandate through UX, canvas and code up to the recorded stopAfter, with shared budget and stage-appropriate checks.",
+      "summary": "Carry one mandate through UX, canvas and code up to the recorded stopAfter, HTML mockups of alternatives included, with shared budget and stage-appropriate checks.",
       "stages": [
         "explore",
         "refine",

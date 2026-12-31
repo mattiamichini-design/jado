@@ -546,7 +546,7 @@
       "description": "Coordinate a JADO run started by jado-run — resolve dials and route, assign executors, cap loops, ask at checkpoints and deliver with evidence.",
       "path": ".agents/skills/jado-flow/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "b22c80f66dec189c9502c80cb5e62af5e08972f0790f23ca46a12b4fdcb24cf3",
+      "hash": "f63cb3d2506208f5a498a4d3e7bbd63ff571e2a6b9fc493c1fd8df59f004ddb5",
       "design": true
     },
     {
@@ -564,7 +564,7 @@
       "description": "Install, link, update or uninstall JADO, refresh upstream skills, and migrate design instructions for the selected AI tools.",
       "path": ".agents/skills/jado-install/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "5f96347b6e78c8de41dd3c14032905fbf661ab31d19ccbde203046202c349c4f",
+      "hash": "e58b75435131746cd35238639690557050627f1be3d4d1a347624b1826240be5",
       "design": true
     },
     {
@@ -609,7 +609,7 @@
       "description": "Start JADO design work — research, UX, visuals, content, design systems, UI implementation or review — tuned by stage, involvement and budget dials.",
       "path": ".agents/skills/jado-run/SKILL.md",
       "source": "local snapshot; upstream provenance not established in the lock",
-      "hash": "179abcd50b04ba62a0ddf3bbc757b8b729b8850517f9abcea13b0c2217a264c2",
+      "hash": "d6ddc34fdb4f9a87cec75714e08853495ad8042336b067f5012c4bfbcfb09dba",
       "design": true
     },
     {

@@ -172,6 +172,34 @@ assert.deepEqual(council.independentNodes, ['r','u','v'], 'Council authors stay 
 const list = await routes();
 assert.deepEqual(list.routes.map(r => r.id), current.document.workflows.map(w => w.id));
 assert(['explore','refine','ship'].every(s => list.inferStageFrom[s]), 'The list is enough to infer the stage before resolving');
+// An agent copies the commands it sees: each entry shows the one that resolves, not only the one that lists, and both run on paths that a shell would split or expand.
+assert.equal(Object.keys(list)[0], 'next', 'The list opens with what comes after it');
+const { instructions } = await import('./setup.mjs');
+const { quote } = await import('../../.agents/skills/jado-flow/scripts/resolve.mjs');
+const spaced = await mkdtemp(path.join(tmpdir(), "jado $HOME owner's entry "));
+try {
+  await symlink(process.cwd(), path.join(spaced, '.jado'));
+  await writeFile(path.join(spaced, 'AGENTS.md'), 'JADO defaults: budget=lean\n');
+  const entries = {
+    global: instructions(path.join(spaced, '.jado')),
+    asset: await readFile('.agents/skills/jado-install/assets/project-entry.md', 'utf8'),
+    'jado-run': (await readFile('.agents/skills/jado-run/SKILL.md', 'utf8')).replace(/'<jadoRoot>([^']*)'/g, (_, rest) => quote(path.join(spaced, '.jado') + rest)),
+  };
+  const shell = async command => JSON.parse((await promisify(execFile)('sh', ['-c', command.replace('<id>', 'R07').replace("'<product root>'", () => quote(spaced))], { cwd: spaced, maxBuffer: 4 * 1024 * 1024 })).stdout);
+  for (const [name, text] of Object.entries(entries)) {
+    const commands = text.match(/```sh\n([\s\S]*?)```/)[1].trim().split('\n').map(c => c.trim());
+    assert.equal(commands.length, 2, `${name}: list, then resolve`);
+    assert((await shell(commands[0])).routes.length, `${name}: the first command lists the routes`);
+    const run = await shell(commands[1]);
+    assert.deepEqual([run.route.id, run.dials.budget.value], ['R07', 'lean'], `${name}: the second command resolves that route with the project's defaults`);
+    for (const flag of ['--stage', '--involvement', '--budget', '--mode']) assert(text.includes(flag), `${name}: ${flag} is offered before the run is resolved`);
+    assert(text.includes('ask-jado/SKILL.md') && text.includes('jado-path-diff/SKILL.md'), `${name}: the two requests without a run have a path`);
+  }
+  const other = await routes({ root: path.join(spaced, '.jado') });
+  for (const { next, jadoRoot } of [list, other]) assert.deepEqual((({ route, jadoRoot, dials }) => [route.id, jadoRoot, dials.budget.value])(await shell(next.slice(next.indexOf("node '")))), ['R07', jadoRoot, 'lean'], 'The command in the list resolves a route from the same root and project');
+} finally { await rm(spaced, { recursive: true, force: true }); }
+const summary = id => list.routes.find(r => r.id === id).summary;
+assert(/R05 or R07/.test(summary('R03')) && /HTML mockups/.test(summary('R07')), 'The list sends mockups past the decision route');
 for (const w of current.document.workflows) for (const stage of w.stages ?? ['explore','refine','ship']) {
   const run = await resolve({ route:w.id, stage });
   const packet = JSON.parse(await readFile(`jado/runtime/${w.id}.json`,'utf8'));

@@ -1,16 +1,17 @@
 # Use JADO in this project
 
-For design research, UX, UI, references/moodboards, interface content, design systems, implementation, and design review, use the installed method below. Preserve the project's product, design-system, verification, Git, and release constraints.
+For design research, UX, user flows, UI, references/moodboards, interface content, design systems, implementation, and design review, use the installed method below. Preserve the project's product, design-system, verification, Git, and release constraints.
 
 ## Resolve the installed method
 
-The JADO root is `.jado` relative to the product repository root. Questions about JADO go to `.jado/.agents/skills/ask-jado/SKILL.md`. Work starts with one command, run from the repository root:
+The JADO root is `.jado` relative to the product repository root. Two requests need no run: questions about JADO go to `.jado/.agents/skills/ask-jado/SKILL.md`, and the user flow of existing proposals goes to `.jado/.agents/skills/jado-path-diff/SKILL.md`. All other work starts with two commands, run from the repository root:
 
 ```sh
 node .jado/.agents/skills/jado-flow/scripts/resolve.mjs
+node .jado/.agents/skills/jado-flow/scripts/resolve.mjs --route <id> --project .
 ```
 
-It lists the routes and what each stage is inferred from. Resolve the run once with `--route <id> --project .`, adding `--stage <stage>` when the request states or implies one: it prints the revision, the dials, the limits, every step with its skill path, and the files to read next. Report a missing file or a failed command before claiming to follow JADO; without Node, read `.jado/jado/runtime/index.json` and the packet it names. Read `install.json` only for installation/configured-tool details.
+The first lists the routes and what each stage is inferred from. The second resolves the smallest route that fits; add `--stage` when the request states or implies one, and `--involvement`, `--budget` or `--mode` when it states them. The run is resolved when its output is on screen: the dials, the limits, every step with its skill path, and the files to read next. Announce its `announce` line, then start the work. Report a missing file or a failed command before claiming to follow JADO; without Node, read `.jado/jado/runtime/index.json` and the packet it names. Read `install.json` only for installation/configured-tool details.
 
 This copy contains the installed revision. Source changes reach it through an explicit installation update. Keep this root throughout the assignment.
 
