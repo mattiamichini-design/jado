@@ -26,6 +26,7 @@ try {
   if (command === 'refresh') await (await import('./refresh.mjs')).runRefresh(args);
   else if (['install', 'update', 'link', 'uninstall'].includes(command)) await (await import('./setup.mjs')).runSetup([command, ...args]);
   else if (command === 'plan') await plan();
+  else if (command === 'runs') await (await import('./runs.mjs')).runRuns(args);
   else if (!command || ['help', '--help', '-h'].includes(command)) await (await import('./setup.mjs')).runSetup(['install', '--help']);
   else throw new Error(`Unknown command: ${command}. Run npm run jado -- --help.`);
 } catch (error) {

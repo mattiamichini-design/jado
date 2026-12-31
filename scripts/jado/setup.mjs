@@ -356,6 +356,7 @@ Commands
   uninstall  Remove an installation using its manifest (--global | --local --target /repo)
   refresh    Refresh upstream skills or schedule it (see: npm run jado -- refresh --help)
   plan       Print the execution plan of a route (--workflow R05 [--stage explore] [--budget lean])
+  runs       Report past runs from local transcripts (see: npm run jado -- runs --help)
 
 Options
   --agents claude-code,codex,opencode   Tools to install for (install; local installs also accept other skills CLI IDs)
