@@ -623,7 +623,7 @@
     {
       "id": "R03",
       "title": "R03 · Decide with the user",
-      "summary": "Resolve one open decision with the user through a few substantively different options.",
+      "summary": "Resolve one open decision with the user through a few described options; mockups and screens belong to R05 or R07.",
       "notes": "Use this route when the user wants to make the call. In autopilot the coordinator decides and logs instead of selecting this route. Present 2–4 options with a recommendation through the native question tool; a planning request stops at the recorded decision.",
       "kind": "workflow",
       "surface": "any",
@@ -1458,7 +1458,7 @@
     {
       "id": "R07",
       "title": "R07 · Staged delivery",
-      "summary": "Carry one mandate through UX, canvas and code up to the recorded stopAfter, with shared budget and stage-appropriate checks.",
+      "summary": "Carry one mandate through UX, canvas and code up to the recorded stopAfter, HTML mockups of alternatives included, with shared budget and stage-appropriate checks.",
       "notes": "Record stopAfter before starting: ux, canvas or code. Activate only needed roles; the coordinator may author. Ship requires independent canvas and code reviews; explore and refine use self-checks unless the budget adds a review. A UX deliverable does not authorize canvas, and a canvas deliverable does not authorize code. Canvas and code share the repair batches.",
       "kind": "workflow",
       "surface": "any",

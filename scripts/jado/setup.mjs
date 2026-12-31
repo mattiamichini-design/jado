@@ -6,6 +6,7 @@ import { promisify, parseArgs } from 'node:util';
 import { createInterface } from 'node:readline/promises';
 import { parse as yaml } from 'yaml';
 import { prepareInstall, applyInstall, exists, state, same, signature, hash, json, inside, sourceRoot, skillsCLI } from './install.mjs';
+import { quote } from '../../.agents/skills/jado-flow/scripts/resolve.mjs';
 
 const run = promisify(execFile);
 const begin = '# BEGIN JADO — managed design entry';
@@ -45,24 +46,27 @@ export function managedBlock(text, body, prior) {
 }
 
 function designEntry(reference) {
-  return `For design research, UX, UI, references and moodboards, interface content, design systems, implementation or review, read ${reference} before planning and follow JADO. The primary agent coordinates the route's jado-agent-* profiles. Preserve the project's domain, components, tokens, accessibility, verification, Git and release rules. Resolve conflicts with previous design routers through assisted migration before starting work.`;
+  return `For design research, UX, user flows, UI, references and moodboards, interface content, design systems, implementation or review, read ${reference} before planning and follow JADO. The primary agent coordinates the route's jado-agent-* profiles. Preserve the project's domain, components, tokens, accessibility, verification, Git and release rules. Resolve conflicts with previous design routers through assisted migration before starting work.`;
 }
 
-export function instructions(root, scope) {
-  const location = scope === 'local' ? 'the \`.jado\` directory at the repository root' : `the \`${root}\` directory`;
+export function instructions(root) {
+  const resolver = quote(`${root}/.agents/skills/jado-flow/scripts/resolve.mjs`);
   return `# Use JADO
 
-## Resolve the method
+## Choose the root
 
-The method root is ${location}. Questions about JADO go to \`.agents/skills/ask-jado/SKILL.md\`. Work starts with one command${scope === 'local' ? ', run from the repository root' : ''}:
+When the project has a complete local JADO copy (\`.jado/install.json\` with \`"scope": "local"\`), read its \`.jado/instructions.md\` instead of this file. Otherwise, linked projects included, the method root is the \`${root}\` directory, and the paths below start there. Keep the assignment on one method copy.
+
+## Resolve the run
+
+Two requests need no run: questions about JADO go to \`.agents/skills/ask-jado/SKILL.md\`, and the user flow of existing proposals goes to \`.agents/skills/jado-path-diff/SKILL.md\`. All other work starts with two commands:
 
 \`\`\`sh
-node "${scope === 'local' ? '.jado' : root}/.agents/skills/jado-flow/scripts/resolve.mjs"
+node ${resolver}
+node ${resolver} --route <id> --project '<product root>'
 \`\`\`
 
-It lists the routes and what each stage is inferred from. Resolve the run once with \`--route <id> --project <product root>\`, adding \`--stage <stage>\` when the request states or implies one: it prints the revision, the dials, the limits, every step with its skill path, and the files to read next. Report a missing file or a failed command before declaring the method available; without Node, read \`jado/runtime/index.json\` and the packet it names.
-
-When a project has a complete local JADO copy, use it for the entire assignment. A manifest with linked scope points to the global installation. Keep the assignment on one method copy.
+The first lists the routes and what each stage is inferred from. The second resolves the smallest route that fits; add \`--stage\` when the request states or implies one, and \`--involvement\`, \`--budget\` or \`--mode\` when it states them. The run is resolved when its output is on screen: the dials, the limits, every step with its skill path, and the files to read next. Announce its \`announce\` line, then start the work. Report a missing file or a failed command before declaring the method available; without Node, read \`jado/runtime/index.json\` and the packet it names.
 
 ## Run the assignment
 
@@ -183,7 +187,7 @@ export async function prepareGlobal({ tools, source = sourceRoot, userRoot = hom
     outputs.set(lockFile,{content:Buffer.from(json(generic)),mode:(await lstat(path.join(userRoot,lockFile))).mode & 0o777});
     shared.add(lockFile); approved.add(lockFile);
   }
-  outputs.set('.jado/instructions.md',{content:Buffer.from(instructions(loc.jadoRoot,'global'))});
+  outputs.set('.jado/instructions.md',{content:Buffer.from(instructions(loc.jadoRoot))});
   let review = false;
   for (const tool of tools) {
     for (const agent of catalog.agents) {
@@ -247,7 +251,7 @@ export async function prepareLink({ target, userRoot = homedir(), tools }) {
   if (tools.includes('opencode')) names.add('AGENTS.md');
   for (const name of names) review = await entryOutput({ target, file: name, body: designEntry('`~/.jado/instructions.md` in the current user’s global installation'), outputs, blocks, previous, shared }) || review;
   await removeUnusedBlocks({ target, outputs, blocks, previous, shared, allowed: new Set(['AGENTS.md','AGENTS.override.md','CLAUDE.md']) });
-  outputs.set('.jado/instructions.md', { content: Buffer.from('# Global method link\n\nRead `~/.jado/instructions.md`, then the index and selected packet from that same root. This directory contains a link, not a local method copy. When external access is blocked, use a complete local installation; a symlink does not remove the access boundary.\n') });
+  outputs.set('.jado/instructions.md', { content: Buffer.from('# Global method link\n\nRead `~/.jado/instructions.md` and follow it from that same root. This directory contains a link, not a local method copy. When external access is blocked, use a complete local installation; a symlink does not remove the access boundary.\n') });
   outputs.set('.jado/migration.md', { content: Buffer.from('# Complete the link\n\nFollow jado-install from the global copy. Read the entry, overrides, linked Markdown and nested rules. Prepare the diff to replace previous design routers while preserving product contracts. In a new session, verify access to the method, catalog, skills and global profiles. CLI file checks do not establish the AI session’s permissions.\n') });
   const allowed = name => ['AGENTS.md', 'AGENTS.override.md', 'CLAUDE.md', '.jado/install.json', '.jado/instructions.md', '.jado/migration.md'].includes(name);
   const plan = await planFiles({ target, outputs, previous, manifestFile, allowed, shared, blocks, metadata: { scope: 'linked', tools, instructionsReview: review || previous?.instructionsReview === 'required' ? 'required' : 'verify-in-session', globalRoot: '~/.jado' }, summary: { instructionsReview: review || previous?.instructionsReview === 'required', discoveryDirectories: [], nativeProfiles: [], skillsOnly: [], accessCheck: 'CLI file access verified; also verify the AI session and global profiles.' } });

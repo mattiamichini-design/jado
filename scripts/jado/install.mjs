@@ -16,7 +16,7 @@ const skillsCLI = fileURLToPath(new URL('../../node_modules/skills/bin/cli.mjs',
 const hash = value => createHash('sha256').update(value).digest('hex');
 const json = value => JSON.stringify(value, null, 2) + '\n';
 const inside = (root, file) => file === root || file.startsWith(root + path.sep);
-const entry = '# Design with JADO\n\nFor design research, UX, UI, references and moodboards, interface content, design systems, implementation or design review, read `.jado/instructions.md` before planning or editing and follow the current route. The primary agent coordinates delegations to the route’s `jado-agent-*` profiles. Preserve product, design system, verification, Git and release rules.\n';
+const entry = '# Design with JADO\n\nFor design research, UX, user flows, UI, references and moodboards, interface content, design systems, implementation or design review, read `.jado/instructions.md` before planning or editing and follow the current route. The primary agent coordinates delegations to the route’s `jado-agent-*` profiles. Preserve product, design system, verification, Git and release rules.\n';
 const nativeDirs = { codex: '.codex/agents', 'claude-code': '.claude/agents', opencode: '.opencode/agents' };
 
 async function exists(file) { try { return await lstat(file); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } }
@@ -186,7 +186,7 @@ export async function prepareInstall({ target, tools, source = sourceRoot, loadP
     const pendingInstructions = [];
     for (const name of instructions) {
       const text = await readFile(path.join(target,name),'utf8');
-      if (generatedEntries[name] === text && owned[name] && same(await state(target,name),owned[name])) outputs.set(name,{content:Buffer.from(text)});
+      if (generatedEntries[name] && owned[name] && same(await state(target,name),owned[name])) outputs.set(name,{content:Buffer.from(component === 'skills' ? text : generatedEntries[name])});
       else pendingInstructions.push(name);
     }
     const effectiveInstructions = [...new Set([...instructions,...Object.keys(generatedEntries).filter(name=>outputs.has(name))])].sort();

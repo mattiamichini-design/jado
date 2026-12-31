@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "methodRevision": "d1617f4b7f317310275a0602af64e9f3eed5e0075fb46aa31e8a5c6a599225f4",
+  "methodRevision": "8869eec9eb9374f2ccc42d6c5856450ac766665ddfaa3a1e2ebe07eb95acc226",
   "workflow": {
     "id": "R07",
     "title": "R07 · Staged delivery",
-    "summary": "Carry one mandate through UX, canvas and code up to the recorded stopAfter, with shared budget and stage-appropriate checks.",
+    "summary": "Carry one mandate through UX, canvas and code up to the recorded stopAfter, HTML mockups of alternatives included, with shared budget and stage-appropriate checks.",
     "notes": "Record stopAfter before starting: ux, canvas or code. Activate only needed roles; the coordinator may author. Ship requires independent canvas and code reviews; explore and refine use self-checks unless the budget adds a review. A UX deliverable does not authorize canvas, and a canvas deliverable does not authorize code. Canvas and code share the repair batches.",
     "kind": "workflow",
     "surface": "any",

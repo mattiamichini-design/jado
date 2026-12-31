@@ -13,7 +13,7 @@ Three **dials** shape the run: **stage** (`explore` · `refine` · `ship`), **in
 Pick the route and the stage. Without arguments the script lists every route and what each stage is inferred from; run it when either is open. Take R01 for a defined fix, R09 VariantHub only on explicit request, and `00-router` when two routes still fit. Then resolve the run once:
 
 ```sh
-node <jadoRoot>/.agents/skills/jado-flow/scripts/resolve.mjs --route R05 --stage explore --project <product root>
+node '<jadoRoot>/.agents/skills/jado-flow/scripts/resolve.mjs' --route R05 --stage explore --project '<product root>'
 ```
 
 Pass `--stage` when the request states or implies it, and `--involvement`, `--budget` or `--mode` only when the request or a checkpoint states them; the script applies the project's `JADO defaults:` line and the policy defaults, and rejects a stage the route does not support. Announce its `announce` line to the user. A mid-run change such as `jado: autopilot` re-runs the script and applies from the next step. Without Node, derive the same values by hand from `policy` in `jado/runtime/index.json` and the route's packet.

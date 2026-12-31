@@ -97,7 +97,7 @@ flowchart TD
 
 ### R03 — R03 · Decide with the user
 
-Resolve one open decision with the user through a few substantively different options.
+Resolve one open decision with the user through a few described options; mockups and screens belong to R05 or R07.
 
 [Source page](../content/docs/jado/r03.md) · [Playbook page](/docs/jado/r03)
 
@@ -219,7 +219,7 @@ flowchart TD
 
 ### R07 — R07 · Staged delivery
 
-Carry one mandate through UX, canvas and code up to the recorded stopAfter, with shared budget and stage-appropriate checks.
+Carry one mandate through UX, canvas and code up to the recorded stopAfter, HTML mockups of alternatives included, with shared budget and stage-appropriate checks.
 
 [Source page](../content/docs/jado/r07.md) · [Playbook page](/docs/jado/r07)
 

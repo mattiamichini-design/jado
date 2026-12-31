@@ -46,7 +46,9 @@ try {
   const managedLock = JSON.parse(await readFile(path.join(home,'.agents/.skill-lock.json')));
   assert(!managedLock.skills.impeccable,'The generic updater no longer owns JADO packages');
   assert((await readFile(path.join(home, '.codex/config.toml'), 'utf8')).startsWith('model_reasoning_effort = "high"\n[mcp_servers.existing]'));
-  assert((await readFile(path.join(home, '.codex/AGENTS.override.md'), 'utf8')).startsWith('# Personal rules\nKeep product contracts.'));
+  const personal = await readFile(path.join(home, '.codex/AGENTS.override.md'), 'utf8');
+  assert(personal.startsWith('# Personal rules\nKeep product contracts.'));
+  assert(personal.includes('user flows'),'The managed block names every request that skill descriptions would trigger');
   await assert.rejects(() => prepareGlobal({ tools: ['codex'], userRoot: home, component: 'skills' }), /change tools/);
   const actualCatalog = JSON.parse(await readFile(path.join(home, '.jado/registry/jado-catalog.json')));
   assert.equal(actualCatalog.skills.find(s => s.id === 'impeccable').path,'skills/impeccable/SKILL.md');
@@ -125,6 +127,8 @@ try {
   await apply(link);
   assert.deepEqual((await readdir(product)).sort(), ['.jado', 'AGENTS.md', 'CLAUDE.md']);
   assert.deepEqual((await readdir(path.join(product, '.jado'))).sort(), ['install.json','instructions.md','migration.md']);
+  const linked = await readFile(path.join(product, '.jado/instructions.md'), 'utf8');
+  assert(linked.includes('~/.jado/instructions.md') && !/packet|index/.test(linked), 'A link leaves the entry chain to the global instructions');
   assert(!(await readFile(path.join(product, 'AGENTS.md'), 'utf8')).includes(home), 'Project instructions contain no personal path');
   assert.equal((await prepareLink({ target: product, userRoot: home })).changes.length, 0);
   await writeFile(path.join(product, 'AGENTS.md'), '# New product rule\n' + await readFile(path.join(product, 'AGENTS.md'), 'utf8'));

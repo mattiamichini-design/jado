@@ -69,7 +69,7 @@ The mode follows the budget unless you name it. In macro, `jado-agent-ux` groups
 At the start of a run, `jado-flow` runs a small resolver that ships with every installed copy:
 
 ```sh
-node <jadoRoot>/.agents/skills/jado-flow/scripts/resolve.mjs --route R05 --stage explore --project <product root>
+node '<jadoRoot>/.agents/skills/jado-flow/scripts/resolve.mjs' --route R05 --stage explore --project '<product root>'
 ```
 
 It applies the request, the project's `JADO defaults:` line and the policy defaults in that order, rejects a stage the route does not support, and prints the run: its limits (variants, fidelity, self-check, fix passes, review requirement, evidence level, delegations, mode and model tier), then every step the stage can reach, with the skill to read, the exits and the steps that cannot be skipped. The agent pastes the limits into the contract and walks the steps, so the skill that follows is always named by the step before it. The script does not choose branches or record progress. Without `--route` it lists the routes.

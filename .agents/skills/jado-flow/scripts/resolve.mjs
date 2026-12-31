@@ -8,6 +8,9 @@ import { fileURLToPath } from 'node:url';
 
 const usage = 'resolve.mjs --route <id> [--stage explore|refine|ship] [--involvement autopilot|checkpoints|pair] [--budget lean|normal|deep] [--mode solo|macro|specialists] [--project <product root>] [--root <JADO root>]';
 
+// One literal shell word: a path can hold spaces, dollar signs and quotes.
+export const quote = value => `'${value.replaceAll("'", "'\\''")}'`;
+
 async function load(options) {
   const root = path.resolve(options.root ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '../../../..'));
   return { root, index: JSON.parse(await readFile(path.join(root, 'jado/runtime/index.json'), 'utf8')) };
@@ -16,7 +19,9 @@ async function load(options) {
 export async function routes(options = {}) {
   const { root, index } = await load(options);
   const stages = Object.fromEntries(Object.entries(index.policy.dials.stage.values).map(([id, { inferFrom }]) => [id, inferFrom]));
-  return { jadoRoot: root, methodRevision: index.methodRevision, inferStageFrom: stages, routes: index.routes.map(({ id, stages, summary }) => ({ id, stages: stages ?? 'any', summary })), next: usage };
+  // First, because an agent that stops at the list has no steps and no limits.
+  const next = `This is only the list. Pick the smallest route that fits and resolve it before the work, adding --stage when the request states or implies one, and --involvement, --budget or --mode when it states them: node ${quote(fileURLToPath(import.meta.url))} --route <id> --project '<product root>'${options.root ? ` --root ${quote(root)}` : ''}`;
+  return { next, jadoRoot: root, methodRevision: index.methodRevision, inferStageFrom: stages, routes: index.routes.map(({ id, stages, summary }) => ({ id, stages: stages ?? 'any', summary })) };
 }
 
 const active = (edge, stage) => !edge.stages || edge.stages.includes(stage);
